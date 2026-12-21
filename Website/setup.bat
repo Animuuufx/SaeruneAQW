@@ -2,9 +2,12 @@
 setlocal
 cd /d "%~dp0"
 
+if exist "E:\PHP\v8.5.13\php.exe" set "PATH=E:\PHP\v8.5.13;%PATH%"
+
 where php >nul 2>nul
 if errorlevel 1 (
-    echo PHP was not found in PATH. Add your PHP 8.5 folder to PATH and retry.
+    echo PHP was not found in PATH.
+    echo Add your PHP 8.5 folder to PATH and retry.
     pause
     exit /b 1
 )
