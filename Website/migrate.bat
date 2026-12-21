@@ -2,6 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
+if exist "E:\PHP\v8.5.13\php.exe" set "PATH=E:\PHP\v8.5.13;%PATH%"
+
 if not exist ".env" (
     echo .env does not exist. Run setup.bat first.
     pause
