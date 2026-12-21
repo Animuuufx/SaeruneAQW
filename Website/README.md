@@ -27,6 +27,9 @@ The setup scripts do not drop databases or remove existing files. Migrations onl
 - Staff levels: 40 moderator, 60 administrator, 100 owner.
 - News publishing for administrator-level staff.
 - MySQL migrations for users, characters, game sessions, game servers, game settings, and news posts.
+- An owner promotion command for the first staff account.
+
+After creating your first web account, run: php artisan saerune:grant-owner YOUR_USERNAME
 
 Email verification and password-reset screens are intentionally not included in this first pass.
 
@@ -37,13 +40,17 @@ Email verification and password-reset screens are intentionally not included in 
 | GET | /api/data/gameversion | Loader version, client file, title, background, login URL |
 | POST | /api/login/now | Form fields user, pass, option; returns login, servers, and polldata JSON |
 | GET | /api/data/clientvars | Client settings and slot limits |
-| GET | /api/data/booklore | Book of Lore JSON data |
-| GET | /api/data/travelmap | Travel map JSON data |
+| GET | /api/data/booklore | Book of Lore JSON data placeholder |
+| GET | /api/data/travelmap | Travel map JSON data placeholder |
 | POST | /api/char/{operation} | Authenticated character HTTP operations; bank currently returns an empty array |
 
 Character HTTP requests use headers ccid (character ID) and token (game-login token). The API stores only a SHA-256 hash of the returned token.
 
 The login response server objects use the client-observed field names sName, sIP, and iPort. The seeded development realm is disabled. Enable it only after the actual TCP game server is listening at its configured host and port.
+
+## Existing client assets
+
+The API defaults point to the files currently present in public/gamefiles: Game4000r10.swf, title/Generic2.swf, and Interface/Assets/Assets_20261124.swf. The repository does not currently contain the separate Book of Lore SWF or map UI SWF; GAME_BOOK_FILE and GAME_MAP_UI_FILE are therefore left blank until those assets are added. Book-of-Lore and travel-map JSON are empty placeholders until their data is prepared.
 
 ## Current boundary
 
