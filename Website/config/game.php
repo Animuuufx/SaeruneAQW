@@ -2,11 +2,11 @@
 
 return [
     'title' => env('GAME_TITLE', 'Saerune'),
-    'client_file' => env('GAME_CLIENT_FILE', 'SaeruneClient.swf'),
+    'client_file' => env('GAME_CLIENT_FILE', 'Game4000r10.swf'),
     'client_version' => env('GAME_CLIENT_VERSION', '1.0.0'),
     'background_file' => env('GAME_BACKGROUND_FILE', 'Generic2.swf'),
     'is_eu' => env('GAME_IS_EU', 'false'),
-    'assets_file' => env('GAME_ASSETS_FILE', 'Assets_20260702.swf'),
+    'assets_file' => env('GAME_ASSETS_FILE', 'Assets_20261124.swf'),
     'book_file' => env('GAME_BOOK_FILE', 'Book.swf'),
     'start_map' => env('GAME_START_MAP', 'battleon'),
     'max_bag_slots' => (int) env('GAME_MAX_BAG_SLOTS', 30),
