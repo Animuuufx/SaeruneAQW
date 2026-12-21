@@ -28,9 +28,9 @@ class NewsController extends Controller
     {
         $data = $this->validatedData($request);
         $data['author_user_id'] = $request->user()->id;
-        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title']);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?? $data['title']);
         $data['is_published'] = $request->boolean('is_published');
-        $data['published_at'] = $data['is_published'] ? ($data['published_at'] ?: now()) : null;
+        $data['published_at'] = $data['is_published'] ? (($data['published_at'] ?? null) ?: now()) : null;
 
         NewsPost::create($data);
 
@@ -45,9 +45,9 @@ class NewsController extends Controller
     public function update(Request $request, NewsPost $post)
     {
         $data = $this->validatedData($request, $post);
-        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title'], $post->id);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?? $data['title'], $post->id);
         $data['is_published'] = $request->boolean('is_published');
-        $data['published_at'] = $data['is_published'] ? ($data['published_at'] ?: now()) : null;
+        $data['published_at'] = $data['is_published'] ? (($data['published_at'] ?? null) ?: now()) : null;
 
         $post->update($data);
 
