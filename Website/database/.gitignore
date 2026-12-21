@@ -1,3 +1,1 @@
-*
-!.gitignore
-!.gitkeep
+# Database migrations and seeders belong in version control.
