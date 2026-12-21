@@ -16,7 +16,7 @@ class GameConfigController extends Controller
             'sTitle' => GameSetting::valueFor('title', config('game.title')),
             'sBG' => GameSetting::valueFor('background_file', config('game.background_file')),
             'isEU' => (string) GameSetting::valueFor('is_eu', config('game.is_eu')),
-            'sLoginURL' => route('api.game.login'),
+            'sLoginURL' => route('game.login'),
         ]);
     }
 
