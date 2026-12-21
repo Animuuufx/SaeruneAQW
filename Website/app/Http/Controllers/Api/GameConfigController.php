@@ -16,7 +16,7 @@ class GameConfigController extends Controller
             'sTitle' => GameSetting::valueFor('title', config('game.title')),
             'sBG' => GameSetting::valueFor('background_file', config('game.background_file')),
             'isEU' => (string) GameSetting::valueFor('is_eu', config('game.is_eu')),
-            'sLoginURL' => route('game.login'),
+            'sLoginURL' => url('/api/login/now'),
         ]);
     }
 
@@ -26,7 +26,7 @@ class GameConfigController extends Controller
             'sVersion' => GameSetting::valueFor('client_version', config('game.client_version')),
             'sAssets' => GameSetting::valueFor('assets_file', config('game.assets_file')),
             'sBook' => GameSetting::valueFor('book_file', config('game.book_file')),
-            'sMap' => GameSetting::valueFor('start_map', config('game.start_map')),
+            'sMap' => GameSetting::valueFor('map_ui_file', config('game.map_ui_file')),
             'iMaxBagSlots' => (int) GameSetting::valueFor('max_bag_slots', config('game.max_bag_slots')),
             'iMaxBankSlots' => (int) GameSetting::valueFor('max_bank_slots', config('game.max_bank_slots')),
             'iMaxHouseSlots' => (int) GameSetting::valueFor('max_house_slots', config('game.max_house_slots')),
