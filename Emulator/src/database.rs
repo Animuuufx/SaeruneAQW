@@ -8,7 +8,7 @@ pub struct AuthenticatedPlayer {
     pub session_id: u64,
     pub user_id: u64,
     pub username: String,
-    pub access_level: i32,
+    pub access_level: u8,
 }
 
 pub async fn connect(database_url: &str) -> Result<MySqlPool> {
@@ -39,7 +39,7 @@ pub async fn authenticate(
             game_sessions.id AS session_id,
             users.id AS user_id,
             users.username AS username,
-            CAST(users.access_level AS SIGNED) AS access_level
+            users.access_level AS access_level
         FROM game_sessions
         INNER JOIN users ON users.id = game_sessions.user_id
         WHERE LOWER(users.username) = LOWER(?)
