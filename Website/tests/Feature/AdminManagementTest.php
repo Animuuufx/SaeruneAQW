@@ -108,7 +108,7 @@ class AdminManagementTest extends TestCase
 
         $this->actingAs($administrator)
             ->get('/admin')
-            ->assertForbidden();
+            ->assertRedirect('/login');
     }
 
     public function test_administrator_can_save_client_settings_used_by_the_http_api(): void
