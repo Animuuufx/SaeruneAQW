@@ -40,7 +40,7 @@ impl Config {
             extension: env::var("SFS_EXTENSION").unwrap_or_else(|_| "zm".to_owned()),
             client_token: env::var("SFS_CLIENT_TOKEN")
                 .unwrap_or_else(|_| "SPIDER#0001".to_owned()),
-            api_version: env::var("SFS_API_VERSION").unwrap_or_else(|_| "166".to_owned()),
+            api_version: env::var("SFS_API_VERSION").unwrap_or_else(|_| "157".to_owned()),
             flash_policy_domain: env::var("FLASH_POLICY_DOMAIN")
                 .unwrap_or_else(|_| "*".to_owned()),
             max_frame_bytes,
