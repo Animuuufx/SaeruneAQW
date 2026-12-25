@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureActiveAccount;
 use App\Http\Middleware\RequireAccessLevel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,7 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([\n            'access.level' => RequireAccessLevel::class,\n            'active.account' => EnsureActiveAccount::class,\n        ]);
+        $middleware->alias([
+            'access.level' => RequireAccessLevel::class,
+            'active.account' => EnsureActiveAccount::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
