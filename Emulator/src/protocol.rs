@@ -121,7 +121,13 @@ pub fn pop_frame(buffer: &mut Vec<u8>) -> Option<Vec<u8>> {
     if buffer.starts_with(b"<msg") {
         let marker = b"</msg>";
         let end = find_subslice(buffer, marker)? + marker.len();
-        return Some(buffer.drain(..end).collect());
+        let frame = buffer.drain(..end).collect();
+
+        if buffer.first() == Some(&0) {
+            buffer.drain(..1);
+        }
+
+        return Some(frame);
     }
 
     if buffer.starts_with(b"%xt%") {
