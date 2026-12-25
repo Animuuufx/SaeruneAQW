@@ -5,16 +5,18 @@ This is a clean Rust implementation. It does not depend on or port the abandoned
 ## Current implementation
 
 - Tokio-based asynchronous TCP listener.
-- SmartFoxServer 1.x system-message framing for version check, random-key request, login, ping, room-list, auto-join and logout actions.
-- Flash socket policy response on the configured game TCP port.
-- Reads the login username from the client format SPIDER#0001~username~clientVersion.
-- Validates the supplied game token against the Laravel users and game_sessions tables. Only its SHA-256 hash is queried; the plaintext token is never logged or stored by the emulator.
+- SmartFoxServer 1.x core system messages with the protocol version read directly from the bundled client.
+- The bundled SmartFoxClient source identifies itself as API 1.5.7 and terminates TCP messages with a null byte.
+- SmartFox login uses the client's zone_master zone and SPIDER#0001~username~clientVersion nickname format.
+- The emulator returns the room list before sending the game's loginResponse extension packet, matching the client flow that checks for a room list before it sends extension requests.
+- Validates the supplied game token against Laravel users and game_sessions tables. Only its SHA-256 hash is queried; the plaintext token is never logged or stored by the emulator.
 - Checks account active state and session expiry, and updates last_seen_at while connected.
-- Reads client version and asset-slot settings from Laravel's game_settings table.
+- Reads client version and asset-slot settings from Laravel game_settings table.
 - Tracks authenticated online connections in process memory.
 - HTTP /healthz and /readyz endpoints.
+- Windows setup.bat and run.bat launchers.
 
-The ActionScript client source is the protocol reference. The relevant client behavior is in Sources/Game4000r10/Game.as: it connects to a SmartFox server, logs into zone_master, uses the SPIDER#0001 client marker and sends its game extension messages through zm. Its firstJoin request is handled and logged by this initial server foundation.
+The ActionScript protocol reference is in Sources/Game4000r10/it/gotoandplay/smartfoxserver/SmartFoxClient.as and its SysHandler.as / ExtHandler.as handlers. The game-specific login flow is in Sources/Game4000r10/Game.as.
 
 ## Not implemented yet
 
@@ -58,7 +60,7 @@ The emulator does not create or modify the Laravel schema. Run the website migra
 - SFS_ZONE: expected client zone, default zone_master.
 - SFS_EXTENSION: extension identifier, default zm.
 - SFS_CLIENT_TOKEN: client marker, default SPIDER#0001.
-- SFS_API_VERSION: version returned by the client's SmartFox API handshake, default 166. Verify this against a packet capture from the exact client build.
+- SFS_API_VERSION: bundled client API version, verified as 157 (SmartFox 1.5.7).
 - FLASH_POLICY_DOMAIN: allowed Flash origin in the socket policy response. Use the website/game domain in production instead of *.
 
 Health endpoints:
@@ -72,6 +74,6 @@ Build and test:
     cargo test
     cargo build --release
 
-## Important protocol note
+The emulator currently supports only the argument-free firstJoin extension frame without a trailing null byte; ordinary SmartFox XML and null-terminated string extension messages are framed directly. Other gameplay payloads should be added after inspecting their exact ActionScript serialization and byte boundaries.
 
-The SmartFox API version and byte-level framing should be verified against a live connection from the bundled Flash client. This foundation accepts null-terminated server frames and the known argument-free firstJoin frame; later extension messages should be added only after confirming their exact packet boundaries and payloads. Do not expose the emulator TCP port publicly until the firewall, Flash origin policy and session limits are configured.
+Do not expose the emulator TCP port publicly until the firewall, Flash origin policy and session limits are configured.

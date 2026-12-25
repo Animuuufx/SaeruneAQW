@@ -2,7 +2,7 @@ use std::str;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CoreMessage {
-    VersionCheck,
+    VersionCheck { client_version: Option<String> },
     RandomKey,
     Login {
         zone: String,
@@ -31,7 +31,17 @@ pub fn parse_core_message(frame: &str) -> Option<CoreMessage> {
     let action = attribute(body_tag, "action")?;
 
     match action.as_str() {
-        "verChk" => Some(CoreMessage::VersionCheck),
+        "verChk" => {
+            let version = frame
+                .find("<ver")
+                .and_then(|start| {
+                    let end = frame[start..].find('>')? + start;
+                    attribute(&frame[start..=end], "v")
+                });
+            Some(CoreMessage::VersionCheck {
+                client_version: version,
+            })
+        }
         "rndK" => Some(CoreMessage::RandomKey),
         "ping" => Some(CoreMessage::Ping),
         "getRmList" => Some(CoreMessage::GetRoomList),
@@ -121,8 +131,7 @@ pub fn pop_frame(buffer: &mut Vec<u8>) -> Option<Vec<u8>> {
             return Some(frame);
         }
 
-        // firstJoin is the one argument-free request the client sends immediately
-        // after its login response. Accept its complete delimiter-terminated form.
+        // firstJoin is the argument-free request sent after the initial login response.
         let text = str::from_utf8(buffer).ok()?;
         if text.ends_with('%') {
             let parsed = parse_extension(text)?;
@@ -140,7 +149,7 @@ pub fn xml_escape(value: &str) -> String {
     value
         .replace('&', "&amp;")
         .replace('<', "&lt;")
-        .replace('>', "&gt;")
+        .replace('>', "&gt;')
         .replace('"', "&quot;")
         .replace('\'', "&apos;")
 }
@@ -176,6 +185,7 @@ fn attribute(tag: &str, name: &str) -> Option<String> {
         }
 
         if cursor >= bytes.len() || bytes[cursor] != b'=' {
+            cursor += 1;
             continue;
         }
         cursor += 1;
@@ -244,9 +254,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_smartfox_version_check() {
-        let frame = "<msg t='sys'><body action='verChk' r='0'><ver v='166' /></body></msg>";
-        assert_eq!(parse_core_message(frame), Some(CoreMessage::VersionCheck));
+    fn parses_the_bundled_smartfox_157_version_check() {
+        let frame = "<msg t='sys'><body action='verChk' r='0'><ver v='157' rs='1' /></body></msg>";
+        assert_eq!(
+            parse_core_message(frame),
+            Some(CoreMessage::VersionCheck {
+                client_version: Some("157".to_owned()),
+            })
+        );
     }
 
     #[test]
@@ -276,7 +291,7 @@ mod tests {
     }
 
     #[test]
-    fn parses_extension_commands() {
+    fn parses_the_clients_string_extension_request() {
         let packet = parse_extension("%xt%zm%firstJoin%1%");
         assert_eq!(
             packet,

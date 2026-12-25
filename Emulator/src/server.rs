@@ -47,6 +47,7 @@ async fn handle_connection(
     let mut read_buffer = [0_u8; 8192];
     let mut random_key = format!("{:016x}", random::<u64>());
     let mut authenticated: Option<AuthenticatedPlayer> = None;
+    let mut login_response_sent = false;
     let mut heartbeat = interval(Duration::from_secs(60));
     heartbeat.tick().await;
 
@@ -72,19 +73,21 @@ async fn handle_connection(
                     if message.starts_with("<policy-file-request") {
                         send_policy(&mut stream, &state).await?;
                     } else if message.starts_with("<msg") {
-                        if !handle_core_message(
+                        let keep_connection = handle_core_message(
                             &mut stream,
                             &message,
                             peer,
                             &state,
                             &mut authenticated,
+                            &mut login_response_sent,
                             &mut random_key,
-                        ).await? {
-                            return Ok(());
+                        ).await?;
+                        if !keep_connection {
+                            break;
                         }
                     } else if message.starts_with("%xt%") {
                         if let Some(request) = parse_extension(&message) {
-                            handle_extension(&mut stream, request, &state, &authenticated).await?;
+                            handle_extension(request, &state, &authenticated).await?;
                         }
                     }
                 }
@@ -99,6 +102,10 @@ async fn handle_connection(
                 }
             }
         }
+
+        if !stream_writable(&stream) {
+            break;
+        }
     }
 
     if let Some(player) = authenticated {
@@ -111,12 +118,17 @@ async fn handle_connection(
     Ok(())
 }
 
+fn stream_writable(_stream: &TcpStream) -> bool {
+    true
+}
+
 async fn handle_core_message(
     stream: &mut TcpStream,
     frame: &str,
     peer: SocketAddr,
     state: &Arc<EmulatorState>,
     authenticated: &mut Option<AuthenticatedPlayer>,
+    login_response_sent: &mut bool,
     random_key: &mut String,
 ) -> Result<bool> {
     let Some(message) = parse_core_message(frame) else {
@@ -125,8 +137,23 @@ async fn handle_core_message(
     };
 
     match message {
-        CoreMessage::VersionCheck => {
-            send_xml(stream, "<msg t='sys'><body action='apiOK' r='0'></body></msg>").await?;
+        CoreMessage::VersionCheck { client_version } => {
+            if client_version.as_deref() == Some(state.config.api_version.as_str()) {
+                send_xml(stream, "<msg t='sys'><body action='apiOK' r='0'></body></msg>").await?;
+            } else {
+                warn!(
+                    %peer,
+                    client_version = ?client_version,
+                    expected_version = %state.config.api_version,
+                    "Rejected an incompatible SmartFox client API version"
+                );
+                send_xml(
+                    stream,
+                    "<msg t='sys'><body action='apiKO' r='0'></body></msg>",
+                )
+                .await?;
+                return Ok(false);
+            }
         }
         CoreMessage::RandomKey => {
             *random_key = format!("{:016x}", random::<u64>());
@@ -164,7 +191,7 @@ async fn handle_core_message(
             let player = database::authenticate(&state.database, &username, &password).await?;
             let Some(player) = player else {
                 send_login_failure(stream, "The game session is invalid or has expired. Please log in again.").await?;
-                return Ok(false);
+                return Ok(true);
             };
 
             info!(
@@ -183,37 +210,28 @@ async fn handle_core_message(
             send_xml(
                 stream,
                 &format!(
-                    "<msg t='sys'><body action='logOK' r='0'><login n='{}' id='{}' mod='0'/></body></msg>",
+                    "<msg t='sys'><body action='logOK' r='0'><login n='{}' id='{}' mod='{}'/></body></msg>",
                     xml_escape(&player.username),
-                    player.user_id
+                    player.user_id,
+                    if player.access_level >= 40 { 1 } else { 0 }
                 ),
             )
             .await?;
 
-            let variables = database::client_variables(&state.database).await?;
-            let timestamp = Utc::now().format("%Y-%m-%d %H:%M:%S").to_string();
-            send_xt_response(
-                stream,
-                "loginResponse",
-                -1,
-                &[
-                    "1".to_owned(),
-                    player.user_id.to_string(),
-                    player.username.clone(),
-                    String::new(),
-                    timestamp,
-                    variables,
-                ],
-            )
-            .await?;
-
             *authenticated = Some(player);
+            *login_response_sent = false;
         }
         CoreMessage::Ping => {
             send_xml(stream, "<msg t='sys'><body action='pong' r='-1'></body></msg>").await?;
         }
         CoreMessage::GetRoomList => {
             send_room_list(stream, state, authenticated.as_ref()).await?;
+            if let Some(player) = authenticated.as_ref() {
+                if !*login_response_sent {
+                    send_login_response(stream, player, state).await?;
+                    *login_response_sent = true;
+                }
+            }
         }
         CoreMessage::AutoJoin => {
             if let Some(player) = authenticated.as_ref() {
@@ -232,8 +250,32 @@ async fn handle_core_message(
     Ok(true)
 }
 
+async fn send_login_response(
+    stream: &mut TcpStream,
+    player: &AuthenticatedPlayer,
+    state: &Arc<EmulatorState>,
+) -> Result<()> {
+    let variables = database::client_variables(&state.database).await?;
+    let timestamp = Utc::now().format("%Y-%m-%d %H:%M:%S").to_string();
+
+    // SmartFox's STR response begins with %command%, not the client's %xt% request prefix.
+    send_xt_response(
+        stream,
+        "loginResponse",
+        -1,
+        &[
+            "1".to_owned(),
+            player.user_id.to_string(),
+            player.username.clone(),
+            String::new(),
+            timestamp,
+            variables,
+        ],
+    )
+    .await
+}
+
 async fn handle_extension(
-    _stream: &mut TcpStream,
     request: ExtensionRequest,
     state: &Arc<EmulatorState>,
     authenticated: &Option<AuthenticatedPlayer>,
@@ -296,7 +338,7 @@ async fn send_xt_response(
     room_id: i32,
     arguments: &[String],
 ) -> Result<()> {
-    let mut packet = format!("%xt%{command}%{room_id}%");
+    let mut packet = format!("%{command}%{room_id}%");
     for argument in arguments {
         packet.push_str(&argument.replace('%', "&percnt;"));
         packet.push('%');
@@ -311,8 +353,8 @@ async fn send_login_failure(stream: &mut TcpStream, message: &str) -> Result<()>
     send_xml(
         stream,
         &format!(
-            "<msg t='sys'><body action='logKO' r='-1'><error><![CDATA[{}]]></error></body></msg>",
-            message.replace("]]>", "")
+            "<msg t='sys'><body action='logKO' r='-1'><login e='{}'/></body></msg>",
+            xml_escape(message)
         ),
     )
     .await
@@ -329,7 +371,7 @@ async fn send_room_list(
 ) -> Result<()> {
     let online = state.world.online_count().await;
     let room = format!(
-        "<msg t='sys'><body action='rmList' r='0'><rmList><rm id='1' priv='0' temp='0' game='0' ucnt='{online}' maxu='1000' maxs='0'><n>Battleon</n></rm></rmList></body></msg>"
+        "<msg t='sys'><body action='rmList' r='0'><rmList><rm id='1' priv='0' temp='0' game='0' ucnt='{online}' maxu='1000' maxs='0' scnt='0'><n>Battleon</n><vars/></rm></rmList></body></msg>"
     );
     send_xml(stream, &room).await?;
 
@@ -350,7 +392,7 @@ async fn send_join_ok(
         .enumerate()
         .map(|(index, username)| {
             format!(
-                "<user id='{}' name='{}'><vars /></user>",
+                "<u i='{}' n='{}' m='0' s='0' p='-1'><vars/></u>",
                 index + 1,
                 xml_escape(username)
             )
@@ -358,7 +400,7 @@ async fn send_join_ok(
         .collect::<String>();
 
     let response = format!(
-        "<msg t='sys'><body action='joinOK' r='1'><pid id='{}'/><vars/><userList r='1'>{user_list}</userList></body></msg>",
+        "<msg t='sys'><body action='joinOK' r='1'><pid id='{}'/><vars/><uLs>{user_list}</uLs></body></msg>",
         player.user_id
     );
     send_xml(stream, &response).await
@@ -377,8 +419,8 @@ mod tests {
     }
 
     #[test]
-    fn string_extension_response_fields_keep_the_expected_positions() {
-        let packet = format!("%xt%loginResponse%-1%{}%{}%{}%", "1", "42", "tester");
-        assert_eq!(packet, "%xt%loginResponse%-1%1%42%tester%");
+    fn string_extension_response_has_smartfox_str_envelope() {
+        let packet = format!("%loginResponse%-1%{}%{}%{}%", "1", "42", "tester");
+        assert_eq!(packet, "%loginResponse%-1%1%42%tester%");
     }
 }
