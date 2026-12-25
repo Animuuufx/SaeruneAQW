@@ -25,6 +25,7 @@ class GameConfigController extends Controller
         return response()->json([
             'sVersion' => GameSetting::valueFor('client_version', config('game.client_version')),
             'sAssets' => GameSetting::valueFor('assets_file', config('game.assets_file')),
+            'gMenu' => GameSetting::valueFor('game_menu_file', config('game.game_menu_file')),
             'sBook' => GameSetting::valueFor('book_file', config('game.book_file')),
             'sMap' => GameSetting::valueFor('map_ui_file', config('game.map_ui_file')),
             'iMaxBagSlots' => (int) GameSetting::valueFor('max_bag_slots', config('game.max_bag_slots')),
