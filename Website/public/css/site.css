@@ -108,3 +108,42 @@ h1 em,h2 em{font-style:normal;color:var(--gold2)}
 .site-footer{flex-direction:column;gap:8px}.news-row{grid-template-columns:1fr 25px;gap:8px}.news-date{grid-column:1/-1}.news-row-body{grid-column:1}.news-arrow{grid-column:2;grid-row:2}
 .stats-grid{grid-template-columns:1fr}.admin-links{align-items:flex-start;flex-direction:column}.admin-table-row{grid-template-columns:1fr 75px 45px}.admin-table-row form{grid-column:3;grid-row:1}.admin-table-row .publish-state{grid-column:2;grid-row:1}.admin-table-row .text-link{grid-column:2;grid-row:2}
 .footer-copy{line-height:1.7}.hero h1{font-size:49px}}
+
+/* Staff administration */
+.main-nav{gap:24px}
+.form-stack select{width:100%;border:1px solid #34445b;background:#0b1421;border-radius:3px;color:#edf0f4;padding:11px 12px;outline:none;font-size:13px}
+.form-stack select:focus{border-color:var(--gold)}
+.admin-search{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.admin-search input{min-width:280px;border:1px solid #34445b;background:#0b1421;border-radius:3px;color:#edf0f4;padding:10px 12px;font-size:12px}
+.admin-search input:focus{outline:1px solid var(--gold)}
+.admin-player-table .admin-table-head,.admin-player-table .admin-table-row{grid-template-columns:minmax(230px,1.7fr) 1fr 100px 90px 85px}
+.admin-table-head{display:grid;grid-template-columns:1.2fr 1fr .8fr .7fr .6fr;gap:15px;padding:12px 5px;border-bottom:1px solid var(--line);color:#8090a5;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.server-table-head,.server-table-row{grid-template-columns:1.1fr 1.3fr .7fr 1fr 100px}
+.server-actions{display:flex;align-items:center;gap:13px}
+.server-actions form{margin:0}
+.level-label{font-size:11px;color:#aebaca}
+.admin-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.admin-module-card{display:flex;flex-direction:column;align-items:flex-start;min-height:210px;padding:23px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(135deg,rgba(21,34,52,.95),rgba(15,24,38,.97));transition:.18s ease}
+.admin-module-card:hover{border-color:#8a734b;transform:translateY(-2px)}
+.admin-module-icon{font-size:25px;color:var(--gold2);margin-bottom:11px}
+.admin-module-card strong{font:22px 'Marcellus',serif;margin:6px 0}
+.admin-module-card small{font-size:11px;line-height:1.7;color:var(--muted);max-width:330px}
+.admin-module-card b{margin-top:auto;padding-top:15px;color:var(--gold2);font-size:11px}
+.settings-panel{max-width:900px}
+.settings-section{padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.settings-section+.settings-section{padding-top:24px}
+.settings-section-heading{margin-bottom:14px}
+.settings-section-heading p,.field-note{font-size:11px;line-height:1.7;color:#8290a3;margin:4px 0 13px}
+.setting-field{display:flex;flex-direction:column;gap:7px;margin:13px 0;color:#c5cfdb;font-size:11px;font-weight:600}
+.setting-field input,.setting-field textarea{width:100%;border:1px solid #34445b;background:#0b1421;border-radius:3px;color:#edf0f4;padding:11px 12px;outline:none;font-size:13px;font-weight:400}
+.setting-field input:focus,.setting-field textarea:focus{border-color:var(--gold)}
+.setting-field textarea{resize:vertical;line-height:1.6;font-family:Consolas,monospace;font-size:12px}
+.checkbox-setting{display:flex;align-items:center;gap:9px;color:#c5cfdb;font-weight:400}
+.checkbox-setting input{width:auto;accent-color:var(--gold)}
+.field-error{color:#efaaaa;font-size:10px;font-weight:400}
+.read-only-line{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(180,197,219,.1);font-size:11px;color:var(--muted)}
+.read-only-line strong{color:#e1e7ef;font-weight:500;text-align:right}
+.form-divider{height:1px;background:var(--line);margin:7px 0}
+.form-two-column{display:grid;grid-template-columns:1fr 160px;gap:14px}
+@media(max-width:900px){.admin-player-table .admin-table-head{display:none}.admin-player-table .admin-table-row{grid-template-columns:1fr 105px}.admin-player-table .admin-table-row>div{grid-column:1}.admin-player-table .admin-table-row .level-label,.admin-player-table .admin-table-row .publish-state{grid-column:2}.admin-player-table .admin-table-row .text-link{grid-column:2}.server-table-head{display:none}.server-table-row{grid-template-columns:1fr 1fr}.server-table-row>div:first-child{grid-column:1}.server-table-row .server-actions{grid-column:2}.server-table-row>span{font-size:10px}}
+@media(max-width:700px){.admin-module-grid{grid-template-columns:1fr}.admin-search{width:100%}.admin-search input{min-width:0;flex:1;width:100%}.admin-toolbar{align-items:flex-start;gap:12px;flex-direction:column}.form-two-column{grid-template-columns:1fr}.admin-player-table .admin-table-row{grid-template-columns:1fr 100px}.read-only-line{flex-direction:column;gap:3px}.read-only-line strong{text-align:left}.main-nav{gap:13px}.admin-module-card{min-height:185px}}
