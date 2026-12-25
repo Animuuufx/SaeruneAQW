@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\GameServerController;
+use App\Http\Controllers\Admin\GameSettingsController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\PlayerController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
@@ -33,5 +36,19 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'access.level:40'])-
         Route::get('/news/{post}/edit', [AdminNewsController::class, 'edit'])->name('news.edit');
         Route::put('/news/{post}', [AdminNewsController::class, 'update'])->name('news.update');
         Route::delete('/news/{post}', [AdminNewsController::class, 'destroy'])->name('news.destroy');
+
+        Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
+        Route::get('/players/{player}/edit', [PlayerController::class, 'edit'])->name('players.edit');
+        Route::put('/players/{player}', [PlayerController::class, 'update'])->name('players.update');
+
+        Route::get('/settings', [GameSettingsController::class, 'index'])->name('settings.index');
+        Route::put('/settings', [GameSettingsController::class, 'update'])->name('settings.update');
+
+        Route::get('/servers', [GameServerController::class, 'index'])->name('servers.index');
+        Route::get('/servers/create', [GameServerController::class, 'create'])->name('servers.create');
+        Route::post('/servers', [GameServerController::class, 'store'])->name('servers.store');
+        Route::get('/servers/{server}/edit', [GameServerController::class, 'edit'])->name('servers.edit');
+        Route::put('/servers/{server}', [GameServerController::class, 'update'])->name('servers.update');
+        Route::delete('/servers/{server}', [GameServerController::class, 'destroy'])->name('servers.destroy');
     });
 });
