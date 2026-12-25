@@ -17,6 +17,11 @@
             <a href="{{ route('news.index') }}" class="{{ request()->routeIs('news.*') ? 'active' : '' }}">News</a>
             <a href="{{ route('wiki') }}" class="{{ request()->routeIs('wiki') ? 'active' : '' }}">Wiki</a>
             <a href="{{ route('play') }}" class="{{ request()->routeIs('play') ? 'active' : '' }}">Play</a>
+            @auth
+                @if (auth()->user()->isStaff())
+                    <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Staff</a>
+                @endif
+            @endauth
         </nav>
         <div class="header-actions">
             @auth
