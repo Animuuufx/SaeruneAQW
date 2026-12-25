@@ -179,6 +179,62 @@ class AdminManagementTest extends TestCase
         $this->assertDatabaseMissing('game_settings', ['key' => 'book_lore_json']);
     }
 
+    public function test_game_login_returns_expected_client_fields_and_hashes_the_session_token(): void
+    {
+        $player = $this->makeUser();
+
+        GameServer::create([
+            'name' => 'Development Realm',
+            'host' => '127.0.0.1',
+            'port' => 5588,
+            'is_enabled' => true,
+            'is_online' => false,
+            'display_order' => 0,
+        ]);
+
+        $response = $this->postJson('/api/login/now', [
+            'user' => $player->username,
+            'pass' => 'TestingPassword123',
+            'option' => '0',
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('login.bSuccess', 1)
+            ->assertJsonPath('login.unm', $player->username)
+            ->assertJsonPath('login.iAccess', 0)
+            ->assertJsonPath('servers.0.sName', 'Development Realm')
+            ->assertJsonPath('servers.0.sIP', '127.0.0.1')
+            ->assertJsonPath('servers.0.iPort', 5588);
+
+        $plainToken = $response->json('login.sToken');
+
+        $this->assertIsString($plainToken);
+        $this->assertSame(64, strlen($plainToken));
+        $this->assertDatabaseHas('game_sessions', [
+            'user_id' => $player->id,
+            'token_hash' => hash('sha256', $plainToken),
+        ]);
+        $this->assertDatabaseMissing('game_sessions', [
+            'user_id' => $player->id,
+            'token_hash' => $plainToken,
+        ]);
+    }
+
+    public function test_game_login_rejects_suspended_accounts(): void
+    {
+        $player = $this->makeUser(0, false);
+
+        $this->postJson('/api/login/now', [
+            'user' => $player->username,
+            'pass' => 'TestingPassword123',
+            'option' => '0',
+        ])
+            ->assertOk()
+            ->assertJsonPath('login.bSuccess', 0);
+
+        $this->assertDatabaseMissing('game_sessions', ['user_id' => $player->id]);
+    }
+
     public function test_disabled_realm_cannot_be_marked_online_in_its_saved_configuration(): void
     {
         $administrator = $this->makeUser(60);
