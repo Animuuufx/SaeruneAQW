@@ -184,8 +184,13 @@ fn attribute(tag: &str, name: &str) -> Option<String> {
             cursor += 1;
         }
 
-        if cursor >= bytes.len() || bytes[cursor] != b'=' {
-            cursor += 1;
+        if cursor >= bytes.len() {
+            return None;
+        }
+        if bytes[cursor] != b'=' {
+            if bytes[cursor] == b'>' || bytes[cursor] == b'/' {
+                return None;
+            }
             continue;
         }
         cursor += 1;
