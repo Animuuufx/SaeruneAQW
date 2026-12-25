@@ -17,8 +17,8 @@ class GameSettingsController extends Controller
             'background_file' => ['label' => 'Title background filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
             'is_eu' => ['label' => 'EU mode', 'type' => 'checkbox', 'rules' => 'nullable|boolean'],
             'assets_file' => ['label' => 'Interface assets SWF filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'book_file' => ['label' => 'Book of Lore SWF filename', 'type' => 'filename', 'rules' => 'nullable|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'map_ui_file' => ['label' => 'World map UI SWF filename', 'type' => 'filename', 'rules' => 'nullable|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
+            'book_file' => ['label' => 'Book of Lore SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => 'nullable|string|max:180|regex:/^(?!.*\\.\\.)[A-Za-z0-9._\\/-]+$/'],
+            'map_ui_file' => ['label' => 'World map UI SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => 'nullable|string|max:180|regex:/^(?!.*\\.\\.)[A-Za-z0-9._\\/-]+$/'],
         ],
         'limits' => [
             'max_bag_slots' => ['label' => 'Maximum bag slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:500'],
