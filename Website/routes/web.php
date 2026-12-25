@@ -14,7 +14,7 @@ Route::get('/news/{post:slug}', [WebsiteController::class, 'showNews'])->name('n
 Route::get('/wiki', [WebsiteController::class, 'wiki'])->name('wiki');
 Route::get('/play', [WebsiteController::class, 'play'])->name('play');
 
-Route::middleware('guest')->group(function (): void {
+Route::middleware(['active.account', 'guest'])->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.store');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
