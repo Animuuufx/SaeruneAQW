@@ -20,18 +20,47 @@ Laravel 13 website and HTTP API foundation for the new Saerune project. The Flas
 
 The setup scripts do not drop databases or remove existing files. Migrations only create the new Saerune tables.
 
-## Included features
+## Website features
 
 - Public homepage, news archive/article pages, wiki placeholder, and play-status page.
 - Account registration, username/email login, logout, and account dashboard.
 - Staff levels: 40 moderator, 60 administrator, 100 owner.
-- News publishing for administrator-level staff.
+- News publishing and staff administration.
 - MySQL migrations for users, characters, game sessions, game servers, game settings, and news posts.
-- An owner promotion command for the first staff account.
+- Regression tests for administration permissions, game settings, realm configuration, and player session revocation.
 
-After creating your first web account, run: php artisan saerune:grant-owner YOUR_USERNAME
+Email verification and password-reset email flows are intentionally not included in this first pass.
 
-Email verification and password-reset screens are intentionally not included in this first pass.
+## First owner account
+
+1. Create your normal account through the website.
+2. From the Website folder, run:
+
+   `php artisan saerune:grant-owner YOUR_USERNAME`
+
+The command promotes that existing account to access level 100. Do not share owner access. Only owners can grant or remove staff access levels.
+
+## Staff area
+
+Open `/admin` while signed in with a staff account.
+
+- Moderators (40) can view the staff overview.
+- Administrators (60) can manage player accounts below their own access level, edit game settings, manage game realms, and publish news.
+- Owners (100) can also assign access levels 0, 40, 60, and 100.
+
+Player management includes username/email edits, account suspension/reactivation, and optional password changes. Suspending an account or changing its password revokes that player's active game sessions. Suspended website sessions are signed out when they make their next authenticated or guest-page request. Administrators cannot modify accounts at their own or higher access level. An owner cannot remove the last active owner.
+
+Game settings are stored in `game_settings` and are the live source for `/api/data/gameversion` and `/api/data/clientvars`. The JSON fields are validated before saving. SWF paths are relative to `public/gamefiles`; parent-directory traversal is rejected.
+
+Realm management controls the name, TCP host, port, login-list availability, display order, and manual website status. Enabling a realm exposes its configured TCP host and port in the game-login response. The online flag is currently manual; it is not a live socket health check.
+
+## Tests
+
+Run from the Website folder after `composer install`:
+
+`php artisan test`
+
+The PHPUnit configuration uses an in-memory SQLite database, so the test suite does not need to touch your MySQL database.
 
 ## Flash client HTTP API
 
@@ -50,7 +79,7 @@ The login response server objects use the client-observed field names sName, sIP
 
 ## Existing client assets
 
-The API defaults point to the files currently present in public/gamefiles: Game4000r10.swf, title/Generic2.swf, and Interface/Assets/Assets_20261124.swf. The repository does not currently contain the separate Book of Lore SWF or map UI SWF; GAME_BOOK_FILE and GAME_MAP_UI_FILE are therefore left blank until those assets are added. Book-of-Lore and travel-map JSON are empty placeholders until their data is prepared.
+The API defaults point to the files currently present in public/gamefiles: Game4000r10.swf, title/Generic2.swf, and Interface/Assets/Assets_20261124.swf. The repository does not currently contain the separate Book of Lore SWF or map UI SWF; those settings are left blank until the assets are added. Book-of-Lore and travel-map JSON are empty placeholders until their data is prepared.
 
 ## Current boundary
 
