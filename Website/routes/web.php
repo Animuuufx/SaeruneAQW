@@ -21,12 +21,12 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'active.account'])->group(function (): void {
     Route::get('/account', [WebsiteController::class, 'dashboard'])->name('account.dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'access.level:40'])->group(function (): void {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'active.account', 'access.level:40'])->group(function (): void {
     Route::get('/', [WebsiteController::class, 'admin'])->name('dashboard');
 
     Route::middleware('access.level:60')->group(function (): void {
