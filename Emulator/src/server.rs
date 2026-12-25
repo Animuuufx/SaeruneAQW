@@ -279,10 +279,17 @@ async fn handle_extension(
 
     match request.command.as_str() {
         "firstJoin" => {
+            let username = authenticated
+                .as_ref()
+                .map(|player| player.username.clone())
+                .unwrap_or_default();
+            let room_id = request.room_id;
+            let online_players = state.world.online_count().await;
+
             info!(
-                username = %authenticated.as_ref().unwrap().username,
-                room_id = request.room_id,
-                online_players = state.world.online_count().await,
+                username = %username,
+                room_id,
+                online_players,
                 "Received the client's firstJoin request"
             );
         }
