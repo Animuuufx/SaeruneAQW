@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['access.level' => RequireAccessLevel::class]);
+        $middleware->alias([\n            'access.level' => RequireAccessLevel::class,\n            'active.account' => EnsureActiveAccount::class,\n        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
