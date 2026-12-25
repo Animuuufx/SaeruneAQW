@@ -22,9 +22,11 @@ class EnsureActiveAccount
                 return response()->json(['message' => 'This account has been suspended.'], 403);
             }
 
-            return redirect()
-                ->route('login')
-                ->withErrors(['login' => 'This account has been suspended.']);
+            if ($request->routeIs('admin.*', 'account.*')) {
+                return redirect()
+                    ->route('login')
+                    ->withErrors(['login' => 'This account has been suspended.']);
+            }
         }
 
         return $next($request);
