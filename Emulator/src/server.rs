@@ -53,18 +53,18 @@ async fn handle_connection(
 
     info!(%peer, "Game client connected");
 
-    loop {
+    'connection: loop {
         tokio::select! {
             read_result = stream.read(&mut read_buffer) => {
                 let read = read_result?;
                 if read == 0 {
-                    break;
+                    break 'connection;
                 }
 
                 input.extend_from_slice(&read_buffer[..read]);
                 if input.len() > state.config.max_frame_bytes {
                     warn!(%peer, "Client exceeded the maximum pending frame size");
-                    break;
+                    break 'connection;
                 }
 
                 while let Some(frame) = protocol::pop_frame(&mut input) {
@@ -82,8 +82,9 @@ async fn handle_connection(
                             &mut login_response_sent,
                             &mut random_key,
                         ).await?;
+
                         if !keep_connection {
-                            break;
+                            break 'connection;
                         }
                     } else if message.starts_with("%xt%") {
                         if let Some(request) = parse_extension(&message) {
@@ -97,14 +98,10 @@ async fn handle_connection(
                     if !database::touch_session(&state.database, player.session_id).await? {
                         warn!(%peer, username = %player.username, "Game session expired or account disabled");
                         send_logout(&mut stream).await?;
-                        break;
+                        break 'connection;
                     }
                 }
             }
-        }
-
-        if !stream_writable(&stream) {
-            break;
         }
     }
 
@@ -118,9 +115,6 @@ async fn handle_connection(
     Ok(())
 }
 
-fn stream_writable(_stream: &TcpStream) -> bool {
-    true
-}
 
 async fn handle_core_message(
     stream: &mut TcpStream,

@@ -147,11 +147,11 @@ pub fn pop_frame(buffer: &mut Vec<u8>) -> Option<Vec<u8>> {
 
 pub fn xml_escape(value: &str) -> String {
     value
-        .replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;')
-        .replace('"', "&quot;")
-        .replace('\'', "&apos;")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("\"", "&quot;")
+        .replace("'", "&apos;")
 }
 
 fn attribute(tag: &str, name: &str) -> Option<String> {
