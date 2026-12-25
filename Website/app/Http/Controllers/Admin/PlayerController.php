@@ -24,7 +24,7 @@ class PlayerController extends Controller
                         ->orWhere('email', 'like', "%{$search}%");
 
                     if (ctype_digit($search)) {
-                        $where->orWhereKey((int) $search);
+                        $where->orWhere('id', (int) $search);
                     }
                 });
             })
@@ -74,15 +74,12 @@ class PlayerController extends Controller
         }
 
         $data = $request->validate($rules);
-
-        $newLevel = array_key_exists('access_level', $data)
-            ? (int) $data['access_level']
-            : $player->access_level;
+        $newLevel = array_key_exists('access_level', $data) ? (int) $data['access_level'] : $player->access_level;
         $newActiveState = (bool) $data['is_active'];
 
         if ($player->access_level >= 100 && ($newLevel < 100 || !$newActiveState)) {
             $otherActiveOwners = User::query()
-                ->whereKeyNot($player->id)
+                ->where('id', '!=', $player->id)
                 ->where('access_level', '>=', 100)
                 ->where('is_active', true)
                 ->count();
