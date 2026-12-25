@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\GameSetting;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class GameSettingsController extends Controller
 {
@@ -17,8 +16,8 @@ class GameSettingsController extends Controller
             'background_file' => ['label' => 'Title background filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
             'is_eu' => ['label' => 'EU mode', 'type' => 'checkbox', 'rules' => 'nullable|boolean'],
             'assets_file' => ['label' => 'Interface assets SWF filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'book_file' => ['label' => 'Book of Lore SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => 'nullable|string|max:180|regex:/^(?!.*\\.\\.)[A-Za-z0-9._\\/-]+$/'],
-            'map_ui_file' => ['label' => 'World map UI SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => 'nullable|string|max:180|regex:/^(?!.*\\.\\.)[A-Za-z0-9._\\/-]+$/'],
+            'book_file' => ['label' => 'Book of Lore SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => ['nullable', 'string', 'max:180', 'regex:/^[A-Za-z0-9._\/-]+$/', 'not_regex:/\.\./']],
+            'map_ui_file' => ['label' => 'World map UI SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => ['nullable', 'string', 'max:180', 'regex:/^[A-Za-z0-9._\/-]+$/', 'not_regex:/\.\./']],
         ],
         'limits' => [
             'max_bag_slots' => ['label' => 'Maximum bag slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:500'],
@@ -39,8 +38,7 @@ class GameSettingsController extends Controller
 
         foreach (self::DEFINITIONS as $group => $definitions) {
             foreach ($definitions as $key => $definition) {
-                $fallback = $this->fallbackFor($key);
-                $value = GameSetting::valueFor($key, $fallback);
+                $value = GameSetting::valueFor($key, $this->fallbackFor($key));
 
                 if ($key === 'is_eu') {
                     $value = filter_var($value, FILTER_VALIDATE_BOOL);
@@ -66,7 +64,6 @@ class GameSettingsController extends Controller
     public function update(Request $request)
     {
         $allowedKeys = collect(self::DEFINITIONS)->flatMap(fn ($fields) => array_keys($fields))->all();
-
         $rules = ['settings' => ['required', 'array:'.implode(',', $allowedKeys)]];
 
         foreach (self::DEFINITIONS as $definitions) {
