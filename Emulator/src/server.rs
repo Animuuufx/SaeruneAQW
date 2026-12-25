@@ -97,7 +97,6 @@ async fn handle_connection(
                 if let Some(player) = &authenticated {
                     if !database::touch_session(&state.database, player.session_id).await? {
                         warn!(%peer, username = %player.username, "Game session expired or account disabled");
-                        send_logout(&mut stream).await?;
                         break 'connection;
                     }
                 }
