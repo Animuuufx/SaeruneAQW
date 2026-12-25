@@ -17,6 +17,7 @@ class PlayerController extends Controller
         $search = trim((string) $request->query('q', ''));
 
         $players = User::query()
+            ->when($request->user()->access_level < 100, fn ($query) => $query->where('access_level', '<', $request->user()->access_level))
             ->withCount('characters')
             ->when($search !== '', function ($query) use ($search): void {
                 $query->where(function ($where) use ($search): void {
