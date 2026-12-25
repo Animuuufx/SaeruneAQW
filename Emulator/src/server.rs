@@ -105,7 +105,7 @@ async fn handle_connection(
     }
 
     if let Some(player) = authenticated {
-        state.world.unregister(player.user_id).await;
+        state.world.unregister(player.session_id).await;
         info!(%peer, username = %player.username, "Player disconnected");
     } else {
         debug!(%peer, "Unauthenticated client disconnected");
@@ -197,7 +197,7 @@ async fn handle_core_message(
 
             state
                 .world
-                .register(player.user_id, player.username.clone())
+                .register(player.session_id, player.username.clone())
                 .await;
 
             send_xml(

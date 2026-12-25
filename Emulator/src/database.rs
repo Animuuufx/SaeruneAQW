@@ -39,7 +39,7 @@ pub async fn authenticate(
             game_sessions.id AS session_id,
             users.id AS user_id,
             users.username AS username,
-            users.access_level AS access_level
+            CAST(users.access_level AS SIGNED) AS access_level
         FROM game_sessions
         INNER JOIN users ON users.id = game_sessions.user_id
         WHERE LOWER(users.username) = LOWER(?)
