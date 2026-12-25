@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             'background_file' => config('game.background_file'),
             'is_eu' => config('game.is_eu'),
             'assets_file' => config('game.assets_file'),
+            'game_menu_file' => config('game.game_menu_file'),
             'book_file' => config('game.book_file'),
             'map_ui_file' => config('game.map_ui_file'),
             'max_bag_slots' => (string) config('game.max_bag_slots'),
