@@ -145,7 +145,7 @@ class AdminManagementTest extends TestCase
         $this->getJson('/api/data/clientvars')
             ->assertOk()
             ->assertJsonPath('sVersion', '2.0.0-test')
-            ->assertJsonPath('sMap', 'interface/worldmap.swf')
+            ->assertJsonPath('gMenu', 'dynamic-gameMenu-17Jan22.swf')\n            ->assertJsonPath('sMap', 'interface/worldmap.swf')
             ->assertJsonPath('iMaxBankSlots', 100);
     }
 
