@@ -79,7 +79,7 @@ The login response server objects use the client-observed field names sName, sIP
 
 ## Existing client assets
 
-The API defaults point to the files currently present in public/gamefiles: Game4000r10.swf, title/Generic2.swf, and Interface/Assets/Assets_20261124.swf. The repository does not currently contain the separate Book of Lore SWF or map UI SWF; those settings are left blank until the assets are added. Book-of-Lore and travel-map JSON are empty placeholders until their data is prepared.
+The API defaults point to the files currently present in public/gamefiles: Game4000r10.swf, title/Generic2.swf, Interface/Assets/Assets_20261124.swf, and dynamic-gameMenu-17Jan22.swf. The clientvars response includes the gMenu path because the Flash client loads this menu separately. The repository does not currently contain the separate Book of Lore SWF or map UI SWF; those settings are left blank until the assets are added. Book-of-Lore and travel-map JSON are empty placeholders until their data is prepared.
 
 ## Current boundary
 
