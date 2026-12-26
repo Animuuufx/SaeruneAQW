@@ -4,12 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\GameServer;
-use App\Models\GameSession;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class GameLoginController extends Controller
 {
@@ -19,10 +17,10 @@ class GameLoginController extends Controller
         $password = (string) $request->input('pass', '');
 
         $user = $identifier === '' ? null : User::query()
-            ->where(fn ($query) => $query->where('username', $identifier)->orWhere('email', $identifier))
+            ->where(fn ($query) => $query->where('Name', $identifier)->orWhere('Email', $identifier))
             ->first();
 
-        if (!$user || !$user->is_active || $password === '' || !Hash::check($password, $user->password)) {
+        if (!$user || !$user->is_active || $password === '' || !Hash::check($password, $user->getAuthPassword())) {
             return response()->json([
                 'login' => ['bSuccess' => 0, 'sMsg' => 'The username or password was not accepted.'],
                 'servers' => [],
@@ -30,37 +28,29 @@ class GameLoginController extends Controller
             ]);
         }
 
-        $plainToken = Str::random(64);
+        $user->LastLogin = now();
+        $user->save();
 
-        GameSession::create([
-            'user_id' => $user->id,
-            'token_hash' => hash('sha256', $plainToken),
-            'expires_at' => now()->addHours(8),
-            'last_seen_at' => now(),
-            'ip_address' => $request->ip(),
-            'user_agent' => substr((string) $request->userAgent(), 0, 1000),
-        ]);
-
+        // The Java emulator authenticates the SmartFox login by matching
+        // users.Name and users.Hash. Do not replace this with a random token.
         $servers = GameServer::query()
-            ->where('is_enabled', true)
-            ->orderBy('display_order')
+            ->where('Status', '>=', 2)
+            ->orderBy('id')
             ->get()
             ->map(fn (GameServer $server) => [
-                'sName' => $server->name,
-                'sIP' => $server->host,
-                'iPort' => $server->port,
+                'sName' => $server->Name,
+                'sIP' => $server->IP,
+                'iPort' => (int) $server->Port,
             ])
             ->values();
-
-        $user->forceFill(['last_login_at' => now()])->save();
 
         return response()->json([
             'login' => [
                 'bSuccess' => 1,
                 'sMsg' => '',
-                'unm' => strtolower($user->username),
-                'sToken' => $plainToken,
-                'iAccess' => (int) $user->access_level,
+                'unm' => strtolower($user->Name),
+                'sToken' => $user->getAuthPassword(),
+                'iAccess' => (int) $user->Access,
                 'userid' => (int) $user->id,
             ],
             'servers' => $servers,
