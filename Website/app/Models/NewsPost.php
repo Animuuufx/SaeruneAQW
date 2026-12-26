@@ -7,8 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class NewsPost extends Model
 {
+    protected $table = 'news_posts';
+
     protected $fillable = [
-        'author_user_id', 'title', 'slug', 'excerpt', 'body', 'is_published', 'published_at',
+        'author_id', 'title', 'slug', 'excerpt', 'content', 'featured_image',
+        'is_published', 'published_at',
     ];
 
     protected function casts(): array
@@ -16,8 +19,18 @@ class NewsPost extends Model
         return ['is_published' => 'boolean', 'published_at' => 'datetime'];
     }
 
+    public function getBodyAttribute(): string
+    {
+        return (string) ($this->attributes['content'] ?? '');
+    }
+
+    public function setBodyAttribute(string $value): void
+    {
+        $this->attributes['content'] = $value;
+    }
+
     public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'author_user_id');
+        return $this->belongsTo(User::class, 'author_id');
     }
 }
