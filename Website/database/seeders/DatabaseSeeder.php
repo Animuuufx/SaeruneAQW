@@ -25,11 +25,15 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($settings as $name => [$value, $location]) {
-            DB::table('settings_login')->insertOrIgnore([
-                'name' => $name,
-                'value' => (string) ($value ?? ''),
-                'location' => $location,
-            ]);
+            $exists = DB::table('settings_login')->where('name', $name)->exists();
+
+            if (!$exists) {
+                DB::table('settings_login')->insert([
+                    'name' => $name,
+                    'value' => (string) ($value ?? ''),
+                    'location' => $location,
+                ]);
+            }
         }
 
         if (!DB::table('servers')->exists()) {
