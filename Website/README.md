@@ -74,7 +74,7 @@ Character API requests use headers `ccid` (the legacy user/character ID) and `to
 ## Creating the first owner account
 
 1. Register through the website.
-2. In the Website folder, promote the account using the project's owner-grant command, if installed in the current build, or update that row's `Access` to `100` in phpMyAdmin.
+2. From the Website folder, run `php artisan saerune:grant-owner YOUR_USERNAME`.
 
 Do not share owner access. Administrators cannot grant staff permissions; only an owner can assign access levels 0, 40, 60, or 100. Keep at least one active owner account.
 
