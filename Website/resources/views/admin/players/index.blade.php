@@ -15,13 +15,13 @@
     <span>{{ $players->total() }} accounts</span>
 </div>
 <div class="admin-table admin-player-table">
-    <div class="admin-table-head"><span>PLAYER</span><span>ACCESS</span><span>STATUS</span><span>CHARACTERS</span><span></span></div>
+    <div class="admin-table-head"><span>PLAYER</span><span>ACCESS</span><span>STATUS</span><span>LEVEL</span><span></span></div>
     @forelse ($players as $player)
         <div class="admin-table-row">
             <div><strong>{{ $player->username }}</strong><small>#{{ $player->id }} · {{ $player->email }}</small></div>
             <span class="level-label">{{ $player->staff_title ?? 'Player' }} · {{ $player->access_level }}</span>
             <span class="publish-state {{ $player->is_active ? 'published' : '' }}">{{ $player->is_active ? 'Active' : 'Suspended' }}</span>
-            <span class="level-label">{{ $player->characters_count }}</span>
+            <span class="level-label">{{ $player->level }}</span>
             <a class="text-link" href="{{ route('admin.players.edit', $player) }}">Manage →</a>
         </div>
     @empty
