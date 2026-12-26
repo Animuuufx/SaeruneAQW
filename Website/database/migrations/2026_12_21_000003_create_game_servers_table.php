@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,7 +11,7 @@ return new class extends Migration
     {
         // servers is owned by the imported emulator schema. This fallback
         // only provides the same relevant columns to the SQLite test database.
-        if (Schema::getConnection()->getDriverName() === 'sqlite' && !Schema::hasTable('servers')) {
+        if (DB::connection()->getDriverName() === 'sqlite' && !Schema::hasTable('servers')) {
             Schema::create('servers', function (Blueprint $table): void {
                 $table->increments('id');
                 $table->string('Name', 64)->default('Server');
