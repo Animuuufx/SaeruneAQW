@@ -5,31 +5,26 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\GameSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class GameSettingsController extends Controller
 {
     private const DEFINITIONS = [
-        'client' => [
-            'title' => ['label' => 'Game title', 'type' => 'text', 'rules' => 'required|string|max:80'],
-            'client_file' => ['label' => 'Client SWF filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'client_version' => ['label' => 'Client version', 'type' => 'text', 'rules' => 'required|string|max:40'],
-            'background_file' => ['label' => 'Title background filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'is_eu' => ['label' => 'EU mode', 'type' => 'checkbox', 'rules' => 'nullable|boolean'],
-            'assets_file' => ['label' => 'Interface assets SWF filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'game_menu_file' => ['label' => 'Game menu SWF filename', 'type' => 'filename', 'rules' => 'required|string|max:120|regex:/^[A-Za-z0-9._-]+$/'],
-            'book_file' => ['label' => 'Book of Lore SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => ['nullable', 'string', 'max:180', 'regex:/^[A-Za-z0-9._\/-]+$/', 'not_regex:/\.\./']],
-            'map_ui_file' => ['label' => 'World map UI SWF path (relative to gamefiles)', 'type' => 'filename', 'rules' => ['nullable', 'string', 'max:180', 'regex:/^[A-Za-z0-9._\/-]+$/', 'not_regex:/\.\./']],
+        'loader' => [
+            'sTitle' => ['label' => 'Game title', 'rules' => 'required|string|max:50'],
+            'sFile' => ['label' => 'Client SWF filename', 'rules' => 'required|string|max:50|regex:/^[A-Za-z0-9._-]+$/'],
+            'sVersion' => ['label' => 'Client version', 'rules' => 'required|string|max:50'],
+            'sBG' => ['label' => 'Title background filename', 'rules' => 'required|string|max:50|regex:/^[A-Za-z0-9._-]+$/'],
         ],
-        'limits' => [
-            'max_bag_slots' => ['label' => 'Maximum bag slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:500'],
-            'max_bank_slots' => ['label' => 'Maximum bank slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:1000'],
-            'max_house_slots' => ['label' => 'Maximum house slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:500'],
-            'max_friends' => ['label' => 'Maximum friends', 'type' => 'number', 'rules' => 'required|integer|min:1|max:1000'],
-            'max_loadout_slots' => ['label' => 'Maximum loadout slots', 'type' => 'number', 'rules' => 'required|integer|min:1|max:100'],
-        ],
-        'data' => [
-            'book_lore_json' => ['label' => 'Book of Lore JSON', 'type' => 'json', 'rules' => 'required|string|json'],
-            'travel_map_json' => ['label' => 'Travel map JSON', 'type' => 'json', 'rules' => 'required|string|json'],
+        'game' => [
+            'sAssets' => ['label' => 'Interface assets SWF filename', 'rules' => 'required|string|max:50|regex:/^[A-Za-z0-9._-]+$/'],
+            'gMenu' => ['label' => 'Game menu SWF filename', 'rules' => 'nullable|string|max:50|regex:/^[A-Za-z0-9._-]*$/'],
+            'sBook' => ['label' => 'Book of Lore path', 'rules' => 'nullable|string|max:50'],
+            'iMaxBagSlots' => ['label' => 'Maximum bag slots', 'rules' => 'required|integer|min:1|max:500'],
+            'iMaxBankSlots' => ['label' => 'Maximum bank slots', 'rules' => 'required|integer|min:1|max:1000'],
+            'iMaxHouseSlots' => ['label' => 'Maximum house slots', 'rules' => 'required|integer|min:1|max:500'],
+            'iMaxFriends' => ['label' => 'Maximum friends', 'rules' => 'required|integer|min:1|max:1000'],
+            'iMaxLoadoutSlots' => ['label' => 'Maximum loadout slots', 'rules' => 'required|integer|min:1|max:100'],
         ],
     ];
 
@@ -39,22 +34,11 @@ class GameSettingsController extends Controller
 
         foreach (self::DEFINITIONS as $group => $definitions) {
             foreach ($definitions as $key => $definition) {
-                $value = GameSetting::valueFor($key, $this->fallbackFor($key));
-
-                if ($key === 'is_eu') {
-                    $value = filter_var($value, FILTER_VALIDATE_BOOL);
-                } elseif ($definition['type'] === 'json') {
-                    $decoded = json_decode((string) $value);
-                    $value = json_last_error() === JSON_ERROR_NONE
-                        ? json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
-                        : '{}';
-                }
-
                 $groups[$group][] = [
                     'key' => $key,
                     'label' => $definition['label'],
-                    'type' => $definition['type'],
-                    'value' => $value,
+                    'type' => str_starts_with($key, 'iMax') ? 'number' : 'text',
+                    'value' => GameSetting::valueFor($key, $this->fallbackFor($key)),
                 ];
             }
         }
@@ -78,17 +62,11 @@ class GameSettingsController extends Controller
 
         foreach (self::DEFINITIONS as $group => $definitions) {
             foreach ($definitions as $key => $definition) {
-                $value = $settings[$key] ?? null;
+                $location = $group === 'loader' ? 'loader' : 'game';
 
-                if ($definition['type'] === 'checkbox') {
-                    $value = $request->boolean("settings.{$key}") ? 'true' : 'false';
-                } else {
-                    $value = (string) ($value ?? '');
-                }
-
-                GameSetting::query()->updateOrCreate(
-                    ['key' => $key],
-                    ['value' => $value, 'group_name' => $group]
+                DB::table('settings_login')->updateOrInsert(
+                    ['name' => $key],
+                    ['value' => (string) ($settings[$key] ?? ''), 'location' => $location]
                 );
             }
         }
@@ -99,9 +77,19 @@ class GameSettingsController extends Controller
     private function fallbackFor(string $key): mixed
     {
         return match ($key) {
-            'book_lore_json' => '{}',
-            'travel_map_json' => '{"maps":[]}',
-            default => config("game.{$key}", ''),
+            'sFile' => config('game.client_file'),
+            'sVersion' => config('game.client_version'),
+            'sTitle' => config('game.title'),
+            'sBG' => config('game.background_file'),
+            'sAssets' => config('game.assets_file'),
+            'gMenu' => config('game.game_menu_file'),
+            'sBook' => config('game.book_file'),
+            'iMaxBagSlots' => config('game.max_bag_slots'),
+            'iMaxBankSlots' => config('game.max_bank_slots'),
+            'iMaxHouseSlots' => config('game.max_house_slots'),
+            'iMaxFriends' => config('game.max_friends'),
+            'iMaxLoadoutSlots' => config('game.max_loadout_slots'),
+            default => '',
         };
     }
 }
