@@ -4,7 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use RuntimeException;
 
 return new class extends Migration
 {
@@ -35,7 +34,7 @@ return new class extends Migration
 
         foreach (['users', 'servers', 'settings_login'] as $requiredTable) {
             if (!Schema::hasTable($requiredTable) && $driver !== 'sqlite') {
-                throw new RuntimeException(
+                throw new \RuntimeException(
                     "The Saerune game database is missing {$requiredTable}. Import aqworlds_mysql_26_10_fixed.sql before running website migrations."
                 );
             }
