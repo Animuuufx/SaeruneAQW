@@ -2,27 +2,48 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use RuntimeException;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table): void {
-            $table->id();
-            $table->string('username', 24)->unique();
-            $table->string('email', 190)->unique();
-            $table->string('password');
-            $table->unsignedTinyInteger('access_level')->default(0)->index();
-            $table->boolean('is_active')->default(true)->index();
-            $table->timestamp('last_login_at')->nullable();
-            $table->rememberToken();
-            $table->timestamps();
-        });
+        $driver = DB::connection()->getDriverName();
+
+        // Production uses the complete legacy schema from the repository SQL dump.
+        // The small SQLite variant below exists only so automated website tests can run.
+        if (!Schema::hasTable('users') && $driver === 'sqlite') {
+            Schema::create('users', function (Blueprint $table): void {
+                $table->id();
+                $table->string('Name', 32)->unique();
+                $table->string('Hash', 70);
+                $table->unsignedTinyInteger('Access')->default(1);
+                $table->unsignedTinyInteger('ActivationFlag')->default(5);
+                $table->string('Email', 64);
+                $table->unsignedTinyInteger('Level')->default(1);
+                $table->unsignedInteger('Gold')->default(0);
+                $table->unsignedInteger('Coins')->default(0);
+                $table->unsignedInteger('Exp')->default(0);
+                $table->char('Gender', 1)->default('M');
+                $table->unsignedInteger('HairID')->default(1);
+                $table->dateTime('DateCreated')->nullable();
+                $table->dateTime('LastLogin')->nullable();
+            });
+        }
+
+        foreach (['users', 'servers', 'settings_login'] as $requiredTable) {
+            if (!Schema::hasTable($requiredTable) && $driver !== 'sqlite') {
+                throw new RuntimeException(
+                    "The Saerune game database is missing {$requiredTable}. Import aqworlds_mysql_26_10_fixed.sql before running website migrations."
+                );
+            }
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        // Never drop the emulator's users table during a Laravel rollback.
     }
 };
