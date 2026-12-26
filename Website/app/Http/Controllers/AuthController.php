@@ -35,7 +35,7 @@ class AuthController extends Controller
             ]);
         }
 
-        $user->LastLogin = now();
+        $user->LastLogin = now()->format('Y-m-d H:i:s');
         $user->save();
 
         // The legacy users table has no remember-token column.
