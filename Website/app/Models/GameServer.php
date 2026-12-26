@@ -77,4 +77,9 @@ class GameServer extends Model
     {
         return (int) ($this->attributes['id'] ?? 0);
     }
+
+    public function setDisplayOrderAttribute(mixed $value): void
+    {
+        // The legacy servers table orders records by id; it has no order column.
+    }
 }
