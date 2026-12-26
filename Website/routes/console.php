@@ -8,7 +8,7 @@ Artisan::command('saerune:about', function (): void {
 })->purpose('Display the Saerune application identity.');
 
 Artisan::command('saerune:grant-owner {username}', function (string $username): void {
-    $user = User::query()->where('username', $username)->firstOrFail();
+    $user = User::query()->where('Name', $username)->firstOrFail();
     $user->forceFill(['access_level' => 100])->save();
 
     $this->info("Owner access granted to {$user->username}.");
