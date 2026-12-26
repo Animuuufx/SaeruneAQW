@@ -1,0 +1,60 @@
+2025/04/25 18:52:15.937 - [ INFO ] [id: 13] (SmartFoxServer.bootH2Engine): Starting h2 engine...
+2025/04/25 18:52:16.902 - [ INFO ] [id: 13] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2025/04/25 18:52:17.520 - [ INFO ] [id: 13] (Database.<init>): Database connections initialized.
+2025/04/25 18:52:17.621 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Achievement objects retrieved.
+2025/04/25 18:52:17.721 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Item objects retrieved.
+2025/04/25 18:52:17.750 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Map objects retrieved.
+2025/04/25 18:52:17.764 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Quest objects retrieved.
+2025/04/25 18:52:17.795 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Shop objects retrieved.
+2025/04/25 18:52:17.796 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Enhancements objects retrieved.
+2025/04/25 18:52:17.800 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Server settings retrieved.
+2025/04/25 18:52:17.803 - [ INFO ] [id: 13] (WarzoneQueue.<init>): WarzoneQueue intialized.
+2025/04/25 18:52:17.806 - [ INFO ] [id: 13] (ServerMessages.<init>): Server messages event initialized.
+2025/04/25 18:52:17.807 - [ INFO ] [id: 13] (World.<init>): World initialized.
+2025/04/25 18:52:17.807 - [ INFO ] [id: 13] (Suck_MElator.init): Emulator initialized.
+2025/04/25 18:52:18.006 - [ INFO ] [id: 13] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
+2025/04/25 18:52:18.006 - [ INFO ] [id: 13] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
+2025/04/25 18:52:18.006 - [ INFO ] [id: 13] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
+2025/04/25 18:52:18.007 - [ INFO ] [id: 13] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
+2025/04/25 18:52:18.007 - [ INFO ] [id: 13] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
+2025/04/25 18:52:18.007 - [ INFO ] [id: 13] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
+2025/04/25 18:52:18.007 - [ INFO ] [id: 13] (SmartFoxServer.run): Server is up and running!
+2025/04/25 18:52:27.869 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - cmd [ignoreList, $clearAll]
+2025/04/25 18:52:27.871 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - firstJoin []
+2025/04/25 18:52:28.024 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [Enter, Spawn]
+2025/04/25 18:52:29.018 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - retrieveUserDatas [0]
+2025/04/25 18:52:29.041 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - retrieveInventory [0]
+2025/04/25 18:52:32.779 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - cmd [tfer, leght, newbie]
+2025/04/25 18:52:32.808 - [ INFO ] [id: 29] (Suck_MElator.handleInternalEvent): [leght] Called event: userExit
+2025/04/25 18:52:32.964 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [Enter, Spawn]
+2025/04/25 18:52:33.949 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [549, 242, 9]
+2025/04/25 18:52:35.335 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [r2, Left]
+2025/04/25 18:52:37.177 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - loadTitles []
+2025/04/25 18:52:42.880 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [367, 332, 9]
+2025/04/25 18:52:45.913 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [447, 367, 9]
+2025/04/25 18:52:46.324 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [0, a1>m:1, wvz]
+2025/04/25 18:52:46.334 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [1, aa>m:1, wvz]
+2025/04/25 18:52:47.794 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [2, aa>m:1, wvz]
+2025/04/25 18:52:48.641 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [3, a1>m:1, wvz]
+2025/04/25 18:52:49.249 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [4, aa>m:1, wvz]
+2025/04/25 18:52:50.709 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [5, aa>m:1, wvz]
+2025/04/25 18:52:50.735 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [6, a1>m:1, wvz]
+2025/04/25 18:52:52.165 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [7, aa>m:1, wvz]
+2025/04/25 18:52:52.935 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [8, a1>m:1, wvz]
+2025/04/25 18:52:53.627 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [9, aa>m:1, wvz]
+2025/04/25 18:52:55.036 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [10, a1>m:1, wvz]
+2025/04/25 18:52:55.101 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [11, aa>m:1, wvz]
+2025/04/25 18:52:56.584 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [12, aa>m:1, wvz]
+2025/04/25 18:52:57.261 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [13, a1>m:1, wvz]
+2025/04/25 18:52:58.042 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [14, aa>m:1, wvz]
+2025/04/25 18:52:59.501 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [15, aa>m:1, wvz]
+2025/04/25 18:53:00.963 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [16, aa>m:1, wvz]
+2025/04/25 18:53:02.418 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [17, aa>m:1, wvz]
+2025/04/25 18:53:03.875 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [18, aa>m:1, wvz]
+2025/04/25 18:53:05.333 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [19, aa>m:1, wvz]
+2025/04/25 18:53:06.791 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [20, aa>m:1, wvz]
+2025/04/25 18:53:08.251 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [21, aa>m:1, wvz]
+2025/04/25 18:53:09.711 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [22, aa>m:1, wvz]
+2025/04/25 18:53:11.174 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [23, aa>m:1, wvz]
+2025/04/25 18:53:12.626 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [24, aa>m:1, wvz]
+2025/04/25 18:53:14.085 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [25, aa>m:1, wvz]

@@ -1,0 +1,147 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 536870912 bytes for Failed to commit area from 0x0000000080000000 to 0x00000000a0000000 of length 536870912.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3385), pid=17680, tid=0x0000000000003c30
+#
+# JRE version:  (8.0_331-b09) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.331-b09 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002a747a5b800):  JavaThread "Unknown thread" [_thread_in_vm, id=15408, stack(0x000000e834100000,0x000000e834200000)]
+
+Stack: [0x000000e834100000,0x000000e834200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x32fc49]
+V  [jvm.dll+0x2761a2]
+V  [jvm.dll+0x276e4d]
+V  [jvm.dll+0x26d7f5]
+V  [jvm.dll+0x29421e]
+V  [jvm.dll+0x2157c5]
+V  [jvm.dll+0x3b17f7]
+V  [jvm.dll+0x3b15d9]
+V  [jvm.dll+0x3b2ecf]
+V  [jvm.dll+0x3bc82c]
+V  [jvm.dll+0x3bc24d]
+V  [jvm.dll+0x3a149c]
+V  [jvm.dll+0x3a2b8c]
+V  [jvm.dll+0xfb4ee]
+V  [jvm.dll+0xfc924]
+V  [jvm.dll+0x20a887]
+V  [jvm.dll+0x239417]
+V  [jvm.dll+0x162e26]
+C  [java.exe+0x2312]
+C  [java.exe+0x15f54]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0xbbf6c]
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+
+Other Threads:
+
+=>0x000002a747a5b800 (exited) JavaThread "Unknown thread" [_thread_in_vm, id=15408, stack(0x000000e834100000,0x000000e834200000)]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000002a747a59390] Heap_lock - owner thread: 0x000002a747a5b800
+
+heap address: 0x0000000080000000, size: 2048 MB, Compressed Oops mode: Non-zero based:0x000000007ffff000
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff622410000 - 0x00007ff622457000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\java.exe
+0x00007ff93b080000 - 0x00007ff93b2e3000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff93a070000 - 0x00007ff93a137000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff938920000 - 0x00007ff938ce9000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff93add0000 - 0x00007ff93ae82000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff939e80000 - 0x00007ff939f29000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff939760000 - 0x00007ff939806000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff939f30000 - 0x00007ff93a046000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff938f10000 - 0x00007ff9390da000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff938cf0000 - 0x00007ff938d17000 	C:\WINDOWS\System32\win32u.dll
+0x00007ff93af90000 - 0x00007ff93afba000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff938600000 - 0x00007ff938731000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff938740000 - 0x00007ff9387e3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff938280000 - 0x00007ff9383cc000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff920fd0000 - 0x00007ff921260000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.3323_none_3e088096e3344490\COMCTL32.dll
+0x00007ff93a140000 - 0x00007ff93a16f000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff8d20f0000 - 0x00007ff8d2105000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\vcruntime140.dll
+0x00007ff8c6e40000 - 0x00007ff8c6edb000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\msvcp140.dll
+0x0000000053d30000 - 0x0000000054591000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\server\jvm.dll
+0x00007ff938ea0000 - 0x00007ff938ea8000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ff931de0000 - 0x00007ff931deb000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff9295f0000 - 0x00007ff929626000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff932570000 - 0x00007ff93257a000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ff93a230000 - 0x00007ff93a2a4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff9371b0000 - 0x00007ff9371ca000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff900a20000 - 0x00007ff900a30000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\verify.dll
+0x00007ff8c8210000 - 0x00007ff8c823b000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\java.dll
+0x00007ff8c82a0000 - 0x00007ff8c82b8000 	C:\inetpub\wwwroot\aqworld\emulator\jre\bin\zip.dll
+0x00007ff935bc0000 - 0x00007ff935e01000 	C:\WINDOWS\SYSTEM32\dbghelp.dll
+0x00007ff9392e0000 - 0x00007ff939662000 	C:\WINDOWS\System32\combase.dll
+0x00007ff93a3f0000 - 0x00007ff93a4c6000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ff9387f0000 - 0x00007ff938889000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+
+VM Arguments:
+jvm_args: -Xms512m -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -Dfile.encoding=UTF-8 -Djava.util.logging.config.file=logging.properties -Dgui=true 
+java_command: it.gotoandplay.smartfoxserver.SmartFoxServer
+java_class_path (initial): .;sfsExtensions;lib/jdbc-helper-0.3.1.jar;lib/commons-math3-3.2.jar;lib/HikariCP-java7-2.4.13.jar;lib/activation.jar;lib/commons-beanutils.jar;lib/commons-collections-3.2.jar;lib/commons-dbcp-1.2.1.jar;lib/commons-lang-2.3.jar;lib/commons-logging-1.1.jar;lib/commons-pool-1.2.jar;lib/concurrent.jar;lib/ezmorph-1.0.3.jar;lib/h2.jar;lib/js.jar;lib/json-lib-2.1-jdk15.jar;lib/json.jar;lib/jsr173_1.0_api.jar;lib/jysfs.jar;lib/jython.jar;lib/nanoxml-2.2.1.jar;lib/wrapper.jar;lib/xbean.jar;lib/javamail/imap.jar;lib/javamail/mailapi.jar;lib/javamail/pop3.jar;lib/javamail/smtp.jar;lib/jetty/jetty.jar;lib/jetty/jetty-util.jar;lib/jetty/jstl.jar;lib/jetty/multipartrequest.jar;lib/jetty/servlet-api.jar;lib/jetty/standard.jar;lib/jsp-2.1/commons-el-1.0.jar;lib/jsp-2.1/core-3.1.0.jar;lib/jsp-2.1/jsp-2.1.jar;lib/jsp-2.1/jsp-api-2.1.jar;lib/jsp-2.1/jstl.jar;lib/jsp-2.1/standard.jar;lib/lsc.jar;lib/commons-io-1.4.jar;lib/commons-lang3-3.3.2.jar;lib/mysql-connector-java-5.1.36.jar;lib/guava-18.0.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\Php\php-8.2.9;C:\composer;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\nodejs\;C:\Program Files\GitHub CLI\;%AppData%\Programs\Python\Python311;%AppData%\Programs\Python\Python311\Scripts;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\Program Files\SWFTools;C:\Program Files\Git\cmd;C:\Users\ryanpaul\AppData\Local\Microsoft\WindowsApps;C:\Users\ryanpaul\AppData\Roaming\Composer\vendor\bin;C:\Users\ryanpaul\.dotnet\tools;C:\Users\ryanpaul\AppData\Roaming\npm;C:\flutter\bin;C:\Users\ryanpaul\AppData\Local\GitHubDesktop\bin;C:\Users\ryanpaul\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ryanpaul\AppData\Local\Programs\cursor\resources\app\bin
+USERNAME=ryanpaul
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 11 , 64 bit Build 26100 (10.0.26100.3323)
+
+CPU:total 12 (initial active 12) (12 cores per cpu, 1 threads per core) family 23 model 96 stepping 1, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, mmxext, 3dnowpref, lzcnt, sse4a, tsc, tscinvbit, tscinv, bmi1
+
+Memory: 4k page, physical 7730500k(568664k free), swap 19796552k(368724k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.331-b09) for windows-amd64 JRE (1.8.0_331-b09), built on Mar 10 2022 03:14:38 by "java_re" with MS VC++ 15.9 (VS2017)
+
+time: Sat Mar 29 15:59:31 2025
+timezone: China Standard Time
+elapsed time: 0.027367 seconds (0d 0h 0m 0s)
+

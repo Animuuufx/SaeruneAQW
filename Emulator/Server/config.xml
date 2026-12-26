@@ -1,0 +1,132 @@
+<!--
+
+   Hidden Project SFS Configuration File
+   (c) 2013 Hidden Project
+   
+   SmartFoxServer version 1.6.9
+-->
+ <SmartFoxConfig>
+   <ServerSetup>
+      <!--
+        Specify an ip address or use an asterisk(*) to bind all available IPs
+     -->
+      <ServerIP>*</ServerIP>
+      <ServerPort>5588</ServerPort>
+      <AutoSendPolicyFile>true</AutoSendPolicyFile>
+
+	  <MaxUserIdleTime>1440</MaxUserIdleTime>
+      <MaxSocketIdleTime>60</MaxSocketIdleTime>     
+	  <UserVarsOptimization>true</UserVarsOptimization>
+	  <DeadChannelsPolicy>strict</DeadChannelsPolicy>
+	  
+	  <LogMaxSize>5000000</LogMaxSize>
+	  <LogMaxFiles>5</LogMaxFiles>
+	 
+     
+      <BanCleaning>auto</BanCleaning>
+      <BanDuration>1800</BanDuration> <!-- 30 min -->
+      <BannedLoginMessage>You have been banned!</BannedLoginMessage>
+     
+      <OutQueueThreads>1</OutQueueThreads>
+      <ExtHandlerThreads>1</ExtHandlerThreads>
+      <MaxWriterQueue>50</MaxWriterQueue>
+     
+      <!--
+        New since 1.6.0
+        Set the client queue size and the max. allowed dropped packets
+     -->
+      <ClientMessagQueue>
+         <QueueSize>50</QueueSize>
+         <MaxAllowedDroppedPackets>1</MaxAllowedDroppedPackets>
+      </ClientMessagQueue>
+     
+      <MaxIncomingQueue>5000</MaxIncomingQueue>
+      <DeadChannelsPolicy>strict</DeadChannelsPolicy>
+      <MaxMsgLen>4096</MaxMsgLen>
+     
+      <LogMaxSize>5000000</LogMaxSize>
+      <LogMaxFiles>5</LogMaxFiles>
+     
+      <!--
+        Available options are:
+       
+        FINEST
+        FINER
+        FINE
+        CONFIG
+        INFO
+        WARNING
+        SEVERE
+ 
+     -->
+      <FileLoggingLevel>INFO</FileLoggingLevel>
+      <ConsoleLoggingLevel>INFO</ConsoleLoggingLevel>  
+     
+      <!-- Adminisitrator login -->
+      <AdminLogin>admin</AdminLogin>
+      <AdminPassword>123456</AdminPassword>
+     
+      <!-- Allowed administrator IP addresses -->
+      <AdminAllowedAddresses>
+         <AllowedAddress>*.*.*.*</AllowedAddress>
+      </AdminAllowedAddresses>
+     
+      <!-- Allow remote debugging of extensions -->
+      <ExtensionRemoteDebug>true</ExtensionRemoteDebug>
+     
+      <!--
+        Allow global autoreload of extensions upon file save
+        You should specify in each Zone if the autoreload is enabled.
+     -->
+      <AutoReloadExtensions>true</AutoReloadExtensions>
+     
+      <ExtensionRemoteDebug>true</ExtensionRemoteDebug>
+
+      <IpFilter>0</IpFilter>
+
+      <Mailer>
+         <MailHost>test.mail.com</MailHost>
+         <MailUser>foo</MailUser>
+         <MailPass>bar</MailPass>
+         <SmtpPort>25</SmtpPort>
+         <WorkerThreads>1</WorkerThreads>
+      </Mailer>
+     
+      <!-- Enable / Disable remote zone info -->
+      <EnableZoneInfo>false</EnableZoneInfo>
+     
+      <!-- Enable / Disable embedded webserver -->
+      <WebServer active="true">
+         <CfgFile>webserver/cfg/jetty.xml</CfgFile>
+      </WebServer>
+     
+      <!--  raw custom protocol separator -->
+      <RawProtocolSeparator><![CDATA[%]]></RawProtocolSeparator>
+     
+      <!-- Enable NPCs -->
+      <EnableNPC>true</EnableNPC>
+     
+      <!-- Use concurrent map for properties objects -->
+      <DynamicPropertiesClass>java.util.concurrent.ConcurrentHashMap</DynamicPropertiesClass>
+     
+      <!-- Send a message to client, on wrong Zone. DISABLE THIS ONE IN PRODUCTION
+     <WarnOnWrongZoneRequest><![CDATA[Invalid zone: %s]]></WarnOnWrongZoneRequest>
+     -->
+   </ServerSetup>
+   
+   <!--
+     Zones Configuration.
+  -->
+	<Zones>    
+		<Zone name="zone_master" customLogin="true" emptyNames="false">
+            <MaxRoomNamesLen>500</MaxRoomNamesLen>
+			<Rooms>
+				<Room name="Lobby" autoJoin="false" limbo="true" /> 
+			</Rooms>
+			<Extensions>
+				<extension name="zm" className="aqworlds.Suck_MElator" type="java" />
+			</Extensions>
+		</Zone>
+	</Zones>
+
+</SmartFoxConfig>
