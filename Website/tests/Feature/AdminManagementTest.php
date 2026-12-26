@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\GameSession;
-use App\Models\GameSetting;
 use App\Models\GameServer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -23,7 +21,7 @@ class AdminManagementTest extends TestCase
         return User::create([
             'username' => 'tester'.$this->sequence,
             'email' => 'tester'.$this->sequence.'@saerune.test',
-            'password' => Hash::make('TestingPassword123'),
+            'password' => 'TestingPassword123',
             'access_level' => $level,
             'is_active' => $active,
         ]);
@@ -54,7 +52,7 @@ class AdminManagementTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'id' => $player->id,
-            'access_level' => 0,
+            'Access' => 0,
         ]);
     }
 
@@ -74,21 +72,14 @@ class AdminManagementTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'id' => $player->id,
-            'access_level' => 40,
+            'Access' => 40,
         ]);
     }
 
-    public function test_suspending_a_player_revokes_their_game_sessions(): void
+    public function test_suspending_a_player_sets_the_legacy_activation_flag_to_zero(): void
     {
         $owner = $this->makeUser(100);
         $player = $this->makeUser();
-
-        GameSession::create([
-            'user_id' => $player->id,
-            'token_hash' => hash('sha256', 'session-token-for-test'),
-            'expires_at' => now()->addHours(8),
-            'last_seen_at' => now(),
-        ]);
 
         $this->actingAs($owner)
             ->put('/admin/players/'.$player->id, [
@@ -98,8 +89,10 @@ class AdminManagementTest extends TestCase
             ])
             ->assertRedirect('/admin/players/'.$player->id.'/edit');
 
-        $this->assertDatabaseHas('users', ['id' => $player->id, 'is_active' => 0]);
-        $this->assertDatabaseMissing('game_sessions', ['user_id' => $player->id]);
+        $this->assertDatabaseHas('users', [
+            'id' => $player->id,
+            'ActivationFlag' => 0,
+        ]);
     }
 
     public function test_inactive_staff_account_cannot_open_staff_dashboard(): void
@@ -111,75 +104,43 @@ class AdminManagementTest extends TestCase
             ->assertRedirect('/login');
     }
 
-    public function test_administrator_can_save_client_settings_used_by_the_http_api(): void
+    public function test_administrator_can_update_existing_loader_and_game_settings(): void
     {
         $administrator = $this->makeUser(60);
 
         $settings = [
-            'title' => 'Saerune QA',
-            'client_file' => 'Game4000r10.swf',
-            'client_version' => '2.0.0-test',
-            'background_file' => 'Generic2.swf',
-            'is_eu' => '0',
-            'assets_file' => 'Assets_20261124.swf',
-            'game_menu_file' => 'dynamic-gameMenu-17Jan22.swf',
-            'book_file' => '',
-            'map_ui_file' => 'interface/worldmap.swf',
-            'max_bag_slots' => '35',
-            'max_bank_slots' => '100',
-            'max_house_slots' => '20',
-            'max_friends' => '75',
-            'max_loadout_slots' => '6',
-            'book_lore_json' => '{}',
-            'travel_map_json' => '{"maps":[]}',
+            'sTitle' => 'Saerune QA',
+            'sFile' => 'Game4000r10.swf',
+            'sVersion' => '2.0.0-test',
+            'sBG' => 'Generic2.swf',
+            'sAssets' => 'Assets_20261124.swf',
+            'gMenu' => 'dynamic-gameMenu-17Jan22.swf',
+            'sBook' => '',
+            'iMaxBagSlots' => '35',
+            'iMaxBankSlots' => '100',
+            'iMaxHouseSlots' => '20',
+            'iMaxFriends' => '75',
+            'iMaxLoadoutSlots' => '6',
         ];
 
         $this->actingAs($administrator)
             ->put('/admin/settings', ['settings' => $settings])
             ->assertRedirect('/admin/settings');
 
-        $this->assertDatabaseHas('game_settings', [
-            'key' => 'client_version',
+        $this->assertDatabaseHas('settings_login', [
+            'name' => 'sVersion',
             'value' => '2.0.0-test',
+            'location' => 'loader',
         ]);
 
         $this->getJson('/api/data/clientvars')
             ->assertOk()
             ->assertJsonPath('sVersion', '2.0.0-test')
             ->assertJsonPath('gMenu', 'dynamic-gameMenu-17Jan22.swf')
-            ->assertJsonPath('sMap', 'interface/worldmap.swf')
             ->assertJsonPath('iMaxBankSlots', 100);
     }
 
-    public function test_invalid_json_cannot_be_saved_as_game_data(): void
-    {
-        $administrator = $this->makeUser(60);
-
-        $this->actingAs($administrator)
-            ->from('/admin/settings')
-            ->put('/admin/settings', [
-                'settings' => [
-                    'title' => 'Saerune',
-                    'client_file' => 'Game4000r10.swf',
-                    'client_version' => '1.0.0',
-                    'background_file' => 'Generic2.swf',
-                    'assets_file' => 'Assets_20261124.swf',
-                    'game_menu_file' => 'dynamic-gameMenu-17Jan22.swf',
-                    'max_bag_slots' => '30',
-                    'max_bank_slots' => '40',
-                    'max_house_slots' => '20',
-                    'max_friends' => '50',
-                    'max_loadout_slots' => '5',
-                    'book_lore_json' => '{not-json}',
-                    'travel_map_json' => '{"maps":[]}',
-                ],
-            ])
-            ->assertSessionHasErrors('settings.book_lore_json');
-
-        $this->assertDatabaseMissing('game_settings', ['key' => 'book_lore_json']);
-    }
-
-    public function test_game_login_returns_expected_client_fields_and_hashes_the_session_token(): void
+    public function test_game_login_returns_the_hash_expected_by_the_java_emulator(): void
     {
         $player = $this->makeUser();
 
@@ -188,8 +149,8 @@ class AdminManagementTest extends TestCase
             'host' => '127.0.0.1',
             'port' => 5588,
             'is_enabled' => true,
-            'is_online' => false,
-            'display_order' => 0,
+            'is_online' => true,
+            'maintenance_message' => 'Ready',
         ]);
 
         $response = $this->postJson('/api/login/now', [
@@ -206,18 +167,11 @@ class AdminManagementTest extends TestCase
             ->assertJsonPath('servers.0.sIP', '127.0.0.1')
             ->assertJsonPath('servers.0.iPort', 5588);
 
-        $plainToken = $response->json('login.sToken');
+        $returnedToken = $response->json('login.sToken');
 
-        $this->assertIsString($plainToken);
-        $this->assertSame(64, strlen($plainToken));
-        $this->assertDatabaseHas('game_sessions', [
-            'user_id' => $player->id,
-            'token_hash' => hash('sha256', $plainToken),
-        ]);
-        $this->assertDatabaseMissing('game_sessions', [
-            'user_id' => $player->id,
-            'token_hash' => $plainToken,
-        ]);
+        $this->assertSame($player->getAuthPassword(), $returnedToken);
+        $this->assertTrue(Hash::check('TestingPassword123', $returnedToken));
+        $this->assertSame(60, strlen($returnedToken));
     }
 
     public function test_game_login_rejects_suspended_accounts(): void
@@ -231,30 +185,44 @@ class AdminManagementTest extends TestCase
         ])
             ->assertOk()
             ->assertJsonPath('login.bSuccess', 0);
-
-        $this->assertDatabaseMissing('game_sessions', ['user_id' => $player->id]);
     }
 
-    public function test_disabled_realm_cannot_be_marked_online_in_its_saved_configuration(): void
+    public function test_disabled_legacy_server_is_not_returned_to_the_client(): void
     {
-        $administrator = $this->makeUser(60);
+        GameServer::create([
+            'name' => 'Disabled Realm',
+            'host' => '127.0.0.1',
+            'port' => 5588,
+            'is_enabled' => false,
+            'is_online' => false,
+            'maintenance_message' => 'Offline',
+        ]);
 
-        $this->actingAs($administrator)
-            ->post('/admin/servers', [
-                'name' => 'Test Realm',
-                'host' => '127.0.0.1',
-                'port' => 5588,
-                'is_enabled' => '0',
-                'is_online' => '1',
-                'maintenance_message' => 'Testing',
-                'display_order' => 1,
-            ])
-            ->assertRedirect('/admin/servers');
+        $player = $this->makeUser();
 
-        $this->assertDatabaseHas('game_servers', [
-            'name' => 'Test Realm',
-            'is_enabled' => 0,
-            'is_online' => 0,
+        $this->postJson('/api/login/now', [
+            'user' => $player->username,
+            'pass' => 'TestingPassword123',
+        ])
+            ->assertOk()
+            ->assertJsonPath('login.bSuccess', 1)
+            ->assertJsonCount(0, 'servers');
+    }
+
+    public function test_registration_creates_a_legacy_user_record(): void
+    {
+        $this->post('/register', [
+            'username' => 'newadventurer',
+            'email' => 'newadventurer@saerune.test',
+            'password' => 'StrongPassword123',
+            'password_confirmation' => 'StrongPassword123',
+        ])->assertRedirect('/account');
+
+        $this->assertDatabaseHas('users', [
+            'Name' => 'newadventurer',
+            'Email' => 'newadventurer@saerune.test',
+            'Access' => 1,
+            'ActivationFlag' => 5,
         ]);
     }
 }
