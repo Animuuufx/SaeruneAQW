@@ -38,7 +38,7 @@ class GameSettingsController extends Controller
                     'key' => $key,
                     'label' => $definition['label'],
                     'type' => str_starts_with($key, 'iMax') ? 'number' : 'text',
-                    'value' => GameSetting::valueFor($key, $this->fallbackFor($key)),
+                    'value' => $this->currentValue($key),
                 ];
             }
         }
@@ -72,6 +72,40 @@ class GameSettingsController extends Controller
         }
 
         return redirect()->route('admin.settings.index')->with('status', 'Game settings saved.');
+    }
+
+    private function currentValue(string $key): mixed
+    {
+        $stored = (string) GameSetting::valueFor($key, '');
+        $fallback = $this->fallbackFor($key);
+
+        $paths = [
+            'sFile' => '',
+            'sBG' => 'title/',
+            'sAssets' => 'Interface/Assets/',
+            'gMenu' => '',
+            'sBook' => '',
+        ];
+
+        if (array_key_exists($key, $paths)) {
+            $file = $stored;
+            $path = public_path('gamefiles/'.$paths[$key].$file);
+
+            if ($file === '' || str_contains($file, '..') || str_contains($file, '\\') || !is_file($path)) {
+                return $fallback;
+            }
+        }
+
+        if (in_array($key, ['sTitle', 'sVersion'], true)) {
+            $storedClient = (string) GameSetting::valueFor('sFile', '');
+            $clientPath = public_path('gamefiles/'.$storedClient);
+
+            if ($storedClient === '' || str_contains($storedClient, '..') || !is_file($clientPath)) {
+                return $fallback;
+            }
+        }
+
+        return $stored !== '' ? $stored : $fallback;
     }
 
     private function fallbackFor(string $key): mixed
