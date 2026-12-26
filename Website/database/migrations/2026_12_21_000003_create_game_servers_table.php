@@ -8,21 +8,28 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('game_servers', function (Blueprint $table): void {
-            $table->id();
-            $table->string('name', 80)->unique();
-            $table->string('host', 190);
-            $table->unsignedSmallInteger('port')->default(5588);
-            $table->boolean('is_enabled')->default(false)->index();
-            $table->boolean('is_online')->default(false)->index();
-            $table->string('maintenance_message', 255)->nullable();
-            $table->unsignedSmallInteger('display_order')->default(0);
-            $table->timestamps();
-        });
+        // servers is owned by the imported emulator schema. This fallback
+        // only provides the same relevant columns to the SQLite test database.
+        if (Schema::getConnection()->getDriverName() === 'sqlite' && !Schema::hasTable('servers')) {
+            Schema::create('servers', function (Blueprint $table): void {
+                $table->increments('id');
+                $table->string('Name', 64)->default('Server')->unique();
+                $table->char('IP', 18)->default('0.0.0.0');
+                $table->boolean('Online')->default(false);
+                $table->integer('Status')->default(1);
+                $table->boolean('Upgrade')->default(false);
+                $table->integer('Chat')->default(2);
+                $table->unsignedMediumInteger('Count')->default(0);
+                $table->unsignedMediumInteger('Level')->default(1);
+                $table->unsignedMediumInteger('Max')->default(500);
+                $table->text('MOTD');
+                $table->integer('Port')->default(5588);
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('game_servers');
+        // This migration no longer owns the production servers table.
     }
 };
