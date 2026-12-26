@@ -11,13 +11,15 @@
     <form method="POST" action="{{ $server->exists ? route('admin.servers.update', $server) : route('admin.servers.store') }}" class="form-stack">
         @csrf
         @if ($server->exists) @method('PUT') @endif
-        <label>Realm name<input name="name" value="{{ old('name', $server->name) }}" required maxlength="80"></label>
+        <label>Realm name<input name="name" value="{{ old('name', $server->name) }}" required maxlength="64"></label>
         <div class="form-two-column">
-            <label>Host / IP address<input name="host" value="{{ old('host', $server->host) }}" required maxlength="190" placeholder="127.0.0.1"></label>
+            <label>Host / IP address<input name="host" value="{{ old('host', $server->host) }}" required maxlength="18" placeholder="127.0.0.1"></label>
             <label>TCP port<input name="port" type="number" min="1" max="65535" value="{{ old('port', $server->port ?: 5588) }}" required></label>
         </div>
-        <label>Maintenance message<input name="maintenance_message" value="{{ old('maintenance_message', $server->maintenance_message) }}" maxlength="255" placeholder="The realm is currently undergoing maintenance."></label>
-        <label>Display order<input name="display_order" type="number" min="0" max="65535" value="{{ old('display_order', $server->display_order ?? 0) }}" required></label>
+        <label>Message of the day<input name="maintenance_message" value="{{ old('maintenance_message', $server->maintenance_message) }}" maxlength="255" placeholder="Welcome to Saerune."></label>
+        @if ($server->exists)
+            <div class="read-only-line"><span>Server list position</span><strong>#{{ $server->id }}</strong></div>
+        @endif
         <label>Login API availability
             <select name="is_enabled" required>
                 <option value="1" @selected((string) old('is_enabled', $server->is_enabled ? '1' : '0') === '1')>Enabled — include in game login server list</option>
@@ -30,7 +32,7 @@
                 <option value="0" @selected((string) old('is_online', $server->is_online ? '1' : '0') === '0')>Offline / maintenance</option>
             </select>
         </label>
-        <p class="field-note">Online status is a manual display setting for now. Enabling a realm exposes its host and port to the client, so only enable it when the TCP server is actually listening there.</p>
+        <p class="field-note">The legacy servers table orders realms by ID. Online status is maintained by the emulator while it runs. Enabling a realm exposes its host and port to the client, so only enable it when the TCP server is listening there.</p>
         <div class="form-actions"><button class="button button-gold" type="submit">Save realm</button><a class="text-link" href="{{ route('admin.servers.index') }}">Cancel</a></div>
     </form>
 </div>
