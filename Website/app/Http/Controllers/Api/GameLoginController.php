@@ -28,11 +28,11 @@ class GameLoginController extends Controller
             ]);
         }
 
-        $user->LastLogin = now();
+        $user->LastLogin = now()->format('Y-m-d H:i:s');
         $user->save();
 
-        // The Java emulator authenticates the SmartFox login by matching
-        // users.Name and users.Hash. Do not replace this with a random token.
+        // SmartFox login passes this value as the emulator password. The Java
+        // extension validates it against users.Hash, so it must remain identical.
         $servers = GameServer::query()
             ->where('Status', '>=', 2)
             ->orderBy('id')
