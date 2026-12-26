@@ -18,7 +18,7 @@ class WebsiteController extends Controller
             ->limit(3)
             ->get();
 
-        $servers = GameServer::query()->orderBy('display_order')->get();
+        $servers = GameServer::query()->orderBy('id')->get();
         $onlineCount = $servers->where('is_enabled', true)->where('is_online', true)->count();
 
         return view('home', compact('news', 'servers', 'onlineCount'));
