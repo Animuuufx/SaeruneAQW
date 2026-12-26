@@ -10,7 +10,7 @@
       <!--
         Specify an ip address or use an asterisk(*) to bind all available IPs
      -->
-      <ServerIP>*</ServerIP>
+      <ServerIP>127.0.0.1</ServerIP>
       <ServerPort>5588</ServerPort>
       <AutoSendPolicyFile>true</AutoSendPolicyFile>
 
