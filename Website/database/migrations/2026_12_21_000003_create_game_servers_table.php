@@ -13,7 +13,7 @@ return new class extends Migration
         if (Schema::getConnection()->getDriverName() === 'sqlite' && !Schema::hasTable('servers')) {
             Schema::create('servers', function (Blueprint $table): void {
                 $table->increments('id');
-                $table->string('Name', 64)->default('Server')->unique();
+                $table->string('Name', 64)->default('Server');
                 $table->char('IP', 18)->default('0.0.0.0');
                 $table->boolean('Online')->default(false);
                 $table->integer('Status')->default(1);
