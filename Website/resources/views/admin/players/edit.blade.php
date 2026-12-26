@@ -11,8 +11,8 @@
     <form method="POST" action="{{ route('admin.players.update', $player) }}" class="form-stack">
         @csrf
         @method('PUT')
-        <label>Username<input name="username" value="{{ old('username', $player->username) }}" required minlength="3" maxlength="20"></label>
-        <label>Email address<input name="email" type="email" value="{{ old('email', $player->email) }}" required maxlength="190"></label>
+        <label>Username<input name="username" value="{{ old('username', $player->username) }}" required minlength="3" maxlength="32"></label>
+        <label>Email address<input name="email" type="email" value="{{ old('email', $player->email) }}" required maxlength="64"></label>
         <label>Account status
             <select name="is_active" required>
                 <option value="1" @selected((string) old('is_active', $player->is_active ? '1' : '0') === '1')>Active — can sign in</option>
@@ -34,11 +34,11 @@
         @endif
         <div class="form-divider"></div>
         <div class="panel-kicker">OPTIONAL PASSWORD RESET</div>
-        <p class="field-note">Leave both password fields empty to keep the current password. Changing it will revoke existing game sessions.</p>
+        <p class="field-note">Leave both password fields empty to keep the current password. Changing it replaces the hash used for future game logins.</p>
         <label>New password<input name="password" type="password" minlength="10" autocomplete="new-password"></label>
         <label>Confirm new password<input name="password_confirmation" type="password" minlength="10" autocomplete="new-password"></label>
         <div class="read-only-line"><span>Last login</span><strong>{{ $player->last_login_at?->format('M d, Y H:i') ?? 'Never' }}</strong></div>
-        <div class="read-only-line"><span>Registered</span><strong>{{ $player->created_at->format('M d, Y H:i') }}</strong></div>
+        <div class="read-only-line"><span>Registered</span><strong>{{ $player->created_at?->format('M d, Y H:i') ?? 'Unknown' }}</strong></div>
         <div class="form-actions"><button class="button button-gold" type="submit">Save account</button><a class="text-link" href="{{ route('admin.players.index') }}">Back to players</a></div>
     </form>
 </div>
