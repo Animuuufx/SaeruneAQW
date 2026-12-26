@@ -8,7 +8,7 @@
         @if ($errors->any())<div class="form-errors">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
         <form method="POST" action="{{ route('register.store') }}" class="form-stack">
             @csrf
-            <label>Username<input name="username" type="text" value="{{ old('username') }}" minlength="3" maxlength="20" autocomplete="username" required></label>
+            <label>Username<input name="username" type="text" value="{{ old('username') }}" minlength="3" maxlength="32" autocomplete="username" required></label>
             <label>Email address<input name="email" type="email" value="{{ old('email') }}" autocomplete="email" required></label>
             <label>Password<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
             <label>Confirm password<input name="password_confirmation" type="password" minlength="10" autocomplete="new-password" required></label>
