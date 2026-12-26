@@ -16,7 +16,6 @@ return new class extends Migration
                 $table->string('name', 50);
                 $table->string('value', 50)->default('');
                 $table->enum('location', ['loader', 'game', 'wiki'])->default('game');
-                $table->unique('name');
             });
         }
     }
