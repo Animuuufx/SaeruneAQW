@@ -3,10 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\GameSession;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -17,19 +15,18 @@ class PlayerController extends Controller
         $search = trim((string) $request->query('q', ''));
 
         $players = User::query()
-            ->when($request->user()->access_level < 100, fn ($query) => $query->where('access_level', '<', $request->user()->access_level))
-            ->withCount('characters')
+            ->when($request->user()->access_level < 100, fn ($query) => $query->where('Access', '<', $request->user()->access_level))
             ->when($search !== '', function ($query) use ($search): void {
                 $query->where(function ($where) use ($search): void {
-                    $where->where('username', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
+                    $where->where('Name', 'like', "%{$search}%")
+                        ->orWhere('Email', 'like', "%{$search}%");
 
                     if (ctype_digit($search)) {
                         $where->orWhere('id', (int) $search);
                     }
                 });
             })
-            ->orderByDesc('created_at')
+            ->orderByDesc('DateCreated')
             ->paginate(20)
             ->withQueryString();
 
@@ -59,12 +56,12 @@ class PlayerController extends Controller
 
         $rules = [
             'username' => [
-                'required', 'string', 'min:3', 'max:20', 'alpha_dash',
-                Rule::unique('users', 'username')->ignore($player->id),
+                'required', 'string', 'min:3', 'max:32', 'alpha_dash',
+                Rule::unique('users', 'Name')->ignore($player->id),
             ],
             'email' => [
-                'required', 'email', 'max:190',
-                Rule::unique('users', 'email')->ignore($player->id),
+                'required', 'email', 'max:64',
+                Rule::unique('users', 'Email')->ignore($player->id),
             ],
             'is_active' => ['required', 'boolean'],
             'password' => ['nullable', 'string', 'min:10', 'confirmed'],
@@ -81,8 +78,8 @@ class PlayerController extends Controller
         if ($player->access_level >= 100 && ($newLevel < 100 || !$newActiveState)) {
             $otherActiveOwners = User::query()
                 ->where('id', '!=', $player->id)
-                ->where('access_level', '>=', 100)
-                ->where('is_active', true)
+                ->where('Access', '>=', 100)
+                ->where('ActivationFlag', '>', 0)
                 ->count();
 
             if ($otherActiveOwners === 0) {
@@ -103,14 +100,11 @@ class PlayerController extends Controller
         }
 
         if ($passwordChanged) {
-            $player->password = Hash::make($data['password']);
+            // The model hashes this value into the legacy users.Hash column.
+            $player->password = $data['password'];
         }
 
         $player->save();
-
-        if (!$player->is_active || $passwordChanged) {
-            GameSession::query()->where('user_id', $player->id)->delete();
-        }
 
         return redirect()
             ->route('admin.players.edit', $player)
