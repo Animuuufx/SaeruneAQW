@@ -27,10 +27,12 @@ class NewsController extends Controller
     public function store(Request $request)
     {
         $data = $this->validatedData($request);
-        $data['author_user_id'] = $request->user()->id;
+        $data['author_id'] = $request->user()->id;
         $data['slug'] = $this->uniqueSlug($data['slug'] ?? $data['title']);
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['is_published'] ? (($data['published_at'] ?? null) ?: now()) : null;
+        $data['content'] = $data['body'];
+        unset($data['body']);
 
         NewsPost::create($data);
 
@@ -48,6 +50,8 @@ class NewsController extends Controller
         $data['slug'] = $this->uniqueSlug($data['slug'] ?? $data['title'], $post->id);
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['is_published'] ? (($data['published_at'] ?? null) ?: now()) : null;
+        $data['content'] = $data['body'];
+        unset($data['body']);
 
         $post->update($data);
 
@@ -64,9 +68,9 @@ class NewsController extends Controller
     private function validatedData(Request $request, ?NewsPost $post = null): array
     {
         return $request->validate([
-            'title' => ['required', 'string', 'max:180'],
-            'slug' => ['nullable', 'string', 'max:190', Rule::unique('news_posts', 'slug')->ignore($post?->id)],
-            'excerpt' => ['nullable', 'string', 'max:320'],
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('news_posts', 'slug')->ignore($post?->id)],
+            'excerpt' => ['nullable', 'string', 'max:60000'],
             'body' => ['required', 'string'],
             'published_at' => ['nullable', 'date'],
         ]);
@@ -75,13 +79,16 @@ class NewsController extends Controller
     private function uniqueSlug(string $value, ?int $ignoreId = null): string
     {
         $base = Str::slug($value) ?: 'news';
-        $slug = $base;
+        $slug = Str::limit($base, 245, '');
+        $slug = rtrim($slug, '-');
+        $slug = $slug !== '' ? $slug : 'news';
+        $candidate = $slug;
         $suffix = 2;
 
-        while (NewsPost::query()->where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
-            $slug = $base.'-'.$suffix++;
+        while (NewsPost::query()->where('slug', $candidate)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $candidate = Str::limit($slug, 245, '').'-'.$suffix++;
         }
 
-        return $slug;
+        return $candidate;
     }
 }
