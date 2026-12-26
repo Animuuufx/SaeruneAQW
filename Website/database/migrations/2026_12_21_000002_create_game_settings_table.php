@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,7 +11,7 @@ return new class extends Migration
     {
         // settings_login is part of the imported emulator schema. The SQLite
         // table is only a minimal test fixture; production must use the real table.
-        if (Schema::getConnection()->getDriverName() === 'sqlite' && !Schema::hasTable('settings_login')) {
+        if (DB::connection()->getDriverName() === 'sqlite' && !Schema::hasTable('settings_login')) {
             Schema::create('settings_login', function (Blueprint $table): void {
                 $table->increments('id');
                 $table->string('name', 50);
