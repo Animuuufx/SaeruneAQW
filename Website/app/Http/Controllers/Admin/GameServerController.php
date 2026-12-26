@@ -11,7 +11,7 @@ class GameServerController extends Controller
 {
     public function index()
     {
-        $servers = GameServer::query()->orderBy('display_order')->orderBy('name')->paginate(20);
+        $servers = GameServer::query()->orderBy('id')->paginate(20);
 
         return view('admin.servers.index', compact('servers'));
     }
@@ -22,7 +22,6 @@ class GameServerController extends Controller
             'port' => 5588,
             'is_enabled' => false,
             'is_online' => false,
-            'display_order' => 0,
         ]);
 
         return view('admin.servers.form', compact('server'));
@@ -66,13 +65,13 @@ class GameServerController extends Controller
     {
         return $request->validate([
             'name' => [
-                'required', 'string', 'max:80',
-                Rule::unique('game_servers', 'name')->ignore($server?->id),
+                'required', 'string', 'max:64',
+                Rule::unique('servers', 'Name')->ignore($server?->id),
             ],
-            'host' => ['required', 'string', 'max:190', 'regex:/^[A-Za-z0-9.:-]+$/'],
+            'host' => ['required', 'string', 'max:18', 'regex:/^[A-Za-z0-9.:-]+$/'],
             'port' => ['required', 'integer', 'min:1', 'max:65535'],
-            'maintenance_message' => ['nullable', 'string', 'max:255'],
-            'display_order' => ['required', 'integer', 'min:0', 'max:65535'],
+            'maintenance_message' => ['nullable', 'string', 'max:60000'],
+            'display_order' => ['nullable', 'integer', 'min:0', 'max:65535'],
             'is_enabled' => ['nullable', 'boolean'],
             'is_online' => ['nullable', 'boolean'],
         ]);
