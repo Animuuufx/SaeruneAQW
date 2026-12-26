@@ -8,16 +8,26 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('news_posts')) {
+            return;
+        }
+
         Schema::create('news_posts', function (Blueprint $table): void {
-            $table->id();
-            $table->foreignId('author_user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('title', 180);
-            $table->string('slug', 190)->unique();
-            $table->string('excerpt', 320)->nullable();
-            $table->longText('body');
+            $table->bigIncrements('id');
+            $table->unsignedInteger('author_id')->nullable();
+            $table->string('title', 255);
+            $table->string('slug', 255)->unique();
+            $table->text('excerpt')->nullable();
+            $table->longText('content');
+            $table->string('featured_image', 2048)->nullable();
             $table->boolean('is_published')->default(false)->index();
-            $table->timestamp('published_at')->nullable()->index();
+            $table->dateTime('published_at')->nullable()->index();
             $table->timestamps();
+
+            $table->foreign('author_id', 'news_posts_author_id_foreign')
+                ->references('id')->on('users')
+                ->nullOnDelete()
+                ->cascadeOnUpdate();
         });
     }
 
