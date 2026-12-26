@@ -8,17 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('game_settings', function (Blueprint $table): void {
-            $table->id();
-            $table->string('key', 100)->unique();
-            $table->longText('value')->nullable();
-            $table->string('group_name', 60)->default('game')->index();
-            $table->timestamps();
-        });
+        // settings_login is part of the imported emulator schema. The SQLite
+        // table is only a minimal test fixture; production must use the real table.
+        if (Schema::getConnection()->getDriverName() === 'sqlite' && !Schema::hasTable('settings_login')) {
+            Schema::create('settings_login', function (Blueprint $table): void {
+                $table->increments('id');
+                $table->string('name', 50);
+                $table->string('value', 50)->default('');
+                $table->enum('location', ['loader', 'game', 'wiki'])->default('game');
+                $table->unique('name');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('game_settings');
+        // This migration no longer owns the production settings_login table.
     }
 };
