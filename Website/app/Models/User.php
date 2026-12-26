@@ -101,16 +101,16 @@ class User extends Authenticatable
         return $value ? Carbon::parse($value) : null;
     }
 
-    public function setLastLoginAtAttribute(mixed $value): void
-    {
-        $this->attributes['LastLogin'] = $value instanceof Carbon ? $value->format('Y-m-d H:i:s') : $value;
-    }
-
     public function getCreatedAtAttribute(): ?Carbon
     {
         $value = $this->attributes['DateCreated'] ?? null;
 
         return $value ? Carbon::parse($value) : null;
+    }
+
+    public function getGenderAttribute(): string
+    {
+        return (string) ($this->attributes['Gender'] ?? 'M');
     }
 
     public function getLevelAttribute(): int
