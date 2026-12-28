@@ -10,6 +10,7 @@ $script:KeyPath = Join-Path $script:ServerDir 'conf\admin-control.key'
 $script:LogPath = ''
 $script:LogCharOffset = 0
 $script:Timer = $null
+$script:LaunchedByPanel = $false
 $script:Ui = @{}
 
 function Add-PanelLog {
@@ -112,15 +113,23 @@ function Update-ServerStatus {
 
 function Update-ServerLog {
     try {
-        $candidates = @()
-        if (Test-Path -LiteralPath $script:ServerDir) {
-            $candidates += Get-ChildItem -LiteralPath $script:ServerDir -File -Filter 'smartfox_log_*.txt' -ErrorAction SilentlyContinue
-            $logFolder = Join-Path $script:ServerDir 'logs'
-            if (Test-Path -LiteralPath $logFolder) {
-                $candidates += Get-ChildItem -LiteralPath $logFolder -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.log', '.txt') }
-            }
+        $latest = $null
+        $consoleLog = Join-Path $script:ServerDir 'control-panel-console.log'
+        if ($script:LaunchedByPanel -and (Test-Path -LiteralPath $consoleLog)) {
+            $latest = Get-Item -LiteralPath $consoleLog -ErrorAction SilentlyContinue
         }
-        $latest = $candidates | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+
+        if ($null -eq $latest) {
+            $candidates = @()
+            if (Test-Path -LiteralPath $script:ServerDir) {
+                $candidates += Get-ChildItem -LiteralPath $script:ServerDir -File -Filter 'smartfox_log_*.txt' -ErrorAction SilentlyContinue
+                $logFolder = Join-Path $script:ServerDir 'logs'
+                if (Test-Path -LiteralPath $logFolder) {
+                    $candidates += Get-ChildItem -LiteralPath $logFolder -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.log', '.txt') }
+                }
+            }
+            $latest = $candidates | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        }
         if ($null -eq $latest) { return }
 
         $path = $latest.FullName
@@ -170,14 +179,16 @@ function Start-Emulator {
     try {
         $psi = New-Object System.Diagnostics.ProcessStartInfo
         $psi.FileName = $env:ComSpec
-        $psi.Arguments = '/c start.bat'
+        $consoleLog = Join-Path $script:ServerDir 'control-panel-console.log'
+        $psi.Arguments = '/c start.bat >> "' + $consoleLog + '" 2>&1'
         $psi.WorkingDirectory = $script:ServerDir
         $psi.UseShellExecute = $false
         $psi.CreateNoWindow = $true
         $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
         $psi.EnvironmentVariables['SAERUNE_CONTROL_PANEL'] = '1'
         [void][System.Diagnostics.Process]::Start($psi)
-        Add-PanelLog 'Start command launched.'
+        $script:LaunchedByPanel = $true
+        Add-PanelLog 'Start command launched; stdout and stderr are being captured.'
         $script:Ui.StatusText.Text = 'STARTING…'
         $script:Ui.StatusBadge.Background = [System.Windows.Media.Brushes]::Goldenrod
     }
