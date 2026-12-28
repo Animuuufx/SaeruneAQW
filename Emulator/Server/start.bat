@@ -28,4 +28,4 @@ if not exist "lib\protobuf-java-4.36.1.jar" (
 -Dgui=true ^
 it.gotoandplay.smartfoxserver.SmartFoxServer
 
-@pause
+if /I not "%SAERUNE_CONTROL_PANEL%"=="1" pause
