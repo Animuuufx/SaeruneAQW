@@ -88,7 +88,8 @@ $javac = Get-Command 'javac.exe' -ErrorAction SilentlyContinue
 if ($null -ne $javac) {
     Write-Host 'The source integration is ready. Starting the Java build script...' -ForegroundColor Cyan
     $buildArguments = '/c "' + $buildBatch + '"'
-    Start-Process -FilePath $env:ComSpec -ArgumentList $buildArguments -WorkingDirectory (Split-Path -Parent $buildBatch) -Wait
+    $buildProcess = Start-Process -FilePath $env:ComSpec -ArgumentList $buildArguments -WorkingDirectory (Split-Path -Parent $buildBatch) -Wait -PassThru
+    if ($buildProcess.ExitCode -ne 0) { throw 'The Java build failed. Review the javac output and correct the errors before starting the panel.' }
     Write-Host ''
     Write-Host 'When the build succeeds, start the control panel with Start-Control-Panel.bat.' -ForegroundColor Green
 }
