@@ -4,6 +4,8 @@
  */
 package aqworlds;
 
+import aqworlds.admin.AdminControlServer;
+
 import aqworlds.config.ConfigData;
 import aqworlds.requests.RequestExceptionMessage;
 import aqworlds.requests.RequestExceptionModal;
@@ -34,12 +36,15 @@ public class Suck_MElator extends AbstractExtension {
 
     private ExtensionHelper helper;
     private World world;
+    private AdminControlServer adminControlServer;
 
     @Override
     public void init() {
         requestManage.RegisterRequests();
         helper = ExtensionHelper.instance();
         world = new World(this, helper.getZone(getOwnerZone()));
+        adminControlServer = new AdminControlServer(world, helper);
+        adminControlServer.start();
         SmartFoxServer.log.info("Emulator initialized.");
         world.db.getJdbc().run("UPDATE servers SET Online = 1, Count = 0 WHERE Name = ?", ConfigData.SERVER_NAME);
     }
@@ -221,6 +226,9 @@ public class Suck_MElator extends AbstractExtension {
 
     @Override
     public void destroy() {
+        if (adminControlServer != null) {
+            adminControlServer.stop();
+        }
         world.db.getJdbc().run("UPDATE servers SET Online = 0, Count = 0 WHERE Name = ?", ConfigData.SERVER_NAME);
         world.destroy();
         SmartFoxServer.log.info("Server destroyed.");
