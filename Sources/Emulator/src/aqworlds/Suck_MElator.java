@@ -43,7 +43,7 @@ public class Suck_MElator extends AbstractExtension {
         requestManage.RegisterRequests();
         helper = ExtensionHelper.instance();
         world = new World(this, helper.getZone(getOwnerZone()));
-        adminControlServer = new AdminControlServer(world, helper);
+        adminControlServer = new AdminControlServer(world);
         adminControlServer.start();
         SmartFoxServer.log.info("Emulator initialized.");
         world.db.getJdbc().run("UPDATE servers SET Online = 1, Count = 0 WHERE Name = ?", ConfigData.SERVER_NAME);
