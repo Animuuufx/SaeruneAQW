@@ -124,7 +124,9 @@ function Update-ServerLog {
         if ($null -eq $latest) { return }
 
         $path = $latest.FullName
-        $content = [System.IO.File]::ReadAllText($path)
+        $logStream = [System.IO.FileStream]::new($path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+        $logReader = [System.IO.StreamReader]::new($logStream, [Text.Encoding]::UTF8, $true)
+        try { $content = $logReader.ReadToEnd() } finally { $logReader.Dispose() }
         if ($path -ne $script:LogPath) {
             $script:LogPath = $path
             $lines = $content -split '\r?\n'
