@@ -18,6 +18,8 @@ return new class extends Migration
                 $table->id();
                 $table->string('Name', 32)->unique();
                 $table->string('Hash', 70);
+                // Deliberately has no database default to mirror stricter imported schemas.
+                $table->text('HouseInfo');
                 $table->unsignedTinyInteger('Access')->default(1);
                 $table->unsignedTinyInteger('ActivationFlag')->default(5);
                 $table->string('Email', 64);
