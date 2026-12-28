@@ -255,6 +255,7 @@ function Request-ServerAction {
     try {
         $response = Invoke-EmulatorCommand -Command $Action
         if ($response.StartsWith('OK|')) {
+            $script:LaunchedByPanel = $false
             Add-PanelLog ($Action.ToLower() + ' command accepted by emulator.')
             $script:Ui.RestartButton.IsEnabled = $false
             $script:Ui.ShutdownButton.IsEnabled = $false
