@@ -36,6 +36,7 @@ public final class AdminControlServer implements Runnable {
     private volatile boolean running;
     private ServerSocket serverSocket;
     private String controlKey;
+    private volatile boolean shutdownRequested;
 
     public AdminControlServer(World world, ExtensionHelper helper) {
         this.world = world;
@@ -160,7 +161,9 @@ public final class AdminControlServer implements Runnable {
         }
     }
 
-    private void startShutdown(final boolean restart) {
+    private synchronized void startShutdown(final boolean restart) {
+        if (shutdownRequested) return;
+        shutdownRequested = true;
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
