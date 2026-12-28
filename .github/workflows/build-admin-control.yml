@@ -45,7 +45,8 @@ jobs:
             Emulator/Server/javaExtensions/aqworlds/admin/**
           if-no-files-found: error
 
-      - name: Commit compiled classes
+      - name: Commit compiled classes (optional)
+        continue-on-error: true
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
