@@ -16,6 +16,14 @@ class User extends Authenticatable
     protected $table = 'users';
     public $timestamps = false;
 
+    /**
+     * Required by some imported versions of the legacy users table.
+     * The emulator expects an empty house inventory for a new account.
+     */
+    protected $attributes = [
+        'HouseInfo' => '',
+    ];
+
     protected $fillable = [
         'username', 'email', 'password', 'access_level', 'is_active',
     ];
