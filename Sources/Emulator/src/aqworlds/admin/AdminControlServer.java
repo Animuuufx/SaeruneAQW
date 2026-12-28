@@ -2,7 +2,6 @@ package aqworlds.admin;
 
 import aqworlds.world.World;
 import it.gotoandplay.smartfoxserver.SmartFoxServer;
-import it.gotoandplay.smartfoxserver.extensions.ExtensionHelper;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -29,7 +28,6 @@ public final class AdminControlServer implements Runnable {
     private static final int MAX_MESSAGE_LENGTH = 1000;
 
     private final World world;
-    private final ExtensionHelper helper;
     private final Object refreshLock = new Object();
 
     private volatile boolean running;
@@ -37,9 +35,8 @@ public final class AdminControlServer implements Runnable {
     private String controlKey;
     private volatile boolean shutdownRequested;
 
-    public AdminControlServer(World world, ExtensionHelper helper) {
+    public AdminControlServer(World world) {
         this.world = world;
-        this.helper = helper;
     }
 
     public synchronized void start() {
