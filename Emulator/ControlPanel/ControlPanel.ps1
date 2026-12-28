@@ -39,8 +39,8 @@ function Invoke-EmulatorCommand {
     try {
         $client.Connect([System.Net.IPAddress]::Parse('127.0.0.1'), $script:ControlPort)
         $stream = $client.GetStream()
-        $writer = New-Object System.IO.StreamWriter($stream, [Text.Encoding]::ASCII)
-        $reader = New-Object System.IO.StreamReader($stream, [Text.Encoding]::ASCII)
+        $writer = [System.IO.StreamWriter]::new($stream, [Text.Encoding]::ASCII)
+        $reader = [System.IO.StreamReader]::new($stream, [Text.Encoding]::ASCII)
         $writer.AutoFlush = $true
         $writer.WriteLine("$key|$Command|$encoded")
         $response = $reader.ReadLine()
@@ -282,7 +282,7 @@ function Request-ServerAction {
         </Style>
         <Style TargetType="ComboBox">
             <Setter Property="Background" Value="#17243A" />
-            <Setter Property="Foreground" Value="#142033" />
+            <Setter Property="Foreground" Value="#E8EEF7" />
             <Setter Property="Padding" Value="7,5" />
             <Setter Property="Margin" Value="3" />
         </Style>
