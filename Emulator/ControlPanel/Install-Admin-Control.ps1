@@ -3,7 +3,7 @@ $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $sourcePath = Join-Path $repoRoot 'Sources\Emulator\src\aqworlds\Suck_MElator.java'
 $serverBatch = Join-Path $repoRoot 'Emulator\Server\start.bat'
 $buildBatch = Join-Path $repoRoot 'Sources\Emulator\build-admin-extension.bat'
-$backupPath = "$sourcePath.controlpanel.bak"
+$backupPath = "${sourcePath}.controlpanel.bak"
 
 Write-Host ''
 Write-Host 'SAERUNE EMULATOR CONTROL PANEL INSTALLER' -ForegroundColor Cyan
@@ -76,7 +76,7 @@ if (Test-Path -LiteralPath $serverBatch) {
     $batchText = [System.IO.File]::ReadAllText($serverBatch)
     if ($batchText -notmatch 'SAERUNE_CONTROL_PANEL') {
         $batchText = [regex]::Replace($batchText, '(?m)^@pause\s*$', 'if /I not "%SAERUNE_CONTROL_PANEL%"=="1" pause', 1)
-        $serverBatchBackup = "$serverBatch.controlpanel.bak"
+        $serverBatchBackup = "${serverBatch}.controlpanel.bak"
         if (-not (Test-Path -LiteralPath $serverBatchBackup)) { Copy-Item -LiteralPath $serverBatch -Destination $serverBatchBackup }
         [System.IO.File]::WriteAllText($serverBatch, $batchText, [System.Text.UTF8Encoding]::new($false))
         Write-Host 'Server\start.bat updated for hidden panel launches.' -ForegroundColor Green
