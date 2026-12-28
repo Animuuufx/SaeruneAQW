@@ -35,7 +35,7 @@ function Invoke-EmulatorCommand {
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($Payload))
     $client = New-Object System.Net.Sockets.TcpClient
     $client.SendTimeout = 3000
-    $client.ReceiveTimeout = 5000
+    $client.ReceiveTimeout = 60000
     try {
         $client.Connect([System.Net.IPAddress]::Parse('127.0.0.1'), $script:ControlPort)
         $stream = $client.GetStream()
