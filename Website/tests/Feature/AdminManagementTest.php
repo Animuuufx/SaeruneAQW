@@ -223,6 +223,7 @@ class AdminManagementTest extends TestCase
             'Email' => 'newadventurer@saerune.test',
             'Access' => 1,
             'ActivationFlag' => 5,
+            'HouseInfo' => '',
         ]);
     }
 }
