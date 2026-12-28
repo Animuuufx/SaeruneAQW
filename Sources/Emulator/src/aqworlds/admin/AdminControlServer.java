@@ -9,7 +9,6 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
-import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
@@ -181,23 +180,15 @@ public final class AdminControlServer implements Runnable {
 
                     if (restart) {
                         SmartFoxServer.log.warning("[ADMIN CONTROL] Restart requested.");
-                        Method rebootMethod = helper.getClass().getMethod("rebootServer");
-                        rebootMethod.invoke(helper);
-                        return;
+                        // Match the emulator's existing Restart task: relaunch start.bat, then exit this JVM.
+                        Runtime.getRuntime().exec("cmd /c start start.bat");
+                    } else {
+                        SmartFoxServer.log.warning("[ADMIN CONTROL] Shutdown requested.");
                     }
-
-                    SmartFoxServer.log.warning("[ADMIN CONTROL] Shutdown requested.");
                     System.exit(0);
                 } catch (Exception ex) {
                     SmartFoxServer.log.severe("Admin control " + (restart ? "restart" : "shutdown")
                             + " failed: " + ex.getMessage());
-                    if (restart) {
-                        try {
-                            Runtime.getRuntime().exec(new String[]{"cmd", "/c", "start", "start.bat"});
-                        } catch (IOException restartError) {
-                            SmartFoxServer.log.severe("Restart fallback failed: " + restartError.getMessage());
-                        }
-                    }
                     System.exit(1);
                 }
             }
