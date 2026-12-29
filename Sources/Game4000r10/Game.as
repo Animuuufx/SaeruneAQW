@@ -1638,6 +1638,9 @@ package
                         default:
                             trace(("[Resp] ERR unhandled json cmd: " + cmd));
                             break;
+                        case "cvu":
+                            updateCoreValues(resObj.o);
+                            break;
                         case "friendshipStats":
                             intf = getInterface("friendship_ui");
                             if (intf != null)
