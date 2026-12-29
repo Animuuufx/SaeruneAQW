@@ -108,12 +108,11 @@ public class Message implements IRequest {
                     }
                     break;
                 default:
-                    int access = (Integer) user.properties.get(Users.ACCESS);
-
-                    // The shipped Flash client only registers "zone" and
-                    // "moderator" as public chat channels. It silently drops
-                    // "administrator", "gm", and "owner" chatm messages.
-                    channel = access >= 40 ? "moderator" : "zone";
+                    // Chat presentation is resolved from the sender's
+                    // database-backed rank data by the client. All room chat
+                    // uses the normal zone channel; the rank prefix and colors
+                    // are not tied to legacy numeric access levels.
+                    channel = "zone";
 
                     if (room == null) {
                         throw new RequestExceptionMessage("Unable to send chat message because the current room is unavailable.");
