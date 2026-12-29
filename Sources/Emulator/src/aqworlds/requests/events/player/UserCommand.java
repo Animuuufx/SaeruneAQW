@@ -693,11 +693,17 @@ public class UserCommand implements IRequest {
                 world.sendServerMessage(message.substring(1));
             } else {
                 StaffManager.Rank staffRank = world.staffManager.getRank(user);
-                String prefix = staffRank.prefix.isEmpty() ? "" : "[" + staffRank.prefix + "] ";
-                String broadcast = "<font color=\"#" + staffRank.chatColor + "\">"
-                        + prefix + username + ": " + message + "</font>";
 
-                world.send(new String[]{"server", broadcast}, world.zone.getChannelList());
+                // Use the normal world-chat protocol so the client can apply the
+                // sender's database-backed rank prefix and chat color. Generic
+                // server notices render as plain text and do not interpret HTML.
+                world.send(new String[]{
+                    "chatm",
+                    "world~" + message,
+                    username,
+                    "1"
+                }, world.zone.getChannelList());
+
                 SmartFoxServer.log.info("[STAFF BROADCAST] " + staffRank.name + " " + username + ": " + message);
             }
 
