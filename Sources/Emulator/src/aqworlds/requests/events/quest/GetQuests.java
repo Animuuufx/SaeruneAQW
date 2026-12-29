@@ -164,7 +164,7 @@ public class GetQuests implements IRequest {
         q.put("quests", arrQuests);
 
         world.send(q, user);
-        if (user.isAdmin() || user.isModerator()) {
+        if (world.staffManager.hasPermission(user, "staff.debug.quest_ids")) {
             world.send(new String[]{"server", "QuestsID: " + Arrays.toString(params).split("\\[")[1].split("]")[0]}, user);
         }
     }
