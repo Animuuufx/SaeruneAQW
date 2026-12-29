@@ -24,7 +24,7 @@ public class ServerMessages implements Runnable {
     private User getRandomUser() {
         List users = this.world.zone.getUserList();
         User user = (User)users.get(this.rand.nextInt(users.size()));
-        return !user.isAdmin() && !user.isModerator() ? user : this.getRandomUser();
+        return !this.world.staffManager.isStaff(user) ? user : this.getRandomUser();
     }
 
     public void run() {
