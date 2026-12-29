@@ -29,6 +29,8 @@ Existing accounts are assigned once from their old Access value:
 
 The `Prefix` column stores the text without square brackets. The client adds brackets when rendering it. Leave the Player prefix empty.
 
+Each rank also stores `LabelColor` and `ChatColor` as six-digit RGB hex values. The client uses those values for the character nameplate and chat. Player uses a blank prefix and the normal zone chat color, so it renders as `Username: message`.
+
 ## Create a custom rank
 
 Example: a limited-time Event Tester role that can preview selected event items but has no staff commands.
@@ -56,7 +58,7 @@ SET StaffRankID = (SELECT id FROM staff_ranks WHERE Name = 'Event Tester' LIMIT 
 WHERE Name = 'PlayerName';
 ```
 
-Players must log out and back in after their rank or permissions change. The emulator loads ranks and permissions when it starts.
+After changing ranks, permissions, or player assignments in phpMyAdmin, an Administrator or Owner can run `/clear staff`. This reloads the rank/permission definitions and reapplies them to all online players, so they do not need to relog.
 
 ## Permission system
 
@@ -74,7 +76,10 @@ Common keys used by the emulator:
 | `staff.moderation.clear_cache` | Refresh emulator data caches |
 | `staff.moderation.override_rank_protection` | Override equal/higher-rank moderation protection |
 | `staff.chat.broadcast` | Use the staff broadcast command |
+| `staff.chat.emote_all` | Send an emote to everyone in the room |
 | `staff.players.goto_bypass` | Bypass another player's goto preference |
+| `staff.players.ignore_preferences` | Bypass player invitation preferences |
+| `staff.players.change_gender` | Use the staff gender-change command |
 | `staff.players.grant_item` | Grant items through staff commands |
 | `staff.players.grant_gold` | Grant gold |
 | `staff.players.grant_coins` | Grant AC |
@@ -95,6 +100,13 @@ Common keys used by the emulator:
 | `staff.debug.captest` | Use the /captest chat command |
 | `staff.debug.room_frame` | View room-frame debug output |
 | `staff.debug.quest_ids` | View quest debug information |
+| `staff.debug.shop_id` | View a missing shop ID for debugging |
+| `staff.duel.same_ip_bypass` | Bypass the same-network duel restriction |
+| `staff.trade.with_staff` | Trade with protected staff ranks |
+| `staff.trade.protected` | Protect this rank from regular-player trade requests |
+| `staff.auction.buy_from_staff` | Buy auctions listed by protected staff ranks |
+| `staff.auction.buy_from_players` | Allow staff to buy regular-player auctions |
+| `staff.auction.protected_seller` | Protect this rank as an auction seller |
 | `content.staff` | Access legacy Staff=1 shops/items and staff-only maps |
 | `content.preview` | Access content specifically marked for preview testers |
 
