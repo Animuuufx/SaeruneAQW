@@ -60,14 +60,21 @@ public class BuyAuctionItem implements IRequest {
                 }
 
                 int inventoryCount = world.db.getJdbc().queryForInt("SELECT COUNT(*) AS rowcount FROM users_items LEFT JOIN items ON items.id = users_items.ItemID WHERE Equipment NOT IN ('ho','hi') AND Bank = 0 AND UserID = ? AND ItemID NOT IN (?)", user.properties.get(Users.DATABASE_ID), item.getId());
-                int sellerAccess = world.db.getJdbc().queryForInt("SELECT Access FROM users WHERE id = ?", auctionResult.getInt("UserID"));
+                int sellerRankId = world.db.getJdbc().queryForInt("SELECT StaffRankID FROM users WHERE id = ?", SellerID);
+                aqworlds.world.StaffManager.Rank sellerRank = world.staffManager.getRank(sellerRankId);
+                boolean sellerIsStaff = sellerRank != null && sellerRank.isStaff;
+                String itemPermission = item.getRequiredPermission();
+
                 if (item.isUpgrade() && (Integer) user.properties.get(Users.UPGRADE_DAYS) < 0) {
                     buy.put("strMessage", "This item is member only!");
                 } else if (item.getLevel() > (Integer) user.properties.get(Users.LEVEL)) {
                     buy.put("strMessage", "Level requirement not met!");
-                } else if (item.isStaff() && !user.isAdmin() && !user.isModerator() || sellerAccess >= 40 && !user.isAdmin() && !user.isModerator()) {
+                } else if (itemPermission != null && !world.staffManager.hasPermission(user, itemPermission)) {
+                    buy.put("strMessage", "Your rank does not have access to this item!");
+                } else if (sellerIsStaff && !world.staffManager.hasPermission(user, "staff.auction.buy_from_staff")) {
                     buy.put("strMessage", "Test Item: Cannot be purchased yet!");
-                } else if ((user.isAdmin() || user.isModerator()) && sellerAccess < 40) {
+                } else if (world.staffManager.isStaff(user) && !sellerIsStaff
+                        && !world.staffManager.hasPermission(user, "staff.auction.buy_from_players")) {
                     buy.put("strMessage", "Staff restriction: unable to buy player items!");
                 } else if (inventoryCount >= (Integer)user.properties.get(Users.SLOTS_BAG)) {
                     buy.put("strMessage", "Inventory Full!");
