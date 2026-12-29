@@ -319,10 +319,12 @@ public class UserCommand implements IRequest {
             } catch (InterruptedException ex) {
             }
         } else if (cmd.equals(UserCommand.BAN)) {
-            QueryResult userResult = world.db.getJdbc().query("SELECT id, Access FROM users WHERE Name = ? FOR UPDATE", params[1]);
+            QueryResult userResult = world.db.getJdbc().query("SELECT id, Access, StaffRankID FROM users WHERE Name = ? FOR UPDATE", params[1]);
             if (userResult.next()) {
                 int userId = userResult.getInt("id");
                 int access = userResult.getInt("Access");
+                int targetRankId = userResult.getInt("StaffRankID");
+                StaffManager.Rank targetRank = world.staffManager.getRank(targetRankId);
                 userResult.close();
 
                 if (access <= 0) {
@@ -335,7 +337,11 @@ public class UserCommand implements IRequest {
                     world.users.log(user, "Modban initiated", "User " + params[1].toLowerCase() + " unbanned by " + user.properties.get(Users.USERNAME) + ".");
                     world.send(new String[]{"server", "User " + params[1].toLowerCase() + " has been unbanned."}, user);
                 } else {
-                    if (access >= 40) throw new RequestExceptionMessage("Invalid /modban request.");
+                    if (targetRank != null && targetRank.isStaff
+                            && world.staffManager.getPriority(user) <= targetRank.priority
+                            && !world.staffManager.hasPermission(user, "staff.moderation.override_rank_protection")) {
+                        throw new RequestExceptionMessage("You cannot ban a player with an equal or higher staff rank.");
+                    }
                     world.db.getJdbc().run("UPDATE users SET Access = 0 WHERE id = ?", userId);
                     SmartFoxServer.log.warning(user.getName() + " initiated ban : " + params[1].toLowerCase());
 
@@ -616,7 +622,8 @@ public class UserCommand implements IRequest {
             User client = world.zone.getUserByName(params[1].toLowerCase());
             if (client == null) return;
             if (world.staffManager.isStaff(client)
-                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client))
+                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client)
+                    && !world.staffManager.hasPermission(user, "staff.moderation.override_rank_protection"))
                 throw new RequestExceptionMessage("You cannot kick a player with an equal or higher staff rank.");
             world.users.kick(client);
         } else if (cmd.equals(UserCommand.CLEAR)) {
@@ -642,7 +649,8 @@ public class UserCommand implements IRequest {
                 throw new RequestExceptionMessage("Player \"" + params[1].toLowerCase() + "\" could not be found.");
 
             if (world.staffManager.isStaff(client)
-                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client))
+                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client)
+                    && !world.staffManager.hasPermission(user, "staff.moderation.override_rank_protection"))
                 throw new RequestExceptionMessage("You cannot pull a player with an equal or higher staff rank.");
 
             Room clientRoom = world.zone.getRoom(client.getRoom());
