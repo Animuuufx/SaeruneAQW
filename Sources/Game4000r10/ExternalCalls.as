@@ -90,8 +90,6 @@ package
         public function showIt(_arg_1:String):void
         {
             var _local_3:String;
-            var _local_4:URLRequest;
-            var _local_5:URLLoader;
             var _local_2:Boolean = this.isWeb;
             switch (_arg_1)
             {
@@ -102,12 +100,6 @@ package
                 case "signup":
                     _local_3 = encodeURIComponent(String(this.rootClass.world.myAvatar.objData.UserID));
                     navigateToURL(new URLRequest(("https://www.aq.com/aw-welcome.asp?id=" + _local_3)), "_blank");
-                    _local_4 = new URLRequest((("https://www.aq.com/game/quest.asp?userid=" + _local_3) + "&qvalue=1"));
-                    _local_4.method = URLRequestMethod.GET;
-                    _local_5 = new URLLoader();
-                    _local_5.addEventListener(IOErrorEvent.IO_ERROR, this.onQuestTrackError, false, 0, true);
-                    _local_5.addEventListener(SecurityErrorEvent.SECURITY_ERROR, this.onQuestTrackSecurityError, false, 0, true);
-                    _local_5.load(_local_4);
                     break;
                 case "login":
                     break;
@@ -162,35 +154,10 @@ package
 
         public function logQuestProgress(uid:int, qsVal:String):void
         {
-            var userIdEnc:String;
-            var qsValEnc:String;
-            var request:URLRequest;
-            var loader:URLLoader;
-            try
-            {
-                userIdEnc = encodeURIComponent(String(this.rootClass.world.myAvatar.objData.UserID));
-                qsValEnc = encodeURIComponent(qsVal);
-                request = new URLRequest(((("https://www.aq.com/game/quest.asp?userid=" + userIdEnc) + "&qvalue=") + qsValEnc));
-                request.method = URLRequestMethod.GET;
-                loader = new URLLoader();
-                loader.addEventListener(IOErrorEvent.IO_ERROR, this.onQuestTrackError, false, 0, true);
-                loader.addEventListener(SecurityErrorEvent.SECURITY_ERROR, this.onQuestTrackSecurityError, false, 0, true);
-                loader.load(request);
-            }
-            catch(e:Error)
-            {
-                trace(("[Game] ERR quest tracking request: " + e.message));
-            };
-        }
-
-        private function onQuestTrackError(_arg_1:IOErrorEvent):void
-        {
-            trace(("[Game] ERR quest tracking IO: " + _arg_1.text));
-        }
-
-        private function onQuestTrackSecurityError(_arg_1:SecurityErrorEvent):void
-        {
-            trace(("[Game] ERR quest tracking security: " + _arg_1.text));
+            // Saerune does not use AQWorlds' external quest analytics endpoint.
+            // Actual quest state is handled by the Saerune game server.
+            // Keep this method as a no-op because the client calls it during
+            // initialization and login.
         }
 
         public function getGroup():int
