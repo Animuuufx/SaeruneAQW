@@ -12,6 +12,21 @@ on:
       - 'Sources/Emulator/src/aqworlds/requests/events/player/RetrieveUserData.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java'
       - 'Sources/Emulator/src/aqworlds/requests/RequestManage.java'
+      - 'Sources/Emulator/src/aqworlds/world/StaffManager.java'
+      - 'Sources/Emulator/src/aqworlds/world/World.java'
+      - 'Sources/Emulator/src/aqworlds/world/users/Users.java'
+      - 'Sources/Emulator/src/aqworlds/db/model/Item.java'
+      - 'Sources/Emulator/src/aqworlds/db/model/Shop.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/auction/BuyAuctionItem.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/duel/DuelInvite.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/map/MoveToCell.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/quest/GetQuests.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/trade/TradeAccept.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/trade/TradeRequest.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/item/BuyItem.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/item/EquipItem.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/shop/LoadShop.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/player/IsModerator.java'
       - '.github/workflows/build-admin-control.yml'
   workflow_dispatch:
 
@@ -57,7 +72,22 @@ jobs:
             Sources/Emulator/src/aqworlds/requests/events/chat/Message.java \
             Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java \
             Sources/Emulator/src/aqworlds/requests/events/war/LoadWarVars.java \
-            Sources/Emulator/src/aqworlds/requests/events/player/RetrieveUserData.java
+            Sources/Emulator/src/aqworlds/requests/events/player/RetrieveUserData.java \
+            Sources/Emulator/src/aqworlds/world/StaffManager.java \
+            Sources/Emulator/src/aqworlds/world/World.java \
+            Sources/Emulator/src/aqworlds/world/users/Users.java \
+            Sources/Emulator/src/aqworlds/db/model/Item.java \
+            Sources/Emulator/src/aqworlds/db/model/Shop.java \
+            Sources/Emulator/src/aqworlds/requests/events/auction/BuyAuctionItem.java \
+            Sources/Emulator/src/aqworlds/requests/events/duel/DuelInvite.java \
+            Sources/Emulator/src/aqworlds/requests/events/map/MoveToCell.java \
+            Sources/Emulator/src/aqworlds/requests/events/quest/GetQuests.java \
+            Sources/Emulator/src/aqworlds/requests/events/trade/TradeAccept.java \
+            Sources/Emulator/src/aqworlds/requests/events/trade/TradeRequest.java \
+            Sources/Emulator/src/aqworlds/requests/events/item/BuyItem.java \
+            Sources/Emulator/src/aqworlds/requests/events/item/EquipItem.java \
+            Sources/Emulator/src/aqworlds/requests/events/shop/LoadShop.java \
+            Sources/Emulator/src/aqworlds/requests/events/player/IsModerator.java
 
       - name: Upload compiled classes
         uses: actions/upload-artifact@v6
@@ -72,6 +102,21 @@ jobs:
             Emulator/Server/javaExtensions/aqworlds/requests/events/mail/**
             Emulator/Server/javaExtensions/aqworlds/requests/events/war/LoadWarVars.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/RetrieveUserData.class
+            Emulator/Server/javaExtensions/aqworlds/world/StaffManager*.class
+            Emulator/Server/javaExtensions/aqworlds/world/World*.class
+            Emulator/Server/javaExtensions/aqworlds/world/users/Users*.class
+            Emulator/Server/javaExtensions/aqworlds/db/model/Item.class
+            Emulator/Server/javaExtensions/aqworlds/db/model/Shop.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/auction/BuyAuctionItem.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/duel/DuelInvite.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/map/MoveToCell.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/quest/GetQuests.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeAccept.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeRequest.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/item/BuyItem.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/item/EquipItem.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/shop/LoadShop.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/player/IsModerator.class
           if-no-files-found: error
 
       - name: Commit compiled classes (optional)
@@ -82,6 +127,10 @@ jobs:
           git add Emulator/Server/javaExtensions/aqworlds/Suck_MElator.class Emulator/Server/javaExtensions/aqworlds/admin/ Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class Emulator/Server/javaExtensions/aqworlds/requests/RequestManage.class Emulator/Server/javaExtensions/aqworlds/requests/events/mail/
           git add Emulator/Server/javaExtensions/aqworlds/requests/events/war/LoadWarVars.class
           git add Emulator/Server/javaExtensions/aqworlds/requests/events/player/RetrieveUserData.class
+          git add Emulator/Server/javaExtensions/aqworlds/world/StaffManager*.class Emulator/Server/javaExtensions/aqworlds/world/World*.class Emulator/Server/javaExtensions/aqworlds/world/users/Users*.class
+          git add Emulator/Server/javaExtensions/aqworlds/db/model/Item.class Emulator/Server/javaExtensions/aqworlds/db/model/Shop.class
+          git add Emulator/Server/javaExtensions/aqworlds/requests/events/auction/BuyAuctionItem.class Emulator/Server/javaExtensions/aqworlds/requests/events/duel/DuelInvite.class Emulator/Server/javaExtensions/aqworlds/requests/events/map/MoveToCell.class Emulator/Server/javaExtensions/aqworlds/requests/events/quest/GetQuests.class
+          git add Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeAccept.class Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeRequest.class Emulator/Server/javaExtensions/aqworlds/requests/events/item/BuyItem.class Emulator/Server/javaExtensions/aqworlds/requests/events/item/EquipItem.class Emulator/Server/javaExtensions/aqworlds/requests/events/shop/LoadShop.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/IsModerator.class
           if git diff --cached --quiet; then
             echo 'Compiled classes are already up to date.'
           else
