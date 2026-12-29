@@ -62,7 +62,7 @@ public class BuyAuctionItem implements IRequest {
                 int inventoryCount = world.db.getJdbc().queryForInt("SELECT COUNT(*) AS rowcount FROM users_items LEFT JOIN items ON items.id = users_items.ItemID WHERE Equipment NOT IN ('ho','hi') AND Bank = 0 AND UserID = ? AND ItemID NOT IN (?)", user.properties.get(Users.DATABASE_ID), item.getId());
                 int sellerRankId = world.db.getJdbc().queryForInt("SELECT StaffRankID FROM users WHERE id = ?", SellerID);
                 aqworlds.world.StaffManager.Rank sellerRank = world.staffManager.getRank(sellerRankId);
-                boolean sellerIsStaff = sellerRank != null && sellerRank.isStaff;
+                boolean sellerIsProtected = world.staffManager.hasRankPermission(sellerRankId, "staff.auction.protected_seller");
                 String itemPermission = item.getRequiredPermission();
 
                 if (item.isUpgrade() && (Integer) user.properties.get(Users.UPGRADE_DAYS) < 0) {
@@ -71,7 +71,7 @@ public class BuyAuctionItem implements IRequest {
                     buy.put("strMessage", "Level requirement not met!");
                 } else if (itemPermission != null && !world.staffManager.hasPermission(user, itemPermission)) {
                     buy.put("strMessage", "Your rank does not have access to this item!");
-                } else if (sellerIsStaff && !world.staffManager.hasPermission(user, "staff.auction.buy_from_staff")) {
+                } else if (sellerIsProtected && !world.staffManager.hasPermission(user, "staff.auction.buy_from_staff")) {
                     buy.put("strMessage", "Test Item: Cannot be purchased yet!");
                 } else if (world.staffManager.isStaff(user) && !sellerIsStaff
                         && !world.staffManager.hasPermission(user, "staff.auction.buy_from_players")) {
