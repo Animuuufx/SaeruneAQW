@@ -818,6 +818,7 @@ package
                             world.initAchievements();
                             readIA1Preferences();
                             loadGameMenu();
+                            mailStart();
                             try
                             {
                                 if (((avt.objData.guild == null) && (!(pendingSelfGuild == null))))
