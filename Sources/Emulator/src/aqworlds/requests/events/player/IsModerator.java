@@ -21,7 +21,7 @@ public class IsModerator implements IRequest {
         if (target != null) {
             JSONObject isModerator = new JSONObject();
             isModerator.put("cmd", "isModerator");
-            isModerator.put("val", target.isAdmin() || target.isModerator());
+            isModerator.put("val", world.staffManager.isStaff(target));
             isModerator.put("unm", target.properties.get(Users.USERNAME));
             world.send(isModerator, user);
         }
