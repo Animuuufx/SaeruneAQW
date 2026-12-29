@@ -116,11 +116,16 @@ public class Action implements IRequest {
             DamageType type = DamageType.NONE;
             int damage = 0;
             double effectDamage = 0.0;
+            boolean supportTarget = "f".equals(skill.getTarget()) || "s".equals(skill.getTarget());
 
             String tgtType = target.split(":")[0];
             int tgtId = Integer.parseInt(target.split(":")[1]);
 
             if (tgtType.equals("m")) {
+                // Friendly and self-targeted skills must never be redirected
+                // to monsters by a forged client packet.
+                if (supportTarget) continue;
+
                 MonsterAttack ai = monsters.get(tgtId);
 
                 if (ai == null) continue;
@@ -202,55 +207,66 @@ public class Action implements IRequest {
 
                 if (!user.properties.get(Users.FRAME).equals(userTgt.properties.get(Users.FRAME))) return;
 
+                // A self-targeted skill must remain on its caster. Friendly
+                // targets in PvP must be on the caster's team.
+                if ("s".equals(skill.getTarget()) && userTgt.getUserId() != user.getUserId()) continue;
+
+                if ("f".equals(skill.getTarget()) && area.isPvP()) {
+                    Integer sourceTeam = (Integer) user.properties.get(Users.PVP_TEAM);
+                    Integer targetTeam = (Integer) userTgt.properties.get(Users.PVP_TEAM);
+                    if (sourceTeam == null || targetTeam == null || !sourceTeam.equals(targetTeam)) continue;
+                }
+
                 Set<RemoveAura> userTgtAuras = (Set<RemoveAura>) userTgt.properties.get(Users.AURAS);
                 Stats userStats = (Stats) userTgt.properties.get(Users.STATS);
-
-                type = skill.getDamage() > 0 ? Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), userStats.get$tdo(), stats.get$tcr()) : DamageType.HIT;
-
-                for (Object o : ((JSONObject) user.properties.get(Users.EQUIPMENT)).values()) {
-                    Item item = world.items.get(((JSONObject) o).getInt("ItemID"));
-                    if(item.getMeta() != null && item.getMeta().contains(":")) {
-                        for (String sMeta : item.getMeta().split(",")) {
-                            String[] param = sMeta.split(":");
-                            String metaType = param[0].toLowerCase();
-                            double value = Double.parseDouble(param[1]);
-
-                            if(metaType.equals("dmgall")) {
-                                double increase = 1 + value;
-                                damage *= increase > 0 ? increase : 0;
-                            }
-                        }
-                    }
-                }
-
-                damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
-                damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, userAuras), userTgtAuras);
-
-                if(world.users.itemEffect(user) > 0) {
-                    damage *= (Double) world.users.itemEffect(user);
-                }
-
-                processUser(userTgt, damage);
-
                 UserState userState = (UserState) userTgt.properties.get(Users.USER_STATE);
 
-                if (damage < 0) type = DamageType.HIT;
-                else if (damage == 0) type = DamageType.MISS;
-                else if (userState.getHealth() <= 0) userState.setState(Users.STATE_DEAD);
-                else if (userState.getHealth() > 0) userState.setState(Users.STATE_COMBAT);
-
-                if (skill.getTarget().equals("f") || skill.getTarget().equals("s"))
+                if (supportTarget) {
+                    // Positive-damage f/s skills are buffs, not attacks.
+                    // Do not run damage against the caster or a friendly target.
+                    // Negative damage remains available for healing abilities.
                     type = DamageType.HIT;
+
+                    if (skill.getDamage() < 0) {
+                        damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
+                        damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, userAuras), userTgtAuras);
+
+                        if (world.users.itemEffect(user) > 0) {
+                            damage *= (Double) world.users.itemEffect(user);
+                        }
+
+                        processUser(userTgt, damage);
+                    }
+                } else {
+                    type = skill.getDamage() > 0 ? Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), userStats.get$tdo(), stats.get$tcr()) : DamageType.HIT;
+
+                    damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
+                    damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, userAuras), userTgtAuras);
+
+                    if (world.users.itemEffect(user) > 0) {
+                        damage *= (Double) world.users.itemEffect(user);
+                    }
+
+                    processUser(userTgt, damage);
+
+                    if (damage < 0) type = DamageType.HIT;
+                    else if (damage == 0) type = DamageType.MISS;
+                    else if (userState.getHealth() <= 0) userState.setState(Users.STATE_DEAD);
+                    else if (userState.getHealth() > 0) userState.setState(Users.STATE_COMBAT);
+                }
 
                 if (area.isPvP()) ct.put("pvp", world.rooms.getPvPResult(room));
 
+                // Aura handling is shared by hostile attacks, friendly buffs,
+                // and self buffs. A buff still succeeds even though it deals
+                // no direct damage.
                 if (world.skillsAura.containsKey(skill.getId()) && (type == DamageType.HIT || type == DamageType.CRITICAL)) {
                     for (Map.Entry<Object, Object> entry : world.skillsAura.entries()) {
                         int skillId = (Integer) entry.getKey();
                         int auraId = (Integer) entry.getValue();
 
                         Aura aura = world.auras.get(auraId);
-                        if (skill.getId() == skillId && Math.random() <= aura.getChance()) {
+                        if (skill.getId() == skillId && aura != null && Math.random() <= aura.getChance()) {
                             auras.add(applyAura(world, userTgt, auraId, fromTarget, damage));
                         }
                     }
@@ -259,7 +275,11 @@ public class Action implements IRequest {
                 p.put(userTgt.getName(), userState.getData());
             }
 
-            a.add(Damage.getDamageResult(fromTarget, target, damage, type));
+            // Buff-only f/s skills acknowledge the action through sarsa but
+            // must not create a hit/damage result for their friendly target.
+            if (!supportTarget || skill.getDamage() < 0) {
+                a.add(Damage.getDamageResult(fromTarget, target, damage, type));
+            }
         }
 
         if (landedMonsterHit) {
