@@ -563,14 +563,10 @@ public final class MailRequests {
 
             // Update the live character state only after the database transaction commits.
             user.properties.put(Users.CLASS_POINTS, newCp);
-            if (newLevel != currentLevel) {
+            boolean leveledUp = newLevel != currentLevel;
+            if (leveledUp) {
                 user.properties.put(Users.LEVEL, newLevel);
                 world.users.sendStats(user, true);
-                JSONObject levelUp = new JSONObject();
-                levelUp.put("cmd", "levelUp");
-                levelUp.put("intLevel", newLevel);
-                levelUp.put("intExpToLevel", world.getExpToLevel(newLevel));
-                world.send(levelUp, user);
             }
 
             if (!addedItems.isEmpty()) {
@@ -598,6 +594,15 @@ public final class MailRequests {
                     reward.put("iCP", newCp - currentCp);
                 }
                 world.send(reward, user);
+            }
+
+            if (leveledUp) {
+                JSONObject levelUp = new JSONObject();
+                levelUp.put("cmd", "levelUp");
+                levelUp.put("intLevel", newLevel);
+                levelUp.put("intExpToLevel", world.getExpToLevel(newLevel));
+                levelUp.put("xp", newExp);
+                world.send(levelUp, user);
             }
 
             for (Map.Entry<Integer, Integer> entry : reputationRewards.entrySet()) {
