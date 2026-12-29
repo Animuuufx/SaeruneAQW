@@ -440,7 +440,6 @@ public class UserCommand implements IRequest {
                 mail.put("from", senderName);
                 mail.put("subj", subject);
                 mail.put("sent", (int) (System.currentTimeMillis() / 1000L));
-                mail.put("exp", 0);
                 mail.put("read", 0);
                 mail.put("att", JSONArray.fromObject(attachments.toString()));
 
