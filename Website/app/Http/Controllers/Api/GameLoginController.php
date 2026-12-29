@@ -59,6 +59,15 @@ class GameLoginController extends Controller
                 'unm' => strtolower($user->Name),
                 'sToken' => $user->getAuthPassword(),
                 'iAccess' => (int) $user->Access,
+                // The Flash ServerList filters each server against the
+                // player's level before it creates the clickable server row.
+                'iLevel' => (int) $user->Level,
+                'iAge' => (int) $user->Age,
+                'iUpgDays' => (int) $user->UpgradeDays,
+                // Saerune currently has no Moglin-Sage-only restriction or
+                // email-verification gate in the website account flow.
+                'bCCOnly' => 0,
+                'iEmailStatus' => 3,
                 'userid' => (int) $user->id,
             ],
             'servers' => $servers,
