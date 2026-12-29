@@ -2093,6 +2093,32 @@ package
             return (Number(this.objData.bStaff) == 1);
         }
 
+        public function hasStaffPermission(permission:String):Boolean
+        {
+            if (this.objData == null || this.objData.staffPermissions == null)
+            {
+                return false;
+            };
+
+            var permissions:Object = this.objData.staffPermissions;
+            var key:String = permission.toLowerCase();
+            if (Number(permissions["*"]) == 1 || Number(permissions[key]) == 1)
+            {
+                return true;
+            };
+
+            var dot:int = key.lastIndexOf(".");
+            while (dot > 0)
+            {
+                if (Number(permissions[key.substring(0, dot) + ".*"]) == 1)
+                {
+                    return true;
+                };
+                dot = key.lastIndexOf(".", dot - 1);
+            };
+            return false;
+        }
+
         public function isEmailVerified():Boolean
         {
             return (this.objData.intActivationFlag == 5);
