@@ -439,26 +439,44 @@ public class UserCommand implements IRequest {
                 world.rooms.joinRoom(room, client, userFrame, userPad);
             }
         } else if (cmd.equals(UserCommand.YELL)) {
-            if (params[1].startsWith("@")) {
-                world.sendServerMessage(params[1].substring(1));
-            } else {
-                String username = user.getName();
-                String message = params[1];
+            if (params.length < 2 || params[1].trim().isEmpty()) {
+                throw new RequestExceptionMessage("Please enter a message to broadcast.");
+            }
 
-                switch((Integer) user.properties.get(Users.ACCESS)){
+            String username = user.getName();
+            String message = params[1].trim();
+
+            if (message.startsWith("@")) {
+                world.sendServerMessage(message.substring(1));
+            } else {
+                int access = (Integer) user.properties.get(Users.ACCESS);
+                String staffRank;
+
+                switch (access) {
                     case 100:
-                        world.send(new String[]{"owner", "(" + username + "): " + message}, world.zone.getChannelList());
+                        staffRank = "Owner";
                         break;
                     case 90:
-                        world.send(new String[]{"gm", "(" + username + "): " + message}, world.zone.getChannelList());
+                        staffRank = "Game Master";
                         break;
                     case 60:
-                        world.send(new String[]{"administrator", "(" + username + "): " + message}, world.zone.getChannelList());
+                        staffRank = "Administrator";
                         break;
                     case 40:
-                        world.send(new String[]{"moderator", "(" + username + "): " + message}, world.zone.getChannelList());
+                        staffRank = "Moderator";
                         break;
+                    default:
+                        throw new RequestExceptionMessage("You do not have permission to broadcast.");
                 }
+
+                // The Flash client supports the "moderator" channel, but not
+                // the legacy "owner", "gm", or "administrator" channel names.
+                world.send(new String[]{
+                    "moderator",
+                    "[" + staffRank + "] (" + username + "): " + message
+                }, world.zone.getChannelList());
+
+                SmartFoxServer.log.info("[STAFF BROADCAST] " + staffRank + " " + username + ": " + message);
             }
 
         } else if (cmd.equals(UserCommand.CHANGE_GENDER)) {
