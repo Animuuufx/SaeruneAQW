@@ -1869,7 +1869,7 @@ package
                             break;
                         case "shop":
                             cmd = null;
-                            if (this.r.world.myAvatar.objData.intAccessLevel >= 40)
+                            if (this.r.world.myAvatar.hasStaffPermission("staff.shop.open"))
                             {
                                 if (params.length > 1)
                                 {
