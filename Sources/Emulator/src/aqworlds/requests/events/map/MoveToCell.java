@@ -57,7 +57,7 @@ public class MoveToCell implements IRequest {
         world.sendToRoomButOne(new String[]{"uotls", user.getName(), sb.toString()}, user, room);
 
         Area area = world.areas.get(room.getName().split("-")[0]);
-        if (user.isAdmin() || user.isModerator()) world.send(new String[]{"server", "Room Frame: " + user.properties.put("frame", frame)}, user);
+        if (world.staffManager.hasPermission(user, "staff.debug.room_frame")) world.send(new String[]{"server", "Room Frame: " + user.properties.put("frame", frame)}, user);
         if (area != null) user.properties.put(Users.LAST_AREA, room.getName().split("-")[0] + "|" + frame + "|" + pad);
     }
 }
