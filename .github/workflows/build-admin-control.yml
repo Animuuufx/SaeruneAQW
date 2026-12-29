@@ -6,6 +6,7 @@ on:
     paths:
       - 'Sources/Emulator/src/aqworlds/Suck_MElator.java'
       - 'Sources/Emulator/src/aqworlds/admin/**'
+      - 'Sources/Emulator/src/aqworlds/requests/events/chat/**'
       - '.github/workflows/build-admin-control.yml'
   workflow_dispatch:
 
