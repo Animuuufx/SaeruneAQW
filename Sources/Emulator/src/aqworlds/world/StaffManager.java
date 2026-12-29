@@ -149,6 +149,10 @@ public final class StaffManager {
     }
 
     public boolean hasPermission(User user, String permission) {
+        return sessionHasPermission(user, permission);
+    }
+
+    public static boolean sessionHasPermission(User user, String permission) {
         if (permission == null || permission.trim().isEmpty()) {
             return false;
         }
