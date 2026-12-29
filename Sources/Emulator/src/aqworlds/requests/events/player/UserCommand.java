@@ -413,12 +413,24 @@ public class UserCommand implements IRequest {
         int sent = 0;
         for (String[] recipient : recipients) {
             int recipientId = Integer.parseInt(recipient[0]);
-            world.db.getJdbc().run(
-                    "INSERT INTO users_mail (UserID, Sender, Subject, Body, SentAt, ExpiresAt, IsRead, Attachments, Claimed) " +
-                    "VALUES (?, ?, ?, ?, NOW(), NULL, 0, ?, 0)",
-                    recipientId, senderName, subject, body, attachments.toString()
-            );
-            int mailId = Long.valueOf(world.db.getJdbc().getLastInsertId()).intValue();
+            int mailId;
+
+            // JdbcHelper exposes generated IDs only while its connection is held.
+            world.db.getJdbc().holdConnection();
+            try {
+                world.db.getJdbc().run(
+                        "INSERT INTO users_mail (UserID, Sender, Subject, Body, SentAt, ExpiresAt, IsRead, Attachments, Claimed) " +
+                        "VALUES (?, ?, ?, ?, NOW(), NULL, 0, ?, 0)",
+                        recipientId, senderName, subject, body, attachments.toString()
+                );
+                mailId = Long.valueOf(world.db.getJdbc().getLastInsertId()).intValue();
+            } finally {
+                world.db.getJdbc().releaseConnection();
+            }
+
+            if (mailId <= 0) {
+                throw new RequestExceptionMessage("The mailbox message could not be saved.");
+            }
             sent++;
 
             User online = world.zone.getUserByName(recipient[1].toLowerCase());
