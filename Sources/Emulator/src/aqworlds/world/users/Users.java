@@ -1761,6 +1761,12 @@ public class Users {
             }
 
             if (self) {
+                JSONObject staffPermissions = new JSONObject();
+                for (String permission : this.world.staffManager.getPermissions(user)) {
+                    staffPermissions.put(permission, 1);
+                }
+                userData.put("staffPermissions", staffPermissions);
+
                 State state = (State) user.properties.get(Users.USER_STATE);
                 QueryResult result = world.db.getJdbc().query("SELECT HouseInfo, ActivationFlag, Gold, Coins, Exp, Country, Email, DateCreated, UpgradeExpire, Age, Upgraded FROM users WHERE id = ?", user.properties.get(Users.DATABASE_ID));
                 if (result.next()) {
