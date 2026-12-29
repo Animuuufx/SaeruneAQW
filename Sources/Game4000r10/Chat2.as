@@ -1823,7 +1823,7 @@ package
                             return;
                         case "reload":
                             cmd = null;
-                            if (this.r.world.myAvatar.isStaff())
+                            if (this.r.world.myAvatar.hasStaffPermission("staff.map.reload"))
                             {
                                 this.r.world.reloadCurrentMap();
                             };
