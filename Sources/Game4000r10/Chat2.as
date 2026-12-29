@@ -1005,6 +1005,42 @@ package
             _local_4.color = chn[_arg_1.typ].col;
             _local_4.indent = -10;
             _local_4.leftMargin = 10;
+
+            var rankAvatar:Avatar = null;
+            var rankPrefix:String = "";
+            var rankPrefixColor:String = "FFFFFF";
+            var rankChatColor:String = String(chn[_arg_1.typ].col);
+            var rankPrefixFormat:TextFormat = _local_4;
+            if (_arg_1.typ != "whisper" && _arg_1.user != null && _arg_1.user != "" && _arg_1.user != "SERVER")
+            {
+                rankAvatar = this.r.world.getAvatarByUserName(String(_arg_1.user));
+                if (rankAvatar != null && rankAvatar.objData != null)
+                {
+                    rankPrefix = String(rankAvatar.objData.sStaffPrefix == null ? "" : rankAvatar.objData.sStaffPrefix);
+                    rankPrefixColor = String(rankAvatar.objData.sStaffLabelColor == null ? "FFFFFF" : rankAvatar.objData.sStaffLabelColor).replace("#", "");
+                    rankChatColor = String(rankAvatar.objData.sStaffChatColor == null ? chn[_arg_1.typ].col : rankAvatar.objData.sStaffChatColor).replace("#", "");
+
+                    if (rankPrefixColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankPrefixColor))
+                    {
+                        _local_3.color = uint("0x" + rankPrefixColor);
+                    };
+                    if (rankChatColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankChatColor))
+                    {
+                        _local_4.color = uint("0x" + rankChatColor);
+                    };
+                    if (rankPrefix.length > 0 && rankPrefixColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankPrefixColor))
+                    {
+                        _local_5 = "[" + rankPrefix + "] ";
+                        rankPrefixFormat = new TextFormat();
+                        rankPrefixFormat.font = "Arial";
+                        rankPrefixFormat.size = 11;
+                        rankPrefixFormat.color = uint("0x" + rankPrefixColor);
+                        rankPrefixFormat.indent = -10;
+                        rankPrefixFormat.leftMargin = 10;
+                    };
+                };
+            };
+
             if (_arg_1.typ == "whisper")
             {
                 if (((_arg_1.user == this.r.sfc.myUserName) || (this.isMyModHandle(_arg_1.user))))
@@ -1059,7 +1095,7 @@ package
             };
             if (_local_5 != "")
             {
-                _local_2.setTextFormat(_local_4, 0, _local_5.length);
+                _local_2.setTextFormat(rankPrefixFormat, 0, _local_5.length);
                 _local_2.setTextFormat(_local_3, _local_5.length, (_local_5.length + _local_6.length));
                 _local_2.setTextFormat(_local_4, (_local_5.length + _local_6.length), _local_2.text.length);
             }
