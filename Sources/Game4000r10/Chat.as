@@ -2451,7 +2451,7 @@ package
         {
             var channel:String = String(_arg_1[0]);
             var message:String = String(_arg_1[1]);
-            var sender:String = String(_arg_1[2]);
+            var sender:* = _arg_1[2];
             var whisperTarget:* = _arg_1[3];
             var whisperOrigin:* = _arg_1[4];
             var timestamp:String = ((_arg_2) ? _arg_1[6] : "");
