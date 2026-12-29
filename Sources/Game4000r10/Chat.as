@@ -2495,18 +2495,23 @@ package
             {
                 if (channel != "event")
                 {
-                    return (((((((((timestamp + openFont) + rankChatColor) + closeFont) + channelTag) + rankPrefixHtml) + senderLink) + message) + endFont) + "<br>");
+                    return timestamp + openFont + rankChatColor + closeFont
+                            + channelTag + rankPrefixHtml + senderLink + message + endFont + "<br>";
                 };
 
-                return (((((((((((((((timestamp + openFont) + "CCCCCC") + closeFont) + "*") + openFont) + "FFFFFF") + closeFont) + sender) + endFont) + openFont) + "CCCCCC") + closeFont) + " ") + message) + endFont) + "*<br>");
+                return timestamp + '<font color="#CCCCCC">*</font><font color="#FFFFFF">'
+                        + sender + '</font><font color="#CCCCCC"> ' + message + '</font>*<br>';
             };
 
             if (((sender == this.rootClass.sfc.myUserName) || (this.isMyModHandle(sender))) && (whisperOrigin == 0))
             {
-                return (((((((timestamp + '<font color="#') + this.rootClass.modColor(this.chn[channel].col, "666666", "-")) + '">') + "To ") + whisperTarget) + ": ") + message) + "</font><br>");
+                return timestamp + '<font color="#'
+                        + this.rootClass.modColor(this.chn[channel].col, "666666", "-")
+                        + '">To ' + whisperTarget + ': ' + message + "</font><br>";
             };
 
-            return ((((((timestamp + '<font color="#') + this.chn[channel].col) + '">From ') + senderLink) + message) + "</font><br>");
+            return timestamp + '<font color="#' + this.chn[channel].col
+                    + '">From ' + senderLink + message + "</font><br>";
         }
 
         private function syncFields():void
