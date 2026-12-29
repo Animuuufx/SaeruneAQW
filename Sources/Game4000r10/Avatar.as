@@ -120,33 +120,20 @@ package
             };
             try
             {
-                switch (Number(obj.data.intAccessLevel))
+                var staffPrefix:String = String(this.objData.sStaffPrefix == null ? "" : this.objData.sStaffPrefix);
+                var staffLabelColor:String = String(this.objData.sStaffLabelColor == null ? "FFFFFF" : this.objData.sStaffLabelColor).replace("#", "");
+                if (staffLabelColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(staffLabelColor) && (staffPrefix.length > 0 || Number(this.objData.bStaff) == 1))
                 {
-                    case 100:
-                    case 50:
-                        this.pMC.pname.ti.textColor = 12283391;
-                        this.pMC.pname.filters = [NAME_GLOW];
-                        break;
-                    case 60:
-                    case 61:
-                    case 62:
-                        this.pMC.pname.ti.textColor = 16698168;
-                        this.pMC.pname.filters = [NAME_GLOW];
-                        break;
-                    case 40:
-                        this.pMC.pname.ti.textColor = 5308200;
-                        this.pMC.pname.filters = [NAME_GLOW];
-                        break;
-                    case 30:
-                        this.pMC.pname.ti.textColor = 52881;
-                        this.pMC.pname.filters = [NAME_GLOW];
-                        break;
-                    default:
-                        if (this.isUpgraded())
-                        {
-                            this.pMC.pname.ti.textColor = 9229823;
-                        };
-                        this.pMC.pname.filters = [NAME_GLOW];
+                    this.pMC.pname.ti.textColor = uint("0x" + staffLabelColor);
+                    this.pMC.pname.filters = [NAME_GLOW];
+                }
+                else
+                {
+                    if (this.isUpgraded())
+                    {
+                        this.pMC.pname.ti.textColor = 9229823;
+                    };
+                    this.pMC.pname.filters = [NAME_GLOW];
                 };
                 if (this.objData.guild != null)
                 {
@@ -2103,7 +2090,7 @@ package
 
         public function isStaff():Boolean
         {
-            return (this.objData.intAccessLevel >= 40);
+            return (Number(this.objData.bStaff) == 1);
         }
 
         public function isEmailVerified():Boolean
