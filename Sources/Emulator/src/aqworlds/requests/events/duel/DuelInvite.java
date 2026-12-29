@@ -37,7 +37,7 @@ public class DuelInvite implements IRequest {
         if (area != null && area.isPvP()) throw new RequestExceptionMessage("Cannot initiate duel while in battlefield.");
         if (clientArea != null && clientArea.isPvP()) throw new RequestExceptionMessage(client.getName() + " is currently busy.");
 
-		if ((user.getIpAddress().equals(client.getIpAddress())) && !user.isAdmin() && !user.isModerator()) throw new RequestExceptionMessage("You cannot challenge someone on your network to a duel.");
+		if ((user.getIpAddress().equals(client.getIpAddress())) && !world.staffManager.hasPermission(user, "staff.duel.same_ip_bypass")) throw new RequestExceptionMessage("You cannot challenge someone on your network to a duel.");
 
 		Set<Integer> requestedDuel = (Set<Integer>) client.properties.get(Users.REQUESTED_DUEL);
         requestedDuel.add(user.getUserId());
