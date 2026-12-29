@@ -59,7 +59,7 @@ package
         public var myMsgs:* = [];
         public var myMsgsI:int = 0;
         public var chn:* = new Object();
-        public var emailWarning:String = "WARNING: Never give your email or password to anyone else. Moderators have gold names. If a player does not have a gold name they are NOT a moderator or staff member.";
+        public var emailWarning:String = "WARNING: Never give your email or password to anyone else. Official Saerune roles are identified by their configured rank label. Never share your password.";
         public var legalChars:String = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~!@#$%^&*_+-=:\"?,./;'\\|<>() ";
         private var _regexCache:Object = {};
         public var legalCharsStrict:String = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -361,7 +361,7 @@ package
             this.chn.wheel.typ = "whisper";
             this.chn.zone.tag = "";
             this.chn.trade.tag = "";
-            this.chn.moderator.tag = "Moderator";
+            this.chn.moderator.tag = "";
             this.chn.warning.tag = "";
             this.chn.server.tag = "";
             this.chn.whisper.tag = "Whisper";
@@ -2460,6 +2460,11 @@ package
             var _local_11:* = "</font>";
             var _local_12:* = ((this.chn[_local_3].tag == "") ? "" : (("[" + this.chn[_local_3].tag) + "] "));
             var _local_13:* = "";
+            var rankPrefixHtml:String = "";
+            var rankChatColor:String = String(this.chn[_local_3].col);
+            var rankAvatar:Avatar = null;
+            _local_4 = _local_4.replace(this.regExpURL, "$({url,            var _local_12:* = ((this.chn[_local_3].tag == "") ? "" : (("[" + this.chn[_local_3].tag) + "] "));
+            var _local_13:* = "";
             _local_4 = _local_4.replace(this.regExpURL, "$({url,$&})$");
             if (((!(_local_5 == null)) && (!(_local_5 == "SERVER"))))
             {
@@ -2470,6 +2475,35 @@ package
                 if (_local_3 != "event")
                 {
                     return ((((((((_local_8 + _local_9) + this.chn[_local_3].col) + _local_10) + _local_12) + _local_13) + _local_4) + _local_11) + "<br>");
+                };
+})$");
+            if (((!(_local_5 == null)) && (!(_local_5 == "SERVER"))))
+            {
+                _local_13 = (("$({user," + _local_5) + "})$: ");
+                if (_local_3 != "whisper")
+                {
+                    rankAvatar = this.rootClass.world.getAvatarByUserName(String(_local_5));
+                    if (((rankAvatar != null) && (rankAvatar.objData != null)))
+                    {
+                        var rankPrefix:String = String(rankAvatar.objData.sStaffPrefix == null ? "" : rankAvatar.objData.sStaffPrefix);
+                        var rankLabelColor:String = String(rankAvatar.objData.sStaffLabelColor == null ? "FFFFFF" : rankAvatar.objData.sStaffLabelColor).replace("#", "");
+                        var rankColor:String = String(rankAvatar.objData.sStaffChatColor == null ? this.chn[_local_3].col : rankAvatar.objData.sStaffChatColor).replace("#", "");
+                        if (rankColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankColor))
+                        {
+                            rankChatColor = rankColor;
+                        };
+                        if (rankPrefix.length > 0 && rankLabelColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankLabelColor))
+                        {
+                            rankPrefixHtml = '<font color="#' + rankLabelColor + '">[' + rankPrefix + '] </font>';
+                        };
+                    };
+                };
+            };
+            if (_local_3 != "whisper")
+            {
+                if (_local_3 != "event")
+                {
+                    return ((((((((_local_8 + _local_9) + rankChatColor) + _local_10) + _local_12) + rankPrefixHtml) + _local_13) + _local_4) + _local_11) + "<br>");
                 };
                 return ((((((((((((((((_local_8 + _local_9) + "CCCCCC") + _local_10) + "*") + _local_9) + "FFFFFF") + _local_10) + _local_5) + _local_11) + _local_9) + "CCCCCC") + _local_10) + " ") + _local_4) + _local_11) + "*<br>");
             };
