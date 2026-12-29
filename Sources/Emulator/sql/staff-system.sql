@@ -108,6 +108,8 @@ JOIN (
   UNION ALL SELECT 'staff.command.srates'
   UNION ALL SELECT 'staff.command.count'
   UNION ALL SELECT 'staff.command.help'
+  UNION ALL SELECT 'staff.map.move_cell'
+  UNION ALL SELECT 'staff.shop.open'
 ) p
 WHERE r.`Name` = 'Moderator';
 
@@ -152,6 +154,11 @@ JOIN (
   UNION ALL SELECT 'staff.trade.with_staff'
   UNION ALL SELECT 'staff.auction.buy_from_staff'
   UNION ALL SELECT 'staff.auction.buy_from_players'
+  UNION ALL SELECT 'staff.map.move_cell'
+  UNION ALL SELECT 'staff.map.reload'
+  UNION ALL SELECT 'staff.debug.captest'
+  UNION ALL SELECT 'staff.shop.open'
+  UNION ALL SELECT 'server.maintenance.bypass'
   UNION ALL SELECT 'content.staff'
 ) p
 WHERE r.`Name` = 'Administrator';
