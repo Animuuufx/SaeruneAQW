@@ -1451,7 +1451,7 @@ package
                             break;
                         case "cell":
                             cmd = null;
-                            if (this.rootClass.world.myAvatar.objData.intAccessLevel >= 40)
+                            if (this.rootClass.world.myAvatar.hasStaffPermission("staff.map.move_cell"))
                             {
                                 if (params.length > 1)
                                 {
