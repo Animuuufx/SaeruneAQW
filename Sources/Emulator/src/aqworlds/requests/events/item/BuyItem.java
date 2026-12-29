@@ -82,7 +82,6 @@ public class BuyItem implements IRequest {
             buy.put("strMessage", "Level requirement not met!");
             buy.put("bitSuccess", 0);
         } else {
-        } else {
             if (shop.isLimited()) {
                 int remainingQuantity = world.db.getJdbc().queryForInt("SELECT QuantityRemain FROM shops_items WHERE ShopID = ? AND ItemID = ?", shopId, itemId);
                 if (remainingQuantity <= 0) {
