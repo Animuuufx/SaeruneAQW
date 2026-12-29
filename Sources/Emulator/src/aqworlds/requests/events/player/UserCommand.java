@@ -630,7 +630,7 @@ public class UserCommand implements IRequest {
             world.scheduleTask(new Runnable() {
                 public void run() {
                     params[1] = params[1].toLowerCase();
-                    String[] words = {"all", "item", "title", "map", "quest", "shop", "enhshop", "setting"};
+                    String[] words = {"all", "item", "title", "map", "quest", "shop", "enhshop", "setting", "staff"};
                     if ((Arrays.asList(words).contains(params[1]))) {
                         world.send(new String[]{"server", "Retrieving database objects.."}, user);
                         world.retrieveDatabaseObject(params[1]);
