@@ -1444,7 +1444,7 @@ package
                             return;
                         case "reload":
                             cmd = null;
-                            if (this.rootClass.world.myAvatar.isStaff())
+                            if (this.rootClass.world.myAvatar.hasStaffPermission("staff.map.reload"))
                             {
                                 this.rootClass.world.reloadCurrentMap();
                             };
