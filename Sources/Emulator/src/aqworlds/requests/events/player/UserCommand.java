@@ -750,7 +750,7 @@ public class UserCommand implements IRequest {
             world.send(new String[]{"server", "/kick (username)"}, user);
             world.send(new String[]{"server", "/mute (minutes) (username)"}, user);
             world.send(new String[]{"server", "/unmute (username)"}, user);
-            world.send(new String[]{"server", "/clear (map, shop, quest, item, enhshop, setting, all)"}, user);
+            world.send(new String[]{"server", "/clear (map, shop, quest, item, enhshop, setting, staff, all)"}, user);
             world.send(new String[]{"server", "/pull (username)"}, user);
             world.send(new String[]{"server", "/iay (message)"}, user);
             world.send(new String[]{"server", "/emoteall"}, user);
