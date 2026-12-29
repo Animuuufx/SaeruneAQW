@@ -86,6 +86,13 @@ public final class StaffManager {
             defaultRankId = loadedDefaultRankId;
         }
 
+        // Refresh permissions/rank presentation for players already online too.
+        for (Object online : world.zone.getUserList()) {
+            if (online instanceof User) {
+                applyUserRank((User) online);
+            }
+        }
+
         SmartFoxServer.log.info("Staff ranks loaded: " + loadedRanks.size()
                 + ", default rank: " + loadedRanks.get(loadedDefaultRankId).name);
     }
