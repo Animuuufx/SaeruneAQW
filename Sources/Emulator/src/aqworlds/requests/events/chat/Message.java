@@ -122,7 +122,49 @@ public class Message implements IRequest {
                             channel = "zone";
                     }
 
-                    world.sendToRoom(new String[]{"chatm", channel + "~" + message, user.getName(), String.valueOf(room.getId())}, user, room);
+                    if (room == null) {
+                        throw new RequestExceptionMessage("Unable to send chat message because the current room is unavailable.");
+                    }
+
+                    if (user.getRoom() != room.getId()) {
+                        world.users.kick(user);
+                        return;
+                    }
+
+                    String[] chatResponse = {
+                        "chatm",
+                        channel + "~" + message,
+                        user.getName(),
+                        String.valueOf(room.getId())
+                    };
+
+                    int delivered = 0;
+                    boolean senderIncluded = false;
+
+                    // Send through the same per-user response path used by world chat.
+                    // This avoids relying on the room's raw channel list for chat delivery.
+                    for (User recipient : room.getAllUsers()) {
+                        if (recipient == null) {
+                            continue;
+                        }
+
+                        if (recipient.getUserId() == user.getUserId()) {
+                            senderIncluded = true;
+                        }
+
+                        world.send(chatResponse, recipient);
+                        delivered++;
+                    }
+
+                    // Always echo the message to the sender, even if the room user
+                    // snapshot did not include the current session.
+                    if (!senderIncluded) {
+                        world.send(chatResponse, user);
+                        delivered++;
+                    }
+
+                    SmartFoxServer.log.info("[CHAT] Delivered room message to " + delivered
+                        + " player(s) in room " + room.getName() + " (" + room.getId() + ").");
                     break;
             }
 
