@@ -2449,49 +2449,40 @@ package
 
         private function fmtLine(_arg_1:Array, _arg_2:Boolean):String
         {
-            var _local_3:* = _arg_1[0];
-            var _local_4:* = _arg_1[1];
-            var _local_5:* = _arg_1[2];
-            var _local_6:* = _arg_1[3];
-            var _local_7:* = _arg_1[4];
-            var _local_8:* = ((_arg_2) ? _arg_1[6] : "");
-            var _local_9:* = '<font color="#';
-            var _local_10:* = '">';
-            var _local_11:* = "</font>";
-            var _local_12:* = ((this.chn[_local_3].tag == "") ? "" : (("[" + this.chn[_local_3].tag) + "] "));
-            var _local_13:* = "";
+            var channel:String = String(_arg_1[0]);
+            var message:String = String(_arg_1[1]);
+            var sender:String = String(_arg_1[2]);
+            var whisperTarget:* = _arg_1[3];
+            var whisperOrigin:* = _arg_1[4];
+            var timestamp:String = ((_arg_2) ? _arg_1[6] : "");
+            var openFont:String = '<font color="#';
+            var closeFont:String = '">';
+            var endFont:String = "</font>";
+            var channelTag:String = ((this.chn[channel].tag == "") ? "" : (("[" + this.chn[channel].tag) + "] "));
+            var senderLink:String = "";
             var rankPrefixHtml:String = "";
-            var rankChatColor:String = String(this.chn[_local_3].col);
-            var rankAvatar:Avatar = null;
-            _local_4 = _local_4.replace(this.regExpURL, "$({url,            var _local_12:* = ((this.chn[_local_3].tag == "") ? "" : (("[" + this.chn[_local_3].tag) + "] "));
-            var _local_13:* = "";
-            _local_4 = _local_4.replace(this.regExpURL, "$({url,$&})$");
-            if (((!(_local_5 == null)) && (!(_local_5 == "SERVER"))))
+            var rankChatColor:String = String(this.chn[channel].col);
+
+            message = message.replace(this.regExpURL, "$({url,$&})$");
+
+            if (sender != null && sender != "SERVER")
             {
-                _local_13 = (("$({user," + _local_5) + "})$: ");
-            };
-            if (_local_3 != "whisper")
-            {
-                if (_local_3 != "event")
+                senderLink = (("$({user," + sender) + "})$: ");
+
+                if (channel != "whisper")
                 {
-                    return ((((((((_local_8 + _local_9) + this.chn[_local_3].col) + _local_10) + _local_12) + _local_13) + _local_4) + _local_11) + "<br>");
-                };
-})$");
-            if (((!(_local_5 == null)) && (!(_local_5 == "SERVER"))))
-            {
-                _local_13 = (("$({user," + _local_5) + "})$: ");
-                if (_local_3 != "whisper")
-                {
-                    rankAvatar = this.rootClass.world.getAvatarByUserName(String(_local_5));
-                    if (((rankAvatar != null) && (rankAvatar.objData != null)))
+                    var rankAvatar:Avatar = this.rootClass.world.getAvatarByUserName(sender);
+                    if (rankAvatar != null && rankAvatar.objData != null)
                     {
                         var rankPrefix:String = String(rankAvatar.objData.sStaffPrefix == null ? "" : rankAvatar.objData.sStaffPrefix);
                         var rankLabelColor:String = String(rankAvatar.objData.sStaffLabelColor == null ? "FFFFFF" : rankAvatar.objData.sStaffLabelColor).replace("#", "");
-                        var rankColor:String = String(rankAvatar.objData.sStaffChatColor == null ? this.chn[_local_3].col : rankAvatar.objData.sStaffChatColor).replace("#", "");
+                        var rankColor:String = String(rankAvatar.objData.sStaffChatColor == null ? this.chn[channel].col : rankAvatar.objData.sStaffChatColor).replace("#", "");
+
                         if (rankColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankColor))
                         {
                             rankChatColor = rankColor;
                         };
+
                         if (rankPrefix.length > 0 && rankLabelColor.length == 6 && /^[0-9A-Fa-f]{6}$/.test(rankLabelColor))
                         {
                             rankPrefixHtml = '<font color="#' + rankLabelColor + '">[' + rankPrefix + '] </font>';
@@ -2499,19 +2490,23 @@ package
                     };
                 };
             };
-            if (_local_3 != "whisper")
+
+            if (channel != "whisper")
             {
-                if (_local_3 != "event")
+                if (channel != "event")
                 {
-                    return ((((((((_local_8 + _local_9) + rankChatColor) + _local_10) + _local_12) + rankPrefixHtml) + _local_13) + _local_4) + _local_11) + "<br>");
+                    return (((((((((timestamp + openFont) + rankChatColor) + closeFont) + channelTag) + rankPrefixHtml) + senderLink) + message) + endFont) + "<br>");
                 };
-                return ((((((((((((((((_local_8 + _local_9) + "CCCCCC") + _local_10) + "*") + _local_9) + "FFFFFF") + _local_10) + _local_5) + _local_11) + _local_9) + "CCCCCC") + _local_10) + " ") + _local_4) + _local_11) + "*<br>");
+
+                return (((((((((((((((timestamp + openFont) + "CCCCCC") + closeFont) + "*") + openFont) + "FFFFFF") + closeFont) + sender) + endFont) + openFont) + "CCCCCC") + closeFont) + " ") + message) + endFont) + "*<br>");
             };
-            if ((((_local_5 == this.rootClass.sfc.myUserName) || (this.isMyModHandle(_local_5))) && (_local_7 == 0)))
+
+            if (((sender == this.rootClass.sfc.myUserName) || (this.isMyModHandle(sender))) && (whisperOrigin == 0))
             {
-                return ((((((((_local_8 + '<font color="#') + this.rootClass.modColor(this.chn[_local_3].col, "666666", "-")) + '">') + "To ") + _local_6) + ": ") + _local_4) + "</font><br>");
+                return (((((((timestamp + '<font color="#') + this.rootClass.modColor(this.chn[channel].col, "666666", "-")) + '">') + "To ") + whisperTarget) + ": ") + message) + "</font><br>");
             };
-            return ((((((_local_8 + '<font color="#') + this.chn[_local_3].col) + '">From ') + _local_13) + _local_4) + "</font><br>");
+
+            return ((((((timestamp + '<font color="#') + this.chn[channel].col) + '">From ') + senderLink) + message) + "</font><br>");
         }
 
         private function syncFields():void
