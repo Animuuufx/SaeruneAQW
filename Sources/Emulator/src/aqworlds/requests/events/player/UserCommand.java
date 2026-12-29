@@ -25,6 +25,7 @@ import it.gotoandplay.smartfoxserver.extensions.ExtensionHelper;
 import it.gotoandplay.smartfoxserver.extensions.ExtensionManager;
 import jdbchelper.QueryResult;
 import net.sf.json.JSONObject;
+import net.sf.json.JSONArray;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -79,6 +80,8 @@ public class UserCommand implements IRequest {
     public static final String BAN = "ban";
     public static final String RATES = "rates";
     public static final String ADD_ACHIEVEMENT = "addachievement";
+    public static final String SEND_MAIL = "mail";
+    public static final String SEND_MAIL_ALL = "mailall";
     //</editor-fold>
 
     @Override
@@ -306,6 +309,10 @@ public class UserCommand implements IRequest {
                 throw new RequestExceptionMessage("Player \"" + params[1].toLowerCase() + "\" could not be found.");
             }
             userResult.close();
+        } else if (cmd.equals(UserCommand.SEND_MAIL)) {
+            sendMailboxMessage(params, user, world, false);
+        } else if (cmd.equals(UserCommand.SEND_MAIL_ALL)) {
+            sendMailboxMessage(params, user, world, true);
         } else if (cmd.equals(UserCommand.ADD_ACHIEVEMENT)) {
             new GetAchievement().process(new String[]{String.valueOf(params[1])}, user, world, room);
         } else if (cmd.equals(UserCommand.RELOAD_EXT)) {
@@ -343,7 +350,180 @@ public class UserCommand implements IRequest {
             world.send(new String[]{"server", "/srates"}, user);
             world.send(new String[]{"server", "/ban (username)"}, user);
             world.send(new String[]{"server", "/addachievement (id)"}, user);
+            world.send(new String[]{"server", "/mail Player|Subject|Body|Rewards (owner/admin)"}, user);
+            world.send(new String[]{"server", "/mailall Subject|Body|Rewards (owner/admin)"}, user);
         }
+    }
+
+    private void sendMailboxMessage(String[] params, User sender, World world, boolean broadcast) throws RequestExceptionMessage {
+        if (params == null || params.length < 2) {
+            throw new RequestExceptionMessage(broadcast
+                    ? "Use /mailall Subject|Body|Rewards (rewards are optional)."
+                    : "Use /mail Player|Subject|Body|Rewards (rewards are optional).");
+        }
+
+        String raw = String.join(" ", Arrays.copyOfRange(params, 1, params.length)).trim();
+        String[] fields = raw.split("\\|", broadcast ? 3 : 4);
+        String targetName = null;
+        String subject;
+        String body;
+        String rewardSpec = "";
+
+        if (broadcast) {
+            if (fields.length < 2) {
+                throw new RequestExceptionMessage("Use /mailall Subject|Body|Rewards (rewards are optional).");
+            }
+            subject = fields[0].trim();
+            body = fields[1].trim();
+            if (fields.length > 2) rewardSpec = fields[2].trim();
+        } else {
+            if (fields.length < 3) {
+                throw new RequestExceptionMessage("Use /mail Player|Subject|Body|Rewards (rewards are optional).");
+            }
+            targetName = fields[0].trim();
+            subject = fields[1].trim();
+            body = fields[2].trim();
+            if (fields.length > 3) rewardSpec = fields[3].trim();
+        }
+
+        if (subject.isEmpty() || body.isEmpty() || subject.length() > 160 || body.length() > 16000) {
+            throw new RequestExceptionMessage("Mail needs a subject and body. Subject limit: 160 characters; body limit: 16,000.");
+        }
+
+        JSONArray attachments = buildMailboxAttachments(rewardSpec, world);
+        String senderName = "Saerune Team";
+        List<String[]> recipients = new ArrayList<String[]>();
+
+        if (broadcast) {
+            QueryResult result = world.db.getJdbc().query("SELECT id, Name FROM users WHERE Access > 0 ORDER BY id");
+            while (result.next()) {
+                recipients.add(new String[]{String.valueOf(result.getInt("id")), result.getString("Name")});
+            }
+            result.close();
+        } else {
+            QueryResult result = world.db.getJdbc().query("SELECT id, Name FROM users WHERE Name = ? LIMIT 1", targetName);
+            if (!result.next()) {
+                result.close();
+                throw new RequestExceptionMessage("Player \"" + targetName + "\" could not be found.");
+            }
+            recipients.add(new String[]{String.valueOf(result.getInt("id")), result.getString("Name")});
+            result.close();
+        }
+
+        int sent = 0;
+        for (String[] recipient : recipients) {
+            int recipientId = Integer.parseInt(recipient[0]);
+            world.db.getJdbc().run(
+                    "INSERT INTO users_mail (UserID, Sender, Subject, Body, SentAt, ExpiresAt, IsRead, Attachments, Claimed) " +
+                    "VALUES (?, ?, ?, ?, NOW(), NULL, 0, ?, 0)",
+                    recipientId, senderName, subject, body, attachments.toString()
+            );
+            int mailId = Long.valueOf(world.db.getJdbc().getLastInsertId()).intValue();
+            sent++;
+
+            User online = world.zone.getUserByName(recipient[1].toLowerCase());
+            if (online != null) {
+                JSONObject mail = new JSONObject();
+                mail.put("id", mailId);
+                mail.put("from", senderName);
+                mail.put("subj", subject);
+                mail.put("sent", (int) (System.currentTimeMillis() / 1000L));
+                mail.put("exp", 0);
+                mail.put("read", 0);
+                mail.put("att", JSONArray.fromObject(attachments.toString()));
+
+                JSONObject itemLookup = new JSONObject();
+                for (int i = 0; i < attachments.size(); i++) {
+                    JSONObject attachment = attachments.getJSONObject(i);
+                    if ("item".equalsIgnoreCase(String.valueOf(attachment.get("t")))) {
+                        int itemId = attachment.getInt("iid");
+                        Item item = world.items.get(itemId);
+                        if (item != null) {
+                            itemLookup.put(String.valueOf(itemId), Item.getItemJSON(item));
+                        }
+                    }
+                }
+
+                JSONObject packet = new JSONObject();
+                packet.put("cmd", "mailNew");
+                packet.put("mail", mail);
+                packet.put("items", itemLookup);
+                world.send(packet, online);
+            }
+        }
+
+        if (broadcast) {
+            world.send(new String[]{"server", "Mailbox message delivered to " + sent + " account(s)."}, sender);
+        } else {
+            world.send(new String[]{"server", "Mailbox message sent to " + recipients.get(0)[1] + "."}, sender);
+        }
+        SmartFoxServer.log.info(sender.getName() + " sent mailbox message '" + subject + "' to " + sent + " account(s).");
+    }
+
+    private JSONArray buildMailboxAttachments(String rewardSpec, World world) throws RequestExceptionMessage {
+        JSONArray attachments = new JSONArray();
+        if (rewardSpec == null || rewardSpec.trim().isEmpty()) {
+            return attachments;
+        }
+
+        String[] entries = rewardSpec.split(",");
+        for (String entry : entries) {
+            String[] parts = entry.trim().split(":");
+            if (parts.length < 2) {
+                throw new RequestExceptionMessage("Invalid mail reward '" + entry + "'.");
+            }
+
+            String type = parts[0].trim().toLowerCase();
+            JSONObject attachment = new JSONObject();
+            attachment.put("t", type);
+
+            try {
+                if ("item".equals(type)) {
+                    if (parts.length != 3) throw new IllegalArgumentException();
+                    int itemId = Integer.parseInt(parts[1]);
+                    int quantity = Integer.parseInt(parts[2]);
+                    Item item = world.items.get(itemId);
+                    if (item == null || item.isTemporary() || quantity < 1 || quantity > 1000) {
+                        throw new IllegalArgumentException();
+                    }
+                    attachment.put("iid", itemId);
+                    attachment.put("q", quantity);
+                    attachment.put("n", item.getName());
+                } else if ("rep".equals(type)) {
+                    if (parts.length != 3) throw new IllegalArgumentException();
+                    int factionId = Integer.parseInt(parts[1]);
+                    int quantity = Integer.parseInt(parts[2]);
+                    if (factionId <= 1 || !world.factions.containsKey(factionId) || quantity < 1 || quantity > 100000000) {
+                        throw new IllegalArgumentException();
+                    }
+                    attachment.put("fid", factionId);
+                    attachment.put("q", quantity);
+                    attachment.put("n", "Reputation");
+                } else {
+                    int quantity = Integer.parseInt(parts[1]);
+                    if (parts.length != 2 || quantity < 1 || quantity > 100000000) {
+                        throw new IllegalArgumentException();
+                    }
+                    if ("gold".equals(type)) {
+                        attachment.put("n", "Gold");
+                    } else if ("ac".equals(type)) {
+                        attachment.put("n", "AC");
+                    } else if ("xp".equals(type)) {
+                        attachment.put("n", "XP");
+                    } else if ("cp".equals(type)) {
+                        attachment.put("n", "Class Points");
+                    } else {
+                        throw new IllegalArgumentException();
+                    }
+                    attachment.put("q", quantity);
+                }
+            } catch (Exception invalid) {
+                throw new RequestExceptionMessage("Invalid mail reward '" + entry + "'. Use item:ItemID:Qty, rep:FactionID:Qty, or gold/ac/xp/cp:Qty.");
+            }
+
+            attachments.add(attachment);
+        }
+        return attachments;
     }
 
     private void moderatorCommand(String[] params, final User user, final World world, Room room) throws RequestExceptionMessage {
