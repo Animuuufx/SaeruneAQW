@@ -134,4 +134,4 @@ If `AccessPermission` is empty, normal shops/items remain public. A legacy row w
 
 - Permission checks are enforced by the Java emulator. Client-side permissions only hide/show staff-only command options; they are not the security boundary.
 - The client receives only the current player's permission list for interface visibility. Other players receive rank display fields, not their permissions.
-- Rank changes require a fresh login because each session caches its rank and permission set.
+- After changing a rank, permissions, or a player's `StaffRankID`, run `/clear staff` as an Administrator or Owner. This refreshes online permission sets and rank display data without restarting the emulator or requiring players to relog.
