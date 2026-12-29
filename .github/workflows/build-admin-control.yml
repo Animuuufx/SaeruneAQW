@@ -54,7 +54,7 @@ jobs:
             Sources/Emulator/src/aqworlds/requests/RequestManage.java \
             Sources/Emulator/src/aqworlds/requests/events/mail/MailRequests.java \
             Sources/Emulator/src/aqworlds/requests/events/chat/Message.java \
-            Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java
+            Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java \
             Sources/Emulator/src/aqworlds/requests/events/war/LoadWarVars.java
 
       - name: Upload compiled classes
