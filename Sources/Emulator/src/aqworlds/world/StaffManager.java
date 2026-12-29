@@ -3,7 +3,9 @@ package aqworlds.world;
 import aqworlds.world.users.Users;
 import it.gotoandplay.smartfoxserver.SmartFoxServer;
 import it.gotoandplay.smartfoxserver.data.User;
+import it.gotoandplay.smartfoxserver.data.Room;
 import jdbchelper.QueryResult;
+import net.sf.json.JSONObject;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -99,11 +101,31 @@ public final class StaffManager {
                     onlineUser.properties.put(Users.STAFF_RANK_ID, latestRankId);
                 }
                 applyUserRank(onlineUser);
+
+                Room onlineRoom = world.zone.getRoom(onlineUser.getRoom());
+                if (onlineRoom == null) {
+                    sendRankData(onlineUser, onlineUser);
+                } else {
+                    for (User recipient : onlineRoom.getAllUsers()) {
+                        sendRankData(onlineUser, recipient);
+                    }
+                }
             }
         }
 
         SmartFoxServer.log.info("Staff ranks loaded: " + loadedRanks.size()
                 + ", default rank: " + loadedRanks.get(loadedDefaultRankId).name);
+    }
+
+    private void sendRankData(User target, User recipient) {
+        boolean self = target.getUserId() == recipient.getUserId();
+        JSONObject response = new JSONObject();
+        response.put("cmd", "initUserData");
+        response.put("data", world.users.getUserData(target.getUserId(), self));
+        response.put("strFrame", target.properties.get(Users.FRAME));
+        response.put("strPad", target.properties.get(Users.PAD));
+        response.put("uid", target.getUserId());
+        world.send(response, recipient);
     }
 
     /**
