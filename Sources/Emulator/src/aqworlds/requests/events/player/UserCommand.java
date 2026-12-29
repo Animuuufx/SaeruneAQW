@@ -694,12 +694,13 @@ public class UserCommand implements IRequest {
             } else {
                 StaffManager.Rank staffRank = world.staffManager.getRank(user);
 
-                // Use the normal world-chat protocol so the client can apply the
-                // sender's database-backed rank prefix and chat color. Generic
-                // server notices render as plain text and do not interpret HTML.
+                // Broadcast on the client's supported zone chat channel. The client does
+                // not define a "world" chat channel, so using that name silently
+                // drops the message. The zone channel still reaches every player
+                // when sent to the zone's full channel list.
                 world.send(new String[]{
                     "chatm",
-                    "world~" + message,
+                    "zone~" + message,
                     username,
                     "1"
                 }, world.zone.getChannelList());
