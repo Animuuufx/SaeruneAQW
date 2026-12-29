@@ -48,7 +48,7 @@ INSERT INTO staff_rank_permissions (RankID, PermissionKey, Allowed)
 VALUES (@event_tester_rank, 'content.preview', 1);
 ```
 
-Color values are six-digit hexadecimal RGB values; the leading `#` is optional. `Priority` is used for staff-protection comparisons. `Enabled = 0` disables a rank; users assigned to a disabled or missing rank fall back to Player on login.
+Color values are six-digit hexadecimal RGB values; the leading `#` is optional. `Priority` is used for staff-protection comparisons. `Enabled = 0` disables a rank; users assigned to a disabled or missing rank fall back to the configured default rank (Player by default). Keep the configured default rank enabled.
 
 Assign the rank to an account:
 
