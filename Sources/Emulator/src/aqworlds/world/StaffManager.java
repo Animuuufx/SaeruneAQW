@@ -89,7 +89,16 @@ public final class StaffManager {
         // Refresh permissions/rank presentation for players already online too.
         for (Object online : world.zone.getUserList()) {
             if (online instanceof User) {
-                applyUserRank((User) online);
+                User onlineUser = (User) online;
+                Object databaseId = onlineUser.properties.get(Users.DATABASE_ID);
+                if (databaseId instanceof Number) {
+                    int latestRankId = world.db.getJdbc().queryForInt(
+                            "SELECT StaffRankID FROM users WHERE id = ?",
+                            ((Number) databaseId).intValue()
+                    );
+                    onlineUser.properties.put(Users.STAFF_RANK_ID, latestRankId);
+                }
+                applyUserRank(onlineUser);
             }
         }
 
