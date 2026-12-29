@@ -10,6 +10,7 @@ import aqworlds.requests.RequestExceptionMessage;
 import aqworlds.world.party.PartyInfo;
 import aqworlds.world.users.Users;
 import aqworlds.world.World;
+import it.gotoandplay.smartfoxserver.SmartFoxServer;
 import it.gotoandplay.smartfoxserver.data.Room;
 import it.gotoandplay.smartfoxserver.data.User;
 import aqworlds.db.model.Item;
