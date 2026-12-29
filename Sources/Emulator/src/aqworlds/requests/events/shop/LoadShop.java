@@ -27,7 +27,9 @@ public class LoadShop implements IRequest {
         int shopId = Integer.parseInt(params[0]);
 
         if (!world.shops.containsKey(shopId)) {
-            if (user.isAdmin() || user.isModerator()) world.send(new String[]{"server", "ShopID: " + shopId}, user);
+            if (world.staffManager.hasPermission(user, "staff.debug.shop_id")) {
+                world.send(new String[]{"server", "ShopID: " + shopId}, user);
+            }
             return;
         }
 
@@ -35,6 +37,12 @@ public class LoadShop implements IRequest {
 
         Shop shopObj = world.shops.get(shopId);
         boolean isLocked = false;
+
+        String shopPermission = shopObj.getRequiredPermission();
+        if (shopPermission != null && !world.staffManager.hasPermission(user, shopPermission)) {
+            world.sendModal("Your rank does not have access to this shop.", "red,medium", user);
+            return;
+        }
 
         isWheel(user, world, shopId, shopObj);
 
@@ -60,14 +68,19 @@ public class LoadShop implements IRequest {
                 Enhancement enhancement = world.enhancements.get(itemObj.getEnhId());
 
                 JSONObject item;
+                String itemPermission = itemObj.getRequiredPermission();
+                boolean hasItemPermission = itemPermission == null
+                        || world.staffManager.hasPermission(user, itemPermission);
 
-                if (!(user.isAdmin() || user.isModerator() || !shopObj.isStaff()) && isLocked) {
+                if (!hasItemPermission || isLocked) {
                     item = Item.getItemJSON(itemObj);
                     item.put("ItemID", item.hashCode());
                     item.put("sName", itemObj.getName() + " Preview");
-                    item.put("bStaff", 1);
-                } else
+                } else {
                     item = Item.getItemJSON(itemObj, enhancement);
+                }
+                item.put("bStaff", (itemPermission != null || itemObj.isStaff()) ? 1 : 0);
+                item.put("bStaffAccess", hasItemPermission && !isLocked ? 1 : 0);
 
                 if (shopObj.isLimited()) {
                     int quantityRemain = world.db.getJdbc().queryForInt("SELECT QuantityRemain FROM shops_items WHERE id = ?", shopItemId);
@@ -115,7 +128,7 @@ public class LoadShop implements IRequest {
         }
 
         shopinfo.put("bHouse", shopObj.isHouse() ? 1 : 0);
-        shopinfo.put("bStaff", shopObj.isStaff() ? 1 : 0);
+        shopinfo.put("bStaff", shopPermission != null ? 1 : 0);
         shopinfo.put("bUpgrd", shopObj.isUpgrade() ? 1 : 0);
         shopinfo.put("bLimited", shopObj.isLimited() ? 1 : 0);
         shopinfo.put("iIndex", "-1");
