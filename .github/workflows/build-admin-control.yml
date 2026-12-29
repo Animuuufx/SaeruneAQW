@@ -7,6 +7,9 @@ on:
       - 'Sources/Emulator/src/aqworlds/Suck_MElator.java'
       - 'Sources/Emulator/src/aqworlds/admin/**'
       - 'Sources/Emulator/src/aqworlds/requests/events/chat/**'
+      - 'Sources/Emulator/src/aqworlds/requests/events/mail/**'
+      - 'Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java'
+      - 'Sources/Emulator/src/aqworlds/requests/RequestManage.java'
       - '.github/workflows/build-admin-control.yml'
   workflow_dispatch:
 
@@ -42,11 +45,13 @@ jobs:
             Sources/Emulator/src/aqworlds/Suck_MElator.java \
             Sources/Emulator/src/aqworlds/admin/AdminControlServer.java
 
-      - name: Compile updated chat and staff command handlers
+      - name: Compile chat, mailbox, request registry, and staff commands
         run: |
           javac -encoding UTF-8 -source 1.8 -target 1.8 \
             -cp 'Emulator/Server/javaExtensions:Emulator/Server/lib/*:Sources/Emulator/lib/*' \
             -d Emulator/Server/javaExtensions \
+            Sources/Emulator/src/aqworlds/requests/RequestManage.java \
+            Sources/Emulator/src/aqworlds/requests/events/mail/MailRequests.java \
             Sources/Emulator/src/aqworlds/requests/events/chat/Message.java \
             Sources/Emulator/src/aqworlds/requests/events/player/UserCommand.java
 
@@ -59,6 +64,8 @@ jobs:
             Emulator/Server/javaExtensions/aqworlds/admin/**
             Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class
+            Emulator/Server/javaExtensions/aqworlds/requests/RequestManage.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/mail/**
           if-no-files-found: error
 
       - name: Commit compiled classes (optional)
@@ -66,7 +73,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Emulator/Server/javaExtensions/aqworlds/Suck_MElator.class Emulator/Server/javaExtensions/aqworlds/admin/ Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class
+          git add Emulator/Server/javaExtensions/aqworlds/Suck_MElator.class Emulator/Server/javaExtensions/aqworlds/admin/ Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class Emulator/Server/javaExtensions/aqworlds/requests/RequestManage.class Emulator/Server/javaExtensions/aqworlds/requests/events/mail/
           if git diff --cached --quiet; then
             echo 'Compiled classes are already up to date.'
           else
