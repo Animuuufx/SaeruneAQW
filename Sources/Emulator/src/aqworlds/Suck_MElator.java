@@ -143,7 +143,7 @@ public class Suck_MElator extends AbstractExtension {
                 world.send(new String[]{ e.getType(), e.getMessage() }, user);
             } catch (Exception e) {
                 world.send(new String[]{ "warning", "An unknown error occurred." }, user);
-                SmartFoxServer.log.severe("Exception Message: " + e.getMessage() + "\nStack Trace: " + Arrays.toString(e.getStackTrace()));
+                SmartFoxServer.log.severe("Request failed: user=" + user.getName() + ", command=" + cmd + ", params=" + Arrays.toString(params) + ", room=" + fromRoom + ". Exception: " + e.getMessage() + "\nStack Trace: " + Arrays.toString(e.getStackTrace()));
             }
         } else {
             world.send(new String[]{"server", "The action you are trying to execute is not yet implemented. Please contact the development staff if you want it available."}, user);
