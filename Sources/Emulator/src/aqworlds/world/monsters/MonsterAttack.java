@@ -198,7 +198,8 @@ public class MonsterAttack implements Runnable {
                 cancel();
             }
 
-            applySkillAuras(user, skill, damage, auras);
+            if (type == DamageType.HIT || type == DamageType.CRITICAL)
+                applySkillAuras(user, skill, damage, auras);
 
             a.add(Damage.getDamageResult("m:" + this.mapMonster.getMonMapId(), tgt, damage, type));
             p.put(user.getName(), userState.getData());
@@ -273,7 +274,7 @@ public class MonsterAttack implements Runnable {
                     applied.setDot(dot);
                 }
                 if ("clean".equals(aura.getCategory()))
-                    world.users.clearAuras(target);
+                    world.users.clearTemporaryAuras(target);
             }
             auraMessages.add(auraInfo);
         }

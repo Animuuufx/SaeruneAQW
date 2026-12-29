@@ -590,8 +590,8 @@ public class Action implements IRequest {
             ra.setDot(dot);
         }
 
-        if (aura.getCategory().equals("clean")){
-            world.users.clearAuras(userTgt);
+        if (aura.getCategory().equals("clean")) {
+            world.users.clearTemporaryAuras(userTgt);
         }
 
         return aInfo;

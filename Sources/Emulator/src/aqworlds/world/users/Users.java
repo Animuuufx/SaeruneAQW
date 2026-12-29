@@ -848,6 +848,14 @@ public class Users {
     }
 
     public void clearAuras(User user) {
+        clearAuras(user, true);
+    }
+
+    public void clearTemporaryAuras(User user) {
+        clearAuras(user, false);
+    }
+
+    private void clearAuras(User user, boolean clearPassives) {
         Set<RemoveAura> auras = (Set<RemoveAura>) user.properties.get(Users.AURAS);
         UserState state = (UserState) user.properties.get(Users.USER_STATE);
         for (RemoveAura ra : auras) {
@@ -855,15 +863,16 @@ public class Users {
             if (state != null) state.removeAura(ra);
         }
         auras.clear();
+
         Stats stats = (Stats) user.properties.get(Users.STATS);
         stats.effects.clear();
-        stats.passiveEffects.clear();
+        if (clearPassives) stats.passiveEffects.clear();
         stats.update();
 
         JSONObject ca = new JSONObject();
         ca.put("cmd", "clearAuras");
-
         this.world.send(ca, user);
+        this.sendStats(user);
     }
 
     private void applyPassiveAuras(User user, int rank, Class classObj) {

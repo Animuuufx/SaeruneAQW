@@ -84,14 +84,30 @@ public class RemoveAura implements Runnable, CancellableTask {
             if (userState != null) userState.removeAura(this);
             if (this.aura.effects != null && !this.aura.effects.isEmpty()) {
                 Stats stats = (Stats) user.properties.get(Users.STATS);
-                Set<AuraEffects> auraEffects = new HashSet<AuraEffects>();
+                Set<AuraEffects> changedEffects = new HashSet<AuraEffects>();
+
                 for (int effectId : this.aura.effects) {
-                    AuraEffects ae = world.effects.get(effectId);
-                    stats.effects.remove(ae);
-                    auraEffects.add(ae);
+                    AuraEffects effect = world.effects.get(effectId);
+                    if (effect != null) changedEffects.add(effect);
                 }
+
+                stats.effects.clear();
+                if (auras != null) {
+                    for (RemoveAura activeAura : auras) {
+                        Aura active = activeAura.getAura();
+                        if (active == null || active.effects == null) continue;
+                        for (int effectId : active.effects) {
+                            AuraEffects effect = world.effects.get(effectId);
+                            if (effect != null) {
+                                stats.effects.add(effect);
+                                changedEffects.add(effect);
+                            }
+                        }
+                    }
+                }
+
                 stats.update();
-                stats.sendStatChanges(stats, auraEffects);
+                stats.sendStatChanges(stats, changedEffects);
             }
 
             this.world.send(ct, this.world.zone.getRoom(this.user.getRoom()).getChannellList());
