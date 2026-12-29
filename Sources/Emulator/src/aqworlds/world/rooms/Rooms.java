@@ -228,7 +228,7 @@ public class Rooms {
         } else if (area.isPvP()) {
             world.send(new String[]{"warning", "\"" + areaName + "\" is locked zone."}, user);
             return Rooms.ROOM_LOCKED;
-        } else if (area.isStaff() && !(user.isAdmin() || user.isModerator())) {
+        } else if (area.isStaff() && !world.staffManager.hasPermission(user, "content.staff")) {
             world.send(new String[]{"warning", "\"" + areaName + "\" is not a recognized map name."}, user);
             return Rooms.ROOM_STAFF_ONLY;
         } else if (area.isUpgrade() && (Integer) user.properties.get(Users.UPGRADE_DAYS) <= 0) {
