@@ -21,7 +21,7 @@ public class TradeRequest implements IRequest {
         User client = world.zone.getUserByName(username);
 
         if (client == null) throw new RequestExceptionMessage("Player \"" + username + "\" could not be found.");
-        if (world.staffManager.isStaff(client) && !world.staffManager.hasPermission(user, "staff.trade.with_staff")) throw new RequestExceptionMessage("Cannot trade with staff member!");
+        if (world.staffManager.hasPermission(client, "staff.trade.protected") && !world.staffManager.hasPermission(user, "staff.trade.with_staff")) throw new RequestExceptionMessage("Cannot trade with staff member!");
         if ((Integer) user.properties.get(Users.DATABASE_ID) == (Integer) client.properties.get(Users.DATABASE_ID)) throw new RequestExceptionMessage("Cannot trade with yourself!");
         if (!Settings.isAllowed(Settings.TRADE, user, client)) throw new RequestExceptionMessage("Player \"" + username + "\" is not accepting trade invites.");
         if (((State) client.properties.get(Users.USER_STATE)).getState() == Users.STATE_COMBAT) throw new RequestExceptionMessage(client.getName() + " is currently busy.");
