@@ -128,7 +128,7 @@ package
         private var clampedTransform:ColorTransform = new ColorTransform();
         private var animQueue:Array = [];
         public var spFX:Object = {};
-        public var defaultCT:ColorTransform = MovieClip().transform.colorTransform;
+        public var defaultCT:ColorTransform = new ColorTransform();
         public var CT3:ColorTransform = new ColorTransform(1, 1, 1, 1, 0xFF, 0xFF, 0xFF, 0);
         public var CT2:ColorTransform = new ColorTransform(1, 1, 1, 1, 127, 127, 127, 0);
         public var CT1:ColorTransform = new ColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
