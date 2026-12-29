@@ -36,13 +36,24 @@ public class BuyItem implements IRequest {
         Shop shop = world.shops.get(shopId);
         Map factions = (Map) user.properties.get(Users.FACTIONS);
 
-        if (!shop.items.containsValue(itemId)) {
-            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase an item from wrong shop");
-            return;
+        if (item == null || shop == null) {
+            throw new RequestExceptionMessage("This item or shop is unavailable.");
         }
 
-        if (shop.isStaff() && !user.isAdmin() && !user.isModerator()) {
-            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase from staff shop");
+        String shopPermission = shop.getRequiredPermission();
+        if (shopPermission != null && !world.staffManager.hasPermission(user, shopPermission)) {
+            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase from a shop without its rank permission");
+            throw new RequestExceptionMessage("Your rank does not have access to this shop.");
+        }
+
+        String itemPermission = item.getRequiredPermission();
+        if (itemPermission != null && !world.staffManager.hasPermission(user, itemPermission)) {
+            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase an item without its rank permission");
+            throw new RequestExceptionMessage("Your rank does not have access to this item.");
+        }
+
+        if (!shop.items.containsValue(itemId)) {
+            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase an item from wrong shop");
             return;
         }
 
@@ -70,10 +81,7 @@ public class BuyItem implements IRequest {
         } else if (item.getLevel() > (Integer) user.properties.get(Users.LEVEL)) {
             buy.put("strMessage", "Level requirement not met!");
             buy.put("bitSuccess", 0);
-        } else if (item.isStaff() && !user.isAdmin() && !user.isModerator()) {
-            world.users.log(user, "Packet Edit [BuyItem]", "Attempted to purchase from staff shop");
-            buy.put("strMessage", "Test Item: Cannot be purchased yet!");
-            buy.put("bitSuccess", 0);
+        } else {
         } else {
             if (shop.isLimited()) {
                 int remainingQuantity = world.db.getJdbc().queryForInt("SELECT QuantityRemain FROM shops_items WHERE ShopID = ? AND ItemID = ?", shopId, itemId);
