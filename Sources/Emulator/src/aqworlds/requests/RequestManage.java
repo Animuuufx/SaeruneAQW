@@ -26,6 +26,7 @@ import aqworlds.requests.events.titles.UpdateTitle;
 import aqworlds.requests.events.trade.*;
 import aqworlds.requests.events.war.*;
 import aqworlds.requests.events.wear.*;
+import aqworlds.requests.events.mail.MailRequests;
 
 import java.util.HashMap;
 
@@ -173,6 +174,10 @@ public class RequestManage {
         // </editor-fold>
         //<editor-fold defaultstate="collapsed" desc="War">
         Requests.put("loadWarVars", new LoadWarVars());
+        Requests.put("mailList", new MailRequests.ListMail());
+        Requests.put("mailRead", new MailRequests.ReadMail());
+        Requests.put("mailBody", new MailRequests.GetMailBody());
+        Requests.put("mailClaim", new MailRequests.ClaimMail());
         // </editor-fold>
         //<editor-fold defaultstate="collapsed" desc="Wear">
         Requests.put("wearItem", new WearItem());
