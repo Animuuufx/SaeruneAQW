@@ -7089,7 +7089,7 @@ package
             };
             if (this.coolDown("buyItem"))
             {
-                if (((_arg_1.bStaff == 1) && (this.myAvatar.objData.intAccessLevel < 40)))
+                if (((_arg_1.bStaff == 1) && (Number(_arg_1.bStaffAccess) != 1)))
                 {
                     this.rootClass.MsgBox.notify("Test Item: Cannot be purchased yet!");
                 }
