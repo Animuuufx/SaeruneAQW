@@ -181,6 +181,9 @@ public class Stats {
 
         for (AuraEffects ae : effects)
             switch (ae.getStat()) {
+                case "cai":
+                    sta.put("$cai", $cai);
+                    break;
                 case "tha":
                     sta.put("$tha", haste);
                     break;
@@ -219,6 +222,16 @@ public class Stats {
     private void applyAuraEffects() {
         for (AuraEffects ae : this.effects) {
             switch (ae.getStat()) {
+                // CAI is the incoming-damage multiplier. A positive value
+                // increases resistance, so it lowers the damage multiplier.
+                case "cai":
+                    if (ae.getType().equals("+"))
+                        $cai -= (ae.getValue() / 100);
+                    else if (ae.getType().equals("-"))
+                        $cai += (ae.getValue() / 100);
+                    else
+                        $cai *= (ae.getValue() / 100);
+                    break;
                 case "tha":
                     if (ae.getType().equals("+"))
                         haste += (ae.getValue() / 100);

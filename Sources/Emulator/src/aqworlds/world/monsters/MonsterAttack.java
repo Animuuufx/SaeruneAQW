@@ -95,6 +95,7 @@ public class MonsterAttack implements Runnable {
 
         DamageType type = Damage.evaluateDamageType(0.2, stats.get$tdo(), 0.2);
         int damage = Damage.getReducedDamage(Damage.getRandomDamage(type, this.monster.getMaxDmg(), this.monster.getMinDmg(), 0), userAuras);
+        damage = applyIncomingDamageResistance(damage, stats);
 
         for (Object o : ((JSONObject) user.properties.get(Users.EQUIPMENT)).values()) {
             Item item = world.items.get(((JSONObject) o).getInt("ItemID"));
@@ -139,6 +140,13 @@ public class MonsterAttack implements Runnable {
         cast(this.skills.getSkill());
     }
     
+    private int applyIncomingDamageResistance(int damage, Stats stats) {
+        if (damage <= 0) return damage;
+
+        double multiplier = Math.max(0.0D, stats.get$cai());
+        return Math.max(0, (int) Math.round(damage * multiplier));
+    }
+
     private LinkedList<SocketChannel> getUserChannelButOne(Room room, int userId) {
         LinkedList<SocketChannel> list = new LinkedList<SocketChannel>();
         
@@ -176,6 +184,7 @@ public class MonsterAttack implements Runnable {
 
             DamageType type = Damage.evaluateDamageType(0.2, stats.get$tdo(), 0.2);
             int damage = (int) (Damage.evaluateAuras(Damage.evaluateAuras(Damage.getRandomDamage(type, this.monster.getMaxDmg(), this.monster.getMinDmg(), 0), userAuras), state.getAuras()) * skill.getDamage());
+            damage = applyIncomingDamageResistance(damage, stats);
 
             this.state.increaseManaByPercent(0.02);
             userState.decreaseHealth(damage);

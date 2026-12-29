@@ -12,6 +12,7 @@ import aqworlds.world.avatars.Damage;
 import aqworlds.world.avatars.DamageType;
 import aqworlds.db.model.Item;
 import aqworlds.world.users.Users;
+import aqworlds.world.users.Stats;
 import aqworlds.world.World;
 import it.gotoandplay.smartfoxserver.data.Room;
 import it.gotoandplay.smartfoxserver.data.User;
@@ -138,6 +139,12 @@ public class DamageOverTime implements Runnable, CancellableTask {
                     }
                 }
             }
+        }
+
+        if (dotDamage > 0) {
+            Stats userStats = (Stats) user.properties.get(Users.STATS);
+            double incomingMultiplier = Math.max(0.0D, userStats.get$cai());
+            dotDamage = Math.max(0, (int) Math.round(dotDamage * incomingMultiplier));
         }
 
         Room room = world.zone.getRoom(user.getRoom());

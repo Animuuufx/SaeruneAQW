@@ -247,6 +247,11 @@ public class Action implements IRequest {
                         damage *= (Double) world.users.itemEffect(user);
                     }
 
+                    if (damage > 0) {
+                        double incomingMultiplier = Math.max(0.0D, userStats.get$cai());
+                        damage = Math.max(0, (int) Math.round(damage * incomingMultiplier));
+                    }
+
                     processUser(userTgt, damage);
 
                     if (damage < 0) type = DamageType.HIT;

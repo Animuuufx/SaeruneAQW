@@ -28,6 +28,9 @@ on:
       - 'Sources/Emulator/src/aqworlds/requests/events/shop/LoadShop.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/IsModerator.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/Action.java'
+      - 'Sources/Emulator/src/aqworlds/world/users/Stats.java'
+      - 'Sources/Emulator/src/aqworlds/world/monsters/MonsterAttack.java'
+      - 'Sources/Emulator/src/aqworlds/tasks/DamageOverTime.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/FirstJoin.java'
       - 'Sources/Emulator/src/aqworlds/tasks/ServerMessages.java'
       - 'Sources/Emulator/src/aqworlds/utils/Settings.java'
@@ -94,6 +97,9 @@ jobs:
             Sources/Emulator/src/aqworlds/requests/events/shop/LoadShop.java \
             Sources/Emulator/src/aqworlds/requests/events/player/IsModerator.java \
             Sources/Emulator/src/aqworlds/requests/events/player/Action.java \
+            Sources/Emulator/src/aqworlds/world/users/Stats.java \
+            Sources/Emulator/src/aqworlds/world/monsters/MonsterAttack.java \
+            Sources/Emulator/src/aqworlds/tasks/DamageOverTime.java \
             Sources/Emulator/src/aqworlds/requests/events/player/FirstJoin.java \
             Sources/Emulator/src/aqworlds/tasks/ServerMessages.java \
             Sources/Emulator/src/aqworlds/utils/Settings.java \
@@ -128,6 +134,9 @@ jobs:
             Emulator/Server/javaExtensions/aqworlds/requests/events/shop/LoadShop.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/IsModerator.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/Action.class
+            Emulator/Server/javaExtensions/aqworlds/world/users/Stats.class
+            Emulator/Server/javaExtensions/aqworlds/world/monsters/MonsterAttack.class
+            Emulator/Server/javaExtensions/aqworlds/tasks/DamageOverTime.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/FirstJoin.class
             Emulator/Server/javaExtensions/aqworlds/tasks/ServerMessages.class
             Emulator/Server/javaExtensions/aqworlds/utils/Settings.class
@@ -148,6 +157,7 @@ jobs:
           git add Emulator/Server/javaExtensions/aqworlds/tasks/ServerMessages.class Emulator/Server/javaExtensions/aqworlds/utils/Settings.class Emulator/Server/javaExtensions/aqworlds/world/rooms/Rooms.class
                     git add Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeAccept.class Emulator/Server/javaExtensions/aqworlds/requests/events/trade/TradeRequest.class Emulator/Server/javaExtensions/aqworlds/requests/events/item/BuyItem.class Emulator/Server/javaExtensions/aqworlds/requests/events/item/EquipItem.class Emulator/Server/javaExtensions/aqworlds/requests/events/shop/LoadShop.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/IsModerator.class
           git add Emulator/Server/javaExtensions/aqworlds/requests/events/player/FirstJoin.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/Action.class
+          git add Emulator/Server/javaExtensions/aqworlds/world/users/Stats.class Emulator/Server/javaExtensions/aqworlds/world/monsters/MonsterAttack.class Emulator/Server/javaExtensions/aqworlds/tasks/DamageOverTime.class
           if git diff --cached --quiet; then
             echo 'Compiled classes are already up to date.'
           else
