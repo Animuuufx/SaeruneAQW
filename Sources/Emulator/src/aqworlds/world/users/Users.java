@@ -239,6 +239,9 @@ public class Users {
                 return;
             }
 
+            // Resolve database rank and permissions before maintenance/login gates.
+            this.world.staffManager.applyUserRank(user);
+
             String[] loginResponse = new String[]{"loginResponse", "true", String.valueOf(user.getUserId()), name, this.world.messageOfTheDay, new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").format(new Date()), this.world.newsString};
 
             if (!this.world.staffManager.hasPermission(user, "server.maintenance.bypass") && ConfigData.STAFF_ONLY) {
@@ -613,7 +616,6 @@ public class Users {
     }
 
     private void processLogin(User user) {
-        this.world.staffManager.applyUserRank(user);
         StaffManager.Rank staffRank = this.world.staffManager.getRank(user);
         SmartFoxServer.log.fine(user.getName() + " logged in with staff rank " + staffRank.name + ".");
 
