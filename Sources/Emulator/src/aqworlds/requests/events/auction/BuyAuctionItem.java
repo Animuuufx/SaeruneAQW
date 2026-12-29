@@ -73,7 +73,7 @@ public class BuyAuctionItem implements IRequest {
                     buy.put("strMessage", "Your rank does not have access to this item!");
                 } else if (sellerIsProtected && !world.staffManager.hasPermission(user, "staff.auction.buy_from_staff")) {
                     buy.put("strMessage", "Test Item: Cannot be purchased yet!");
-                } else if (world.staffManager.isStaff(user) && !sellerIsStaff
+                } else if (world.staffManager.hasPermission(user, "staff.auction.protected_seller") && !sellerIsProtected
                         && !world.staffManager.hasPermission(user, "staff.auction.buy_from_players")) {
                     buy.put("strMessage", "Staff restriction: unable to buy player items!");
                 } else if (inventoryCount >= (Integer)user.properties.get(Users.SLOTS_BAG)) {
