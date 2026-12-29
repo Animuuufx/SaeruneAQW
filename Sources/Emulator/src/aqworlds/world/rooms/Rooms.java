@@ -363,6 +363,10 @@ public class Rooms {
             monInfo.put("strLinkage", monster.getLinkage());
             monInfo.put("strMonFileName", monster.getFile());
             monInfo.put("strMonName", monster.getName());
+            // The current monster schema has no Race column. The Flash client
+            // expects sRace to exist when opening a target portrait; "None"
+            // tells it to display the generic "Monster" label instead of null.
+            monInfo.put("sRace", "None");
 
             monDef.add(monInfo);
         }
