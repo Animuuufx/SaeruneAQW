@@ -16,7 +16,12 @@ public class RetrieveUserData implements IRequest {
         ExtensionHelper helper = ExtensionHelper.instance();
         int userId = Integer.parseInt(params[0]);
 		
-        JSONObject data = world.users.getUserData(userId, false);
+        int requestingCharacterId = ((Integer) user.properties.get(Users.DATABASE_ID)).intValue();
+        boolean isSelf = userId == requestingCharacterId;
+
+        // Include currency and inventory capacities only when the requested
+        // character is the authenticated player's own character.
+        JSONObject data = world.users.getUserData(userId, isSelf);
         JSONObject iud = new JSONObject();
 		
         User otherUser = helper.getUserById(userId);
