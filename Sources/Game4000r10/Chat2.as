@@ -1811,7 +1811,7 @@ package
                             };
                             break;
                         case "captest":
-                            if (this.r.world.myAvatar.isStaff())
+                            if (this.r.world.myAvatar.hasStaffPermission("staff.debug.captest"))
                             {
                                 this.r.sfc.sendString(msg.substr((msg.indexOf(" ") + 1)));
                                 this.pushMsg("server", ("Sent " + msg.substr((msg.indexOf(" ") + 1))), "SERVER", "", 0);
