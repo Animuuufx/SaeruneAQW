@@ -141,7 +141,10 @@ public final class MailRequests {
                 mail.put("from", rows.getString("Sender"));
                 mail.put("subj", rows.getString("Subject"));
                 mail.put("sent", rows.getInt("SentEpoch"));
-                mail.put("exp", rows.getInt("ExpEpoch"));
+                int expiryEpoch = rows.getInt("ExpEpoch");
+                if (expiryEpoch > 0) {
+                    mail.put("exp", expiryEpoch);
+                }
                 mail.put("read", rows.getInt("IsRead"));
 
                 JSONArray attachments = parseAttachments(rows.getString("Attachments"));
