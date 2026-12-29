@@ -1,2 +1,35 @@
-2026/12/25 20:26:34.975 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
-2026/12/25 20:26:35.684 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2026/12/28 18:23:01.525 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
+2026/12/28 18:23:02.034 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2026/12/28 18:23:02.210 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
+2026/12/28 18:23:02.234 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
+2026/12/28 18:23:02.274 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
+2026/12/28 18:23:02.285 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
+2026/12/28 18:23:02.290 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
+2026/12/28 18:23:02.297 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
+2026/12/28 18:23:02.299 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
+2026/12/28 18:23:02.302 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
+2026/12/28 18:23:02.303 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
+2026/12/28 18:23:02.303 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
+2026/12/28 18:23:02.303 - [ INFO ] [id: 21] (World.<init>): World initialized.
+2026/12/28 18:23:02.329 - [ INFO ] [id: 21] (AdminControlServer.start): Saerune local admin control listening on 127.0.0.1:5593
+2026/12/28 18:23:02.329 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
+2026/12/28 18:23:02.448 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
+2026/12/28 18:23:02.448 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
+2026/12/28 18:23:02.450 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
+2026/12/28 18:23:02.450 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
+2026/12/28 18:23:02.450 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
+2026/12/28 18:23:02.450 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
+2026/12/28 18:23:02.450 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
+2026/12/28 18:23:12.485 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/28 18:23:12.485 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/28 18:23:12.537 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/28 18:23:12.537 - [ SEVERE ] [id: 37] (Suck_MElator.handleRequest): Exception Message: 0
+Stack Trace: [aqworlds.requests.events.war.LoadWarVars.process(LoadWarVars.java:20), aqworlds.Suck_MElator.handleRequest(Suck_MElator.java:138), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.processEvent(ExtensionHandler.java:535), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.run(ExtensionHandler.java:344), java.lang.Thread.run(Unknown Source)]
+2026/12/28 18:23:12.619 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/28 18:23:12.970 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [0]
+2026/12/28 18:23:12.993 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [0]
+2026/12/28 18:23:13.086 - [ WARNING ] [id: 37] (Suck_MElator.handleRequest): Unknown request: mailList
+2026/12/28 18:23:19.866 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [wew, zone]
+2026/12/28 18:23:19.867 - [ INFO ] [id: 37] (Message.process): [CHAT] Delivered room message to 1 player(s) in room limbo-1 (2).
+2026/12/28 18:23:20.589 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [441, 414, 8]
+2026/12/28 18:23:42.938 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, hi]

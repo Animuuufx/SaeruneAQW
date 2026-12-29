@@ -1,70 +1,91 @@
-2025/04/25 20:07:31.665 - [ INFO ] [id: 13] (SmartFoxServer.bootH2Engine): Starting h2 engine...
-2025/04/25 20:07:33.592 - [ INFO ] [id: 13] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
-2025/04/25 20:07:34.454 - [ INFO ] [id: 13] (Database.<init>): Database connections initialized.
-2025/04/25 20:07:34.585 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Achievement objects retrieved.
-2025/04/25 20:07:34.722 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Item objects retrieved.
-2025/04/25 20:07:34.766 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Map objects retrieved.
-2025/04/25 20:07:34.786 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Quest objects retrieved.
-2025/04/25 20:07:34.812 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Shop objects retrieved.
-2025/04/25 20:07:34.816 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Enhancements objects retrieved.
-2025/04/25 20:07:34.825 - [ INFO ] [id: 13] (World.retrieveDatabaseObject): Server settings retrieved.
-2025/04/25 20:07:34.828 - [ INFO ] [id: 13] (WarzoneQueue.<init>): WarzoneQueue intialized.
-2025/04/25 20:07:34.831 - [ INFO ] [id: 13] (ServerMessages.<init>): Server messages event initialized.
-2025/04/25 20:07:34.832 - [ INFO ] [id: 13] (World.<init>): World initialized.
-2025/04/25 20:07:34.833 - [ INFO ] [id: 13] (Suck_MElator.init): Emulator initialized.
-2025/04/25 20:07:35.065 - [ INFO ] [id: 13] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
-2025/04/25 20:07:35.066 - [ INFO ] [id: 13] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
-2025/04/25 20:07:35.066 - [ INFO ] [id: 13] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
-2025/04/25 20:07:35.067 - [ INFO ] [id: 13] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
-2025/04/25 20:07:35.067 - [ INFO ] [id: 13] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
-2025/04/25 20:07:35.067 - [ INFO ] [id: 13] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
-2025/04/25 20:07:35.069 - [ INFO ] [id: 13] (SmartFoxServer.run): Server is up and running!
-2025/04/25 20:07:40.284 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - cmd [ignoreList, $clearAll]
-2025/04/25 20:07:40.288 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - firstJoin []
-2025/04/25 20:07:40.567 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [Enter, Spawn]
-2025/04/25 20:07:41.833 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - retrieveUserDatas [0]
-2025/04/25 20:07:41.850 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - retrieveInventory [0]
-2025/04/25 20:07:44.781 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - cmd [tfer, leght, newbie]
-2025/04/25 20:07:44.803 - [ INFO ] [id: 29] (Suck_MElator.handleInternalEvent): [leght] Called event: userExit
-2025/04/25 20:07:44.991 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [Enter, Spawn]
-2025/04/25 20:07:49.713 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [560, 223, 9]
-2025/04/25 20:07:51.076 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - moveToCell [r2, Left]
-2025/04/25 20:07:51.903 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [407, 320, 9]
-2025/04/25 20:07:53.330 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [0, aa>m:1, wvz]
-2025/04/25 20:07:54.240 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [1, a1>m:1, wvz]
-2025/04/25 20:07:54.825 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [2, aa>m:1, wvz]
-2025/04/25 20:07:56.297 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [3, aa>m:1, wvz]
-2025/04/25 20:07:56.380 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [4, a1>m:1, wvz]
-2025/04/25 20:07:57.786 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [5, aa>m:1, wvz]
-2025/04/25 20:07:58.572 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [6, a1>m:1, wvz]
-2025/04/25 20:07:59.242 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [7, aa>m:1, wvz]
-2025/04/25 20:08:00.626 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [8, a1>m:1, wvz]
-2025/04/25 20:08:00.698 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [9, aa>m:1, wvz]
-2025/04/25 20:08:02.162 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [10, aa>m:1, wvz]
-2025/04/25 20:08:02.902 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [11, a1>m:1, wvz]
-2025/04/25 20:08:03.619 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [12, aa>m:1, wvz]
-2025/04/25 20:08:05.073 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [13, aa>m:1, wvz]
-2025/04/25 20:08:05.592 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [14, a1>m:1, wvz]
-2025/04/25 20:08:06.537 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [15, aa>m:1, wvz]
-2025/04/25 20:08:07.808 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [16, a1>m:1, wvz]
-2025/04/25 20:08:07.995 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [17, aa>m:1, wvz]
-2025/04/25 20:08:09.453 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [18, aa>m:1, wvz]
-2025/04/25 20:08:10.139 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [19, a1>m:1, wvz]
-2025/04/25 20:08:10.905 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [20, aa>m:1, wvz]
-2025/04/25 20:08:11.987 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - mv [303, 312, 9]
-2025/04/25 20:08:12.367 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [21, aa>m:1, wvz]
-2025/04/25 20:08:13.824 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [22, aa>m:1, wvz]
-2025/04/25 20:08:15.303 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [23, aa>m:1, wvz]
-2025/04/25 20:08:16.785 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [24, aa>m:1, wvz]
-2025/04/25 20:08:18.242 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [25, aa>m:1, wvz]
-2025/04/25 20:08:19.702 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [26, aa>m:1, wvz]
-2025/04/25 20:08:21.156 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [27, aa>m:1, wvz]
-2025/04/25 20:08:22.616 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [28, aa>m:1, wvz]
-2025/04/25 20:08:24.075 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [29, aa>m:1, wvz]
-2025/04/25 20:08:25.533 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [30, aa>m:1, wvz]
-2025/04/25 20:08:26.991 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [0, aa>m:1, wvz]
-2025/04/25 20:08:28.451 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [1, aa>m:1, wvz]
-2025/04/25 20:08:29.911 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [2, aa>m:1, wvz]
-2025/04/25 20:08:31.368 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [3, aa>m:1, wvz]
-2025/04/25 20:08:32.825 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [4, aa>m:1, wvz]
-2025/04/25 20:08:34.285 - [ INFO ] [id: 29] (Suck_MElator.handleRequest): Processing request from: leght - gar [5, aa>m:1, wvz]
+2026/12/28 17:55:34.731 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
+2026/12/28 17:55:35.243 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2026/12/28 17:55:35.421 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
+2026/12/28 17:55:35.447 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
+2026/12/28 17:55:35.530 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
+2026/12/28 17:55:35.546 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
+2026/12/28 17:55:35.551 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
+2026/12/28 17:55:35.563 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
+2026/12/28 17:55:35.565 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
+2026/12/28 17:55:35.570 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
+2026/12/28 17:55:35.570 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
+2026/12/28 17:55:35.571 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
+2026/12/28 17:55:35.571 - [ INFO ] [id: 21] (World.<init>): World initialized.
+2026/12/28 17:55:35.705 - [ INFO ] [id: 21] (AdminControlServer.start): Saerune local admin control listening on 127.0.0.1:5593
+2026/12/28 17:55:35.706 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
+2026/12/28 17:55:35.716 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
+2026/12/28 17:55:35.716 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
+2026/12/28 17:55:35.717 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
+2026/12/28 17:55:35.718 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
+2026/12/28 17:55:35.718 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
+2026/12/28 17:55:35.718 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
+2026/12/28 17:55:35.718 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
+2026/12/28 17:55:40.826 - [ INFO ] [id: 43] (AdminControlServer.broadcast): [ADMIN CONTROL] Broadcast sent.
+2026/12/28 17:56:09.432 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/28 17:56:09.433 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/28 17:56:09.463 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/28 17:56:09.463 - [ SEVERE ] [id: 37] (Suck_MElator.handleRequest): Exception Message: 0
+Stack Trace: [aqworlds.requests.events.war.LoadWarVars.process(LoadWarVars.java:20), aqworlds.Suck_MElator.handleRequest(Suck_MElator.java:138), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.processEvent(ExtensionHandler.java:535), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.run(ExtensionHandler.java:344), java.lang.Thread.run(Unknown Source)]
+2026/12/28 17:56:09.540 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/28 17:56:09.890 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [0]
+2026/12/28 17:56:09.923 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [0]
+2026/12/28 17:56:10.188 - [ WARNING ] [id: 37] (Suck_MElator.handleRequest): Unknown request: mailList
+2026/12/28 17:56:11.295 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [376, 398, 8]
+2026/12/28 17:56:11.843 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [538, 400, 8]
+2026/12/28 17:57:50.750 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/28 17:57:56.946 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/28 17:57:56.956 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/28 17:57:56.957 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/28 17:57:56.957 - [ SEVERE ] [id: 37] (Suck_MElator.handleRequest): Exception Message: 0
+Stack Trace: [aqworlds.requests.events.war.LoadWarVars.process(LoadWarVars.java:20), aqworlds.Suck_MElator.handleRequest(Suck_MElator.java:138), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.processEvent(ExtensionHandler.java:535), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.run(ExtensionHandler.java:344), java.lang.Thread.run(Unknown Source)]
+2026/12/28 17:57:57.036 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/28 17:57:57.384 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [1]
+2026/12/28 17:57:57.422 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [1]
+2026/12/28 17:57:57.509 - [ WARNING ] [id: 37] (Suck_MElator.handleRequest): Unknown request: mailList
+2026/12/28 17:57:58.467 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [401, 407, 8]
+2026/12/28 17:57:59.126 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [536, 418, 8]
+2026/12/28 17:58:15.365 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [658, 285, 8]
+2026/12/28 17:58:35.120 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/28 18:01:10.436 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/28 18:01:10.436 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/28 18:01:10.448 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/28 18:01:10.448 - [ SEVERE ] [id: 37] (Suck_MElator.handleRequest): Exception Message: 0
+Stack Trace: [aqworlds.requests.events.war.LoadWarVars.process(LoadWarVars.java:20), aqworlds.Suck_MElator.handleRequest(Suck_MElator.java:138), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.processEvent(ExtensionHandler.java:535), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.run(ExtensionHandler.java:344), java.lang.Thread.run(Unknown Source)]
+2026/12/28 18:01:10.520 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/28 18:01:10.888 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [2]
+2026/12/28 18:01:10.911 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [2]
+2026/12/28 18:01:10.978 - [ WARNING ] [id: 37] (Suck_MElator.handleRequest): Unknown request: mailList
+2026/12/28 18:01:12.112 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [445, 417, 8]
+2026/12/28 18:01:12.633 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [570, 407, 8]
+2026/12/28 18:02:06.116 - [ INFO ] [id: 43] (AdminControlServer.broadcast): [ADMIN CONTROL] Broadcast sent.
+2026/12/28 18:02:09.472 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [375, 398, 8]
+2026/12/28 18:02:09.970 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [679, 400, 8]
+2026/12/28 18:02:13.400 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, @ hi]
+2026/12/28 18:02:14.691 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, hi]
+2026/12/28 18:02:16.217 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [205, 483, 8]
+2026/12/28 18:02:18.339 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, hi]
+2026/12/28 18:02:26.875 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [broadcast, hi]
+2026/12/28 18:02:32.998 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [471, 437, 8]
+2026/12/28 18:02:36.874 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cc [y]
+2026/12/28 18:03:45.893 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/28 18:03:54.675 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/28 18:03:54.675 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/28 18:03:54.684 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/28 18:03:54.684 - [ SEVERE ] [id: 37] (Suck_MElator.handleRequest): Exception Message: 0
+Stack Trace: [aqworlds.requests.events.war.LoadWarVars.process(LoadWarVars.java:20), aqworlds.Suck_MElator.handleRequest(Suck_MElator.java:138), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.processEvent(ExtensionHandler.java:535), it.gotoandplay.smartfoxserver.controllers.ExtensionHandler.run(ExtensionHandler.java:344), java.lang.Thread.run(Unknown Source)]
+2026/12/28 18:03:54.722 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/28 18:03:55.069 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [3]
+2026/12/28 18:03:55.091 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [3]
+2026/12/28 18:03:55.169 - [ WARNING ] [id: 37] (Suck_MElator.handleRequest): Unknown request: mailList
+2026/12/28 18:03:55.828 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [569, 398, 8]
+2026/12/28 18:03:57.124 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [wew, zone]
+2026/12/28 18:04:00.968 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [asdfasd, zone]
+2026/12/28 18:04:08.887 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [ok fwelkj, zone]
+2026/12/28 18:04:09.768 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [fuck, zone]
+2026/12/28 18:04:11.662 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, hi]
+2026/12/28 18:04:13.133 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [iay, @ hi]
+2026/12/28 18:04:34.533 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [392, 390, 8]
+2026/12/28 18:04:35.039 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [633, 418, 8]
+2026/12/28 18:04:36.841 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [hello, zone]
+2026/12/28 18:05:11.962 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/28 18:22:53.504 - [ WARNING ] [id: 68] (AdminControlServer$1.run): [ADMIN CONTROL] Shutdown requested.
