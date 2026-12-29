@@ -29,8 +29,9 @@ public class EquipItem implements IRequest {
     public void process(String[] params, User user, World world, Room room) throws RequestExceptionModal {
         int itemId = Integer.parseInt(params[0]);
         Item item = world.items.get(itemId);
-        if (item.isStaff() && !user.isAdmin() && !user.isModerator()) {
-            world.users.log(user, "Packet Edit [EquipItem]", "Attempted to equip staff-only item.");
+        String requiredPermission = item.getRequiredPermission();
+        if (requiredPermission != null && !world.staffManager.hasPermission(user, requiredPermission)) {
+            world.users.log(user, "Packet Edit [EquipItem]", "Attempted to equip an item without its rank permission.");
             throw new RequestExceptionModal("Unable to use restricted item!");
         } else if (item.isUpgrade() && (Integer) user.properties.get(Users.UPGRADE_DAYS) < 0) {
             world.users.log(user, "Packet Edit [EquipItem]", "Attempted to equip member-only item.");
