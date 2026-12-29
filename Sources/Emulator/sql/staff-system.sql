@@ -70,7 +70,7 @@ INSERT IGNORE INTO `staff_ranks`
   (`Name`, `Description`, `Prefix`, `LabelColor`, `ChatColor`, `IsStaff`, `IsDefault`, `Priority`, `Enabled`)
 VALUES
   ('Player', 'Default player rank.', '', 'FFFFFF', '9CCAFD', 0, 1, 0, 1),
-  ('Player Support', 'Preview access for testing new content and helping players. No moderation permissions.', 'Player Support', '55C7C2', '55C7C2', 0, 0, 10, 1),
+  ('Player Support', 'Preview access for testing new content and helping players. No moderation permissions.', 'Player Support', '55C7C2', '55C7C2', 1, 0, 10, 1),
   ('Moderator', 'Community moderation permissions.', 'Moderator', '50B7E8', '50B7E8', 1, 0, 40, 1),
   ('Administrator', 'Game administration permissions.', 'Administrator', 'F0B34B', 'F0B34B', 1, 0, 60, 1),
   ('Owner', 'Full server permissions.', 'Owner', 'C58BFF', 'C58BFF', 1, 0, 100, 1);
@@ -123,6 +123,8 @@ JOIN (
   UNION ALL SELECT 'staff.shop.open'
   UNION ALL SELECT 'staff.players.ignore_preferences'
   UNION ALL SELECT 'content.staff'
+  UNION ALL SELECT 'staff.trade.protected'
+  UNION ALL SELECT 'staff.auction.protected_seller'
 ) p
 WHERE r.`Name` = 'Moderator';
 
@@ -173,6 +175,8 @@ JOIN (
   UNION ALL SELECT 'staff.shop.open'
   UNION ALL SELECT 'server.maintenance.bypass'
   UNION ALL SELECT 'staff.players.ignore_preferences'
+  UNION ALL SELECT 'staff.trade.protected'
+  UNION ALL SELECT 'staff.auction.protected_seller'
   UNION ALL SELECT 'content.staff'
 ) p
 WHERE r.`Name` = 'Administrator';
