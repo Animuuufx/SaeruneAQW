@@ -1432,7 +1432,7 @@ package
                             };
                             break;
                         case "captest":
-                            if (this.rootClass.world.myAvatar.isStaff())
+                            if (this.rootClass.world.myAvatar.hasStaffPermission("staff.debug.captest"))
                             {
                                 this.rootClass.sfc.sendString(msg.substr((msg.indexOf(" ") + 1)));
                                 this.pushMsg("server", ("Sent " + msg.substr((msg.indexOf(" ") + 1))), "SERVER", "", 0);
