@@ -29,7 +29,7 @@ public class TradeAccept implements IRequest {
             Set<Integer> requestedTrade = (Set)user.properties.get(Users.REQUESTED_TRADE);
             if (requestedTrade.contains(client.getUserId())) {
                 requestedTrade.remove(user.getUserId());
-                if ((client.isAdmin() || client.isModerator()) && !user.isAdmin() && !user.isModerator()) {
+                if (world.staffManager.isStaff(client) && !world.staffManager.hasPermission(user, "staff.trade.with_staff")) {
                     throw new RequestExceptionMessage("Cannot trade with staff member!");
                 }
 
