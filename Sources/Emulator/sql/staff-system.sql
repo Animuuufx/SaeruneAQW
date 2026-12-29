@@ -87,6 +87,17 @@ JOIN `staff_ranks` r
 SET u.`StaffRankID` = r.`id`
 WHERE u.`StaffRankID` IS NULL;
 
+-- New accounts default to the Player rank. The seed order puts Player first
+-- on an empty installation, and this uses that seeded rank ID explicitly.
+SET @saerune_player_rank = (SELECT `id` FROM `staff_ranks` WHERE `Name` = 'Player' LIMIT 1);
+SET @saerune_sql = CONCAT(
+  'ALTER TABLE users MODIFY StaffRankID SMALLINT(5) UNSIGNED NOT NULL DEFAULT ',
+  @saerune_player_rank
+);
+PREPARE saerune_stmt FROM @saerune_sql;
+EXECUTE saerune_stmt;
+DEALLOCATE PREPARE saerune_stmt;
+
 -- Every owner permission is granted by the wildcard. Wildcards also support
 -- category grants such as staff.moderation.*.
 INSERT IGNORE INTO `staff_rank_permissions` (`RankID`, `PermissionKey`, `Allowed`)
@@ -110,6 +121,8 @@ JOIN (
   UNION ALL SELECT 'staff.command.help'
   UNION ALL SELECT 'staff.map.move_cell'
   UNION ALL SELECT 'staff.shop.open'
+  UNION ALL SELECT 'staff.players.ignore_preferences'
+  UNION ALL SELECT 'content.staff'
 ) p
 WHERE r.`Name` = 'Moderator';
 
@@ -159,6 +172,7 @@ JOIN (
   UNION ALL SELECT 'staff.debug.captest'
   UNION ALL SELECT 'staff.shop.open'
   UNION ALL SELECT 'server.maintenance.bypass'
+  UNION ALL SELECT 'staff.players.ignore_preferences'
   UNION ALL SELECT 'content.staff'
 ) p
 WHERE r.`Name` = 'Administrator';
