@@ -12,7 +12,7 @@ package
     public class ExternalCallsWeb 
     {
 
-        private static const ALLOWED_JS_FUNCTIONS:Vector.<String> = new <String>["showIt", "setToken", "setUpPayment", "logQuestProgress", "getGroup", "fbLogin", "fbLogout", "fbLoginWithPermissions", "fbLoginNoAuth", "showFeedDialog", "GetCurrentUser", "setGameObject", "openAdsWindow", "closeAdsWindow"];
+        private static const ALLOWED_JS_FUNCTIONS:Vector.<String> = new <String>["showIt", "setToken", "setUpPayment", "getGroup", "fbLogin", "fbLogout", "fbLoginWithPermissions", "fbLoginNoAuth", "showFeedDialog", "GetCurrentUser", "setGameObject", "openAdsWindow", "closeAdsWindow"];
 
         private var sourceID:String;
         private var isFBSource:Boolean = false;
@@ -98,7 +98,8 @@ package
 
         public function logQuestProgress(_arg_1:int, _arg_2:String):void
         {
-            ExternalInterface.call("logQuestProgress", _arg_1, _arg_2);
+            // Saerune keeps quest progress on its own game server.
+            // Do not forward legacy AQWorlds tracking to the hosting page.
         }
 
         public function getGroup():int
