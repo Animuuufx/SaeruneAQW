@@ -16,8 +16,9 @@ public class RetrieveUserData implements IRequest {
         ExtensionHelper helper = ExtensionHelper.instance();
         int userId = Integer.parseInt(params[0]);
 		
-        int requestingCharacterId = ((Integer) user.properties.get(Users.DATABASE_ID)).intValue();
-        boolean isSelf = userId == requestingCharacterId;
+        // The Flash client sends SmartFox's session user ID here, not the
+        // database character ID stored in Users.DATABASE_ID.
+        boolean isSelf = userId == user.getUserId();
 
         // Include currency and inventory capacities only when the requested
         // character is the authenticated player's own character.
