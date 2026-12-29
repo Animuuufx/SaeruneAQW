@@ -12,7 +12,7 @@ import jdbchelper.ResultSetMapper;
 public class Shop {
 	
     private int id;
-    private String name, field;
+    private String name, field, accessPermission;
     private boolean house, upgrade, staff, limited;
     public Map<Integer, Integer> items;
 
@@ -48,6 +48,7 @@ public class Shop {
 
             shop.name = rs.getString("Name");
             shop.field = rs.getString("Field");
+            shop.accessPermission = rs.getString("AccessPermission");
 			
             shop.house = rs.getBoolean("House");
             shop.upgrade = rs.getBoolean("Upgrade");
@@ -76,6 +77,13 @@ public class Shop {
 
     public boolean isStaff() {
         return this.staff;
+    }
+
+    public String getRequiredPermission() {
+        if (this.accessPermission != null && !this.accessPermission.trim().isEmpty()) {
+            return this.accessPermission.trim();
+        }
+        return this.staff ? "content.staff" : null;
     }
 
     public boolean isLimited() {
