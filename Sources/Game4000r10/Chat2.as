@@ -1062,7 +1062,7 @@ package
             }
             else
             {
-                _local_5 = ((chn[_arg_1.typ].tag == "") ? "" : (("[" + chn[_arg_1.typ].tag) + "] "));
+                _local_5 = (rankPrefix.length > 0 ? ("[" + rankPrefix + "] ") : ((chn[_arg_1.typ].tag == "") ? "" : (("[" + chn[_arg_1.typ].tag) + "] ")));
             };
             if (_arg_1.typ == "whisper")
             {
