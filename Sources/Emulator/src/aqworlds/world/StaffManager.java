@@ -186,6 +186,14 @@ public final class StaffManager {
         return rank != null && rank.isStaff;
     }
 
+    public Set<String> getPermissions(User user) {
+        Rank rank = getRank(user);
+        if (rank == null) {
+            return Collections.emptySet();
+        }
+        return Collections.unmodifiableSet(new HashSet<String>(rank.permissions));
+    }
+
     public int getPriority(User user) {
         Rank rank = getRank(user);
         return rank == null ? 0 : rank.priority;
