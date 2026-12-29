@@ -102,11 +102,11 @@ public class Action implements IRequest {
         JSONObject m = new JSONObject();
 
         String fromTarget = "p:" + user.getUserId();
+        boolean landedMonsterHit = false;
 
+        // Pay the skill cost first. Mana regeneration is awarded below only
+        // after at least one monster target has actually been hit.
         state.decreaseMana(skill.getMana());
-
-        int manaIncrease = (int) (stats.get$INT() + stats.get_INT() / 2);
-        state.increaseMana(World.RANDOM.nextInt(Math.abs(manaIncrease)));
 
         Map<Integer, MonsterAttack> monsters = (ConcurrentHashMap<Integer, MonsterAttack>) room.properties.get(Rooms.MONSTERS); //get monsters in room
 
@@ -150,6 +150,10 @@ public class Action implements IRequest {
 
                 ai.getState().addTarget(user.getUserId());
                 ai.getState().decreaseHealth(damage);
+
+                if (damage > 0 && (type == DamageType.HIT || type == DamageType.CRITICAL)) {
+                    landedMonsterHit = true;
+                }
 
                 if (ai.getState().isDead()) {
 
@@ -256,6 +260,14 @@ public class Action implements IRequest {
             }
 
             a.add(Damage.getDamageResult(fromTarget, target, damage, type));
+        }
+
+        if (landedMonsterHit) {
+            // Preserve the INT-based mana scaling while avoiding nextInt(0)
+            // and guaranteeing that a successful hit restores at least 1 MP.
+            int manaRegenMax = Math.max(1, (int) Math.ceil(stats.get$INT() + (stats.get_INT() / 2.0D)));
+            int manaGain = World.RANDOM.nextInt(manaRegenMax) + 1;
+            state.increaseMana(manaGain);
         }
 
         if (!p.containsKey(user.getName())) p.put(user.getName(), state.getData());
