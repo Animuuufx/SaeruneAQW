@@ -41,6 +41,14 @@ class GameLoginController extends Controller
                 'sName' => $server->Name,
                 'sIP' => $server->IP,
                 'iPort' => (int) $server->Port,
+                'bOnline' => (int) $server->Online,
+                'bUpg' => (int) $server->Upgrade,
+                'iChat' => (int) $server->Chat,
+                'iCount' => (int) $server->Count,
+                'iLevel' => (int) $server->Level,
+                'iMax' => (int) $server->Max,
+                'sLang' => 'en',
+                'sMOTD' => (string) $server->MOTD,
             ])
             ->values();
 
