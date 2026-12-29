@@ -203,6 +203,27 @@ public final class StaffManager {
         return rank == null ? 0 : rank.priority;
     }
 
+    public boolean hasRankPermission(int rankId, String permission) {
+        Rank rank = getRank(rankId);
+        if (rank == null || permission == null || permission.trim().isEmpty()) {
+            return false;
+        }
+
+        String requested = permission.trim().toLowerCase(Locale.ROOT);
+        if (rank.permissions.contains(PERMISSION_ALL) || rank.permissions.contains(requested)) {
+            return true;
+        }
+
+        int dot = requested.lastIndexOf('.');
+        while (dot > 0) {
+            if (rank.permissions.contains(requested.substring(0, dot) + ".*")) {
+                return true;
+            }
+            dot = requested.lastIndexOf('.', dot - 1);
+        }
+        return false;
+    }
+
     public static final class Rank {
         public final int id;
         public final String name;
