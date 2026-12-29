@@ -5,6 +5,7 @@ import aqworlds.utils.Achievement;
 import aqworlds.utils.Quests;
 import aqworlds.utils.Settings;
 import aqworlds.world.World;
+import aqworlds.world.StaffManager;
 import aqworlds.world.avatars.State;
 import aqworlds.db.model.*;
 import aqworlds.db.model.Class;
@@ -47,6 +48,7 @@ public class Users {
             properties.put(Users.USERNAME, rs.getString("Name"));
             properties.put(Users.LEVEL, rs.getInt("Level"));
             properties.put(Users.ACCESS, rs.getInt("Access"));
+            properties.put(Users.STAFF_RANK_ID, rs.getInt("StaffRankID"));
             properties.put(Users.PERMAMUTE_FLAG, rs.getInt("PermamuteFlag"));
             properties.put(Users.GENDER, rs.getString("Gender"));
             properties.put(Users.COLOR_HAIR, Integer.valueOf(rs.getString("ColorHair"), 16));
@@ -96,6 +98,9 @@ public class Users {
     public static final String LANGUAGE = "language";
     public static final String REQUESTED_GUILD_WAR = "requestedguildwar";
     public static final String ACCESS = "access";
+    public static final String STAFF_RANK_ID = "staffRankId";
+    public static final String STAFF_RANK = "staffRank";
+    public static final String STAFF_PERMISSIONS = "staffPermissions";
     public static final String ACHIEVEMENT = "ia0";
     public static final String PERMAMUTE_FLAG = "permamute";
     public static final String AFK = "afk";
@@ -236,7 +241,7 @@ public class Users {
 
             String[] loginResponse = new String[]{"loginResponse", "true", String.valueOf(user.getUserId()), name, this.world.messageOfTheDay, new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").format(new Date()), this.world.newsString};
 
-            if ((Integer) user.properties.get(ACCESS) < 40 && ConfigData.STAFF_ONLY) {
+            if (!this.world.staffManager.hasPermission(user, "server.maintenance.bypass") && ConfigData.STAFF_ONLY) {
                 loginResponse = new String[]{"loginResponse", "false", "-1", name, "A game update/maintenance is currently on-going. Only staff members can enter the server at the moment."};
                 world.send(loginResponse, user);
                 return;
@@ -608,13 +613,9 @@ public class Users {
     }
 
     private void processLogin(User user) {
-        if ((Integer) user.properties.get(Users.ACCESS) >= 60) {
-            user.setAsAdmin();
-            SmartFoxServer.log.fine(user.getName() + " has administrator privileges.");
-        } else if ((Integer) user.properties.get(Users.ACCESS) >= 40) {
-            user.setAsModerator();
-            SmartFoxServer.log.fine(user.getName() + " has moderator privileges.");
-        }
+        this.world.staffManager.applyUserRank(user);
+        StaffManager.Rank staffRank = this.world.staffManager.getRank(user);
+        SmartFoxServer.log.fine(user.getName() + " logged in with staff rank " + staffRank.name + ".");
 
         user.properties.put(Users.REQUEST_COUNTER, 0);
         user.properties.put(Users.REQUEST_WARNINGS_COUNTER, 0);
@@ -1729,6 +1730,14 @@ public class Users {
             userData.put("strHairName", hair.getName());
             userData.put("strUsername", user.properties.get(Users.USERNAME));
             userData.put("iFounder", user.properties.get(Users.FOUNDER));
+            StaffManager.Rank staffRank = this.world.staffManager.getRank(user);
+            userData.put("iStaffRankID", staffRank.id);
+            userData.put("sStaffRankName", staffRank.name);
+            userData.put("sStaffPrefix", staffRank.prefix);
+            userData.put("sStaffLabelColor", staffRank.labelColor);
+            userData.put("sStaffChatColor", staffRank.chatColor);
+            userData.put("bStaff", staffRank.isStaff ? 1 : 0);
+            userData.put("iStaffPriority", staffRank.priority);
 
             if ((Integer) user.properties.get(Users.GUILD_ID) > 0) {
                 JSONObject result = (JSONObject)user.properties.get(Users.GUILD);
