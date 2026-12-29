@@ -16,6 +16,7 @@ import aqworlds.requests.events.achievement.GetAchievement;
 import aqworlds.world.rooms.Rooms;
 import aqworlds.world.users.Users;
 import aqworlds.world.World;
+import aqworlds.world.StaffManager;
 import aqworlds.world.users.Stats;
 import it.gotoandplay.smartfoxserver.SmartFoxServer;
 import it.gotoandplay.smartfoxserver.data.Room;
@@ -122,7 +123,7 @@ public class UserCommand implements IRequest {
 
             if (client == null) throw new RequestExceptionMessage("Player \"" + username + "\" could not be found.");
 
-            if (!Settings.isAllowed(Settings.GOTO, user, client) && !user.isAdmin() && !user.isModerator())
+            if (!Settings.isAllowed(Settings.GOTO, user, client) && !world.staffManager.hasPermission(user, "staff.players.goto_bypass"))
                 throw new RequestExceptionMessage(client.getName() + " is ignoring goto requests.", "server");
             Room roomToJoin = world.zone.getRoom(client.getRoom());
 
@@ -158,22 +159,63 @@ public class UserCommand implements IRequest {
             helper.logoutUser(user, true, true);
             world.db.getJdbc().run("UPDATE servers SET Count = ? WHERE Name = ?", world.zone.getUserCount(), ConfigData.SERVER_NAME);
         } else if (!cmd.equals(UserCommand.IGNORE_LIST)) {
-            if (cmd.equals(UserCommand.CHANGE_PREFERENCES))
+            if (cmd.equals(UserCommand.CHANGE_PREFERENCES)) {
                 world.users.changePreferences(user, params[1], Boolean.parseBoolean(params[2]));
-            else if (user.isAdmin()) {
-                adminCommand(params, user, world, room);
-                moderatorCommand(params, user, world, room);
-            } else if (user.isModerator())
-                moderatorCommand(params, user, world, room);
-            else if (cmd.equals(UserCommand.MUTE)) {
-                if (!world.users.isMute(user)) {
-                    int muteTimeInMinutes = Integer.parseInt(params[1]);
-                    world.users.mute(user, muteTimeInMinutes, Calendar.MINUTE);
-                    int seconds = world.users.getMuteTimeInSeconds(user);
-                    world.send(new String[]{"warning", world.users.getMuteMessage(seconds)}, user);
+            } else {
+                String permission = getRequiredPermission(cmd, params);
+                if (permission != null) {
+                    if (!world.staffManager.hasPermission(user, permission)) {
+                        throw new RequestExceptionMessage("You do not have permission to use /" + cmd + ".", "warning");
+                    }
+                    adminCommand(params, user, world, room);
+                    moderatorCommand(params, user, world, room);
+                } else if (cmd.equals(UserCommand.MUTE) && params.length > 1) {
+                    // Preserve the legacy self-mute action. Staff mute requests
+                    // include a target and are checked against staff.moderation.mute.
+                    if (!world.users.isMute(user)) {
+                        int muteTimeInMinutes = Integer.parseInt(params[1]);
+                        world.users.mute(user, muteTimeInMinutes, Calendar.MINUTE);
+                        int seconds = world.users.getMuteTimeInSeconds(user);
+                        world.send(new String[]{"warning", world.users.getMuteMessage(seconds)}, user);
+                    }
                 }
             }
         }
+    }
+
+    private String getRequiredPermission(String command, String[] params) {
+        if (command == null) return null;
+
+        if (command.equals(UserCommand.MUTE)) return params != null && params.length >= 3 ? "staff.moderation.mute" : null;
+        if (command.equals(UserCommand.UNMUTE)) return "staff.moderation.unmute";
+        if (command.equals(UserCommand.KICK)) return "staff.moderation.kick";
+        if (command.equals(UserCommand.BAN)) return "staff.moderation.ban";
+        if (command.equals(UserCommand.CLEAR)) return "staff.moderation.clear_cache";
+        if (command.equals(UserCommand.PULL)) return "staff.moderation.pull";
+        if (command.equals(UserCommand.YELL)) return "staff.chat.broadcast";
+        if (command.equals(UserCommand.EMOTE_ALL)) return "staff.chat.emote_all";
+        if (command.equals(UserCommand.SERVER_RATES)) return "staff.command.srates";
+        if (command.equals(UserCommand.COUNT)) return "staff.command.count";
+        if (command.equals(UserCommand.HELP)) return "staff.command.help";
+        if (command.equals(UserCommand.CHANGE_GENDER)) return "staff.players.change_gender";
+        if (command.equals(UserCommand.ADD_GOLD)) return "staff.players.grant_gold";
+        if (command.equals(UserCommand.ADD_COIN)) return "staff.players.grant_coins";
+        if (command.equals(UserCommand.ADD_CLASSPOINTS)) return "staff.players.grant_cp";
+        if (command.equals(UserCommand.ADD_XP)) return "staff.players.grant_xp";
+        if (command.equals(UserCommand.ADD_REPS)) return "staff.players.grant_reputation";
+        if (command.equals(UserCommand.LEVEL)) return "staff.players.set_level";
+        if (command.equals(UserCommand.ITEM)) return "staff.players.grant_item";
+        if (command.equals(UserCommand.ADD_ACHIEVEMENT)) return "staff.players.grant_achievement";
+        if (command.equals(UserCommand.SHUTDOWN) || command.equals(UserCommand.SHUTDOWN_CANCEL)
+                || command.equals(UserCommand.SHUTDOWN_NOW)) return "staff.server.shutdown";
+        if (command.equals(UserCommand.RESTART) || command.equals(UserCommand.RESTART_CANCEL)
+                || command.equals(UserCommand.RESTART_NOW)) return "staff.server.restart";
+        if (command.equals(UserCommand.RATES)) return "staff.server.rates";
+        if (command.equals(UserCommand.RELOAD_EXT)) return "staff.server.reload";
+        if (command.equals(UserCommand.SEND_MAIL)) return "staff.mail.send";
+        if (command.equals(UserCommand.SEND_MAIL_ALL)) return "staff.mail.broadcast";
+
+        return null;
     }
 
     private void adminCommand(String[] params, final User user, final World world, final Room room) throws RequestExceptionMessage {
@@ -573,8 +615,9 @@ public class UserCommand implements IRequest {
         } else if (cmd.equals(UserCommand.KICK)) {
             User client = world.zone.getUserByName(params[1].toLowerCase());
             if (client == null) return;
-            if ((client.isAdmin() || client.isModerator()) && user.isModerator())
-                throw new RequestExceptionMessage("You cannot kick this user.");
+            if (world.staffManager.isStaff(client)
+                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client))
+                throw new RequestExceptionMessage("You cannot kick a player with an equal or higher staff rank.");
             world.users.kick(client);
         } else if (cmd.equals(UserCommand.CLEAR)) {
             world.scheduleTask(new Runnable() {
@@ -598,8 +641,9 @@ public class UserCommand implements IRequest {
             if (client == null)
                 throw new RequestExceptionMessage("Player \"" + params[1].toLowerCase() + "\" could not be found.");
 
-            if (client.isAdmin() && !user.isAdmin())
-                throw new RequestExceptionMessage("Invalid /pull request.");
+            if (world.staffManager.isStaff(client)
+                    && world.staffManager.getPriority(user) <= world.staffManager.getPriority(client))
+                throw new RequestExceptionMessage("You cannot pull a player with an equal or higher staff rank.");
 
             Room clientRoom = world.zone.getRoom(client.getRoom());
 
@@ -640,34 +684,13 @@ public class UserCommand implements IRequest {
             if (message.startsWith("@")) {
                 world.sendServerMessage(message.substring(1));
             } else {
-                int access = (Integer) user.properties.get(Users.ACCESS);
-                String staffRank;
+                StaffManager.Rank staffRank = world.staffManager.getRank(user);
+                String prefix = staffRank.prefix.isEmpty() ? "" : "[" + staffRank.prefix + "] ";
+                String broadcast = "<font color=\"#" + staffRank.chatColor + "\">"
+                        + prefix + username + ": " + message + "</font>";
 
-                switch (access) {
-                    case 100:
-                        staffRank = "Owner";
-                        break;
-                    case 90:
-                        staffRank = "Game Master";
-                        break;
-                    case 60:
-                        staffRank = "Administrator";
-                        break;
-                    case 40:
-                        staffRank = "Moderator";
-                        break;
-                    default:
-                        throw new RequestExceptionMessage("You do not have permission to broadcast.");
-                }
-
-                // The Flash client supports the "moderator" channel, but not
-                // the legacy "owner", "gm", or "administrator" channel names.
-                world.send(new String[]{
-                    "moderator",
-                    "[" + staffRank + "] (" + username + "): " + message
-                }, world.zone.getChannelList());
-
-                SmartFoxServer.log.info("[STAFF BROADCAST] " + staffRank + " " + username + ": " + message);
+                world.send(new String[]{"server", broadcast}, world.zone.getChannelList());
+                SmartFoxServer.log.info("[STAFF BROADCAST] " + staffRank.name + " " + username + ": " + message);
             }
 
         } else if (cmd.equals(UserCommand.CHANGE_GENDER)) {
