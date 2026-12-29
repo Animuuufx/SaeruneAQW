@@ -26,7 +26,7 @@ public class Item {
     public static final String EQUIPMENT_AMULET = "am";
     public static final String EQUIPMENT_HOUSE = "ho";
     public static final String EQUIPMENT_HOUSE_ITEM = "hi";
-    private String name, description, type, element, file, link, icon, equipment, reqQuests, meta;
+    private String name, description, type, element, file, link, icon, equipment, reqQuests, meta, accessPermission;
     private int id, level, DPS, range, rarity, cost, quantity, stack, enhId, factionId, reqReputation, reqClassId, reqClassPoints, questStringIndex, questStringValue;
     private boolean coins, upgrade, staff, temporary, sell, trade, market;
     public Class classObj;
@@ -57,6 +57,7 @@ public class Item {
             item.equipment = rs.getString("Equipment");
             item.reqQuests = rs.getString("ReqQuests");
             item.meta = rs.getString("Meta");
+            item.accessPermission = rs.getString("AccessPermission");
 
             item.level = rs.getInt("Level");
             item.DPS = rs.getInt("DPS");
@@ -263,6 +264,13 @@ public class Item {
 
     public boolean isStaff() {
         return this.staff;
+    }
+
+    public String getRequiredPermission() {
+        if (this.accessPermission != null && !this.accessPermission.trim().isEmpty()) {
+            return this.accessPermission.trim();
+        }
+        return this.staff ? "content.staff" : null;
     }
 
     public int getId() {
