@@ -122,6 +122,7 @@ JOIN (
   UNION ALL SELECT 'staff.map.move_cell'
   UNION ALL SELECT 'staff.shop.open'
   UNION ALL SELECT 'staff.players.ignore_preferences'
+  UNION ALL SELECT 'staff.duel.same_ip_bypass'
   UNION ALL SELECT 'content.staff'
   UNION ALL SELECT 'staff.trade.protected'
   UNION ALL SELECT 'staff.auction.protected_seller'
