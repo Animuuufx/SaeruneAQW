@@ -129,6 +129,7 @@ public class World {
     public HashMap<Integer, Integer> specialskills;
 	public HashMap<Integer, Map.Entry<String, Integer>> servermessages;
     public Database db;
+    public StaffManager staffManager;
     public Users users;
     public Rooms rooms;
     public Parties parties;
@@ -160,7 +161,9 @@ public class World {
         this.rooms = new Rooms(zone, this);
         this.users = new Users(zone, this);
         this.parties = new Parties();
-		
+        this.staffManager = new StaffManager(this);
+        this.staffManager.reload();
+
 		retrieveDatabaseObject("all");
 
         this.tasks = Executors.newScheduledThreadPool(Runtime.getRuntime().availableProcessors());
@@ -344,6 +347,10 @@ public class World {
 				
         		SmartFoxServer.log.info("Enhancements objects retrieved.");
 			    break;
+			case "staff":
+                this.staffManager.reload();
+                SmartFoxServer.log.info("Staff rank and permission data refreshed.");
+                break;
 			case "setting":
         		this.messageOfTheDay = this.db.getJdbc().queryForString("SELECT MOTD FROM servers WHERE Name = ?", ConfigData.SERVER_NAME);
         		this.newsString = this.db.getJdbc().queryForObject("SELECT * FROM settings_login", newsCreator);
@@ -361,6 +368,7 @@ public class World {
         		retrieveDatabaseObject("shop");
         		retrieveDatabaseObject("enhshop");
         		retrieveDatabaseObject("setting");
+                retrieveDatabaseObject("staff");
 			    break;
 		    default:
 			    throw new IllegalArgumentException("Type " + type + " not found");
