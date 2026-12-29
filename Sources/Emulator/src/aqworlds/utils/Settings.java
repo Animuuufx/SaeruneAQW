@@ -1,6 +1,7 @@
 package aqworlds.utils;
 
 import aqworlds.world.users.Users;
+import aqworlds.world.StaffManager;
 import it.gotoandplay.smartfoxserver.data.User;
 
 public class Settings {
@@ -49,7 +50,7 @@ public class Settings {
     }
 
     public static boolean isAllowed(String pref, User user, User client) {
-        return (getPreferences(pref, client.properties.get(Users.SETTINGS))) || (user.isAdmin()) || (user.isModerator());
+        return getPreferences(pref, client.properties.get(Users.SETTINGS)) || StaffManager.sessionHasPermission(user, "staff.players.ignore_preferences");
     }
 
     public static boolean getPreferences(String pref, Object setting) {
