@@ -31,6 +31,8 @@ public class RemoveAura implements Runnable, CancellableTask {
     private ScheduledFuture<?> running;
     private User user;
     private MonsterAttack ai;
+    private int charges = -1;
+    private boolean doubleDamage;
 
     public RemoveAura(World world, Aura aura, MonsterAttack ai) {
         this.world = world;
@@ -77,9 +79,10 @@ public class RemoveAura implements Runnable, CancellableTask {
         //Process depending on type
         if (this.user != null) {
             Set<RemoveAura> auras = (Set<RemoveAura>) user.properties.get(Users.AURAS);
-            auras.remove(this);
-
-            if (!this.aura.effects.isEmpty()) {
+            if (auras != null) auras.remove(this);
+            aqworlds.world.users.UserState userState = (aqworlds.world.users.UserState) user.properties.get(Users.USER_STATE);
+            if (userState != null) userState.removeAura(this);
+            if (this.aura.effects != null && !this.aura.effects.isEmpty()) {
                 Stats stats = (Stats) user.properties.get(Users.STATS);
                 Set<AuraEffects> auraEffects = new HashSet<AuraEffects>();
                 for (int effectId : this.aura.effects) {
@@ -119,6 +122,18 @@ public class RemoveAura implements Runnable, CancellableTask {
     public Aura getAura() {
         return aura;
     }
+
+    public void setCharges(int charges) { this.charges = charges; }
+
+    public boolean consumeCharge() {
+        if (this.charges < 0) return false;
+        if (this.charges > 0) this.charges--;
+        return this.charges == 0;
+    }
+
+    public void setDoubleDamage(boolean doubleDamage) { this.doubleDamage = doubleDamage; }
+
+    public boolean isDoubleDamage() { return this.doubleDamage; }
 
     public void setDot(DamageOverTime dot) {
         this.dot = dot;

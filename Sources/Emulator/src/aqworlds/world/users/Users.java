@@ -600,18 +600,19 @@ public class Users {
 
     public void removeAura(User user, RemoveAura ra) {
         Set<RemoveAura> auras = (Set<RemoveAura>) user.properties.get(Users.AURAS);
-        auras.remove(ra);
+        if (auras != null) auras.remove(ra);
+        UserState state = (UserState) user.properties.get(Users.USER_STATE);
+        if (state != null) state.removeAura(ra);
         ra.cancel();
     }
 
     public RemoveAura applyAura(User user, Aura aura) {
         Set<RemoveAura> auras = (Set<RemoveAura>) user.properties.get(Users.AURAS);
-
         RemoveAura ra = new RemoveAura(this.world, aura, user);
         ra.setRunning(this.world.scheduleTask(ra, aura.getDuration(), TimeUnit.SECONDS));
-
         auras.add(ra);
-
+        UserState state = (UserState) user.properties.get(Users.USER_STATE);
+        if (state != null) state.addAura(ra);
         return ra;
     }
 
@@ -848,13 +849,16 @@ public class Users {
 
     public void clearAuras(User user) {
         Set<RemoveAura> auras = (Set<RemoveAura>) user.properties.get(Users.AURAS);
-        for (RemoveAura ra : auras)
+        UserState state = (UserState) user.properties.get(Users.USER_STATE);
+        for (RemoveAura ra : auras) {
             ra.cancel();
-
+            if (state != null) state.removeAura(ra);
+        }
         auras.clear();
-
         Stats stats = (Stats) user.properties.get(Users.STATS);
         stats.effects.clear();
+        stats.passiveEffects.clear();
+        stats.update();
 
         JSONObject ca = new JSONObject();
         ca.put("cmd", "clearAuras");
@@ -864,82 +868,40 @@ public class Users {
 
     private void applyPassiveAuras(User user, int rank, Class classObj) {
         if (rank < 4) return;
-
         JSONObject aurap = new JSONObject();
         JSONArray auras = new JSONArray();
-
         Stats stats = (Stats) user.properties.get(Users.STATS);
 
         for (int skillId : classObj.skills) {
             Skill skill = this.world.skills.get(skillId);
-
-            if (world.skillsAura.containsKey(skill.getId()) && skill.getType().equals("passive")) {
-                Iterator iterator = world.skillsAura.entries().iterator();
-                while (iterator.hasNext()) {
-                    Map.Entry entry = (Map.Entry) iterator.next();
-                    Aura aura = this.world.auras.get((Integer) entry.getValue());
-                    if (aura != null && !aura.effects.isEmpty()) {
-                        JSONObject auraObj = new JSONObject();
-                        JSONArray effects = new JSONArray();
-
-                        for (int effectId : aura.effects) {
-                            AuraEffects ae = this.world.effects.get(effectId);
-
-                            JSONObject effect = new JSONObject();
-
-                            effect.put("typ", ae.getType());
-                            effect.put("sta", ae.getStat());
-                            effect.put("id", ae.getId());
-                            effect.put("val", ae.getValue());
-
-                            effects.add(effect);
-
-                            stats.effects.add(ae);
-                        }
-
-                        auraObj.put("nam", aura.getName());
-                        auraObj.put("e", effects);
-
-                        auras.add(auraObj);
-                    }
+            if (skill == null || !skill.getType().equals("passive")) continue;
+            for (Map.Entry<Object, Object> entry : world.skillsAura.entries()) {
+                if ((Integer) entry.getKey() != skillId) continue;
+                Aura aura = this.world.auras.get((Integer) entry.getValue());
+                if (aura == null || aura.effects == null || aura.effects.isEmpty()) continue;
+                JSONObject auraObj = new JSONObject();
+                JSONArray effects = new JSONArray();
+                for (int effectId : aura.effects) {
+                    AuraEffects ae = this.world.effects.get(effectId);
+                    if (ae == null) continue;
+                    JSONObject effect = new JSONObject();
+                    effect.put("typ", ae.getType());
+                    effect.put("sta", ae.getStat());
+                    effect.put("id", ae.getId());
+                    effect.put("val", ae.getValue());
+                    effects.add(effect);
+                    stats.passiveEffects.add(ae);
                 }
+                auraObj.put("nam", aura.getName());
+                auraObj.put("e", effects);
+                auras.add(auraObj);
             }
-
-//            if (skill.getType().equals("passive") && skill.hasAuraId()) {
-//                Aura aura = this.world.auras.get(skill.getAuraId());
-//
-//                if (!aura.effects.isEmpty()) {
-//
-//                    JSONObject auraObj = new JSONObject();
-//                    JSONArray effects = new JSONArray();
-//
-//                    for (int effectId : aura.effects) {
-//                        AuraEffects ae = this.world.effects.get(effectId);
-//
-//                        JSONObject effect = new JSONObject();
-//
-//                        effect.put("typ", ae.getType());
-//                        effect.put("sta", ae.getStat());
-//                        effect.put("id", ae.getId());
-//                        effect.put("val", ae.getValue());
-//
-//                        effects.add(effect);
-//
-//                        stats.effects.add(ae);
-//                    }
-//
-//                    auraObj.put("nam", aura.getName());
-//                    auraObj.put("e", effects);
-//
-//                    auras.add(auraObj);
-//                }
-//            }
         }
-
+        stats.update();
+        this.sendStats(user);
         aurap.put("auras", auras);
         aurap.put("cmd", "aura+p");
         aurap.put("tInf", "p:" + user.getUserId());
-
         this.world.send(aurap, user);
     }
 

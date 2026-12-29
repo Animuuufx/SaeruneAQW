@@ -68,12 +68,13 @@ CREATE TABLE `auras` (
 --
 
 INSERT INTO `auras` (`id`, `Name`, `Duration`, `Category`, `Chance`, `DamageIncrease`, `DamageTakenDecrease`) VALUES
-(1, 'Armor Shred', 5, 'none', 1.00, 0.00, 0.00),
+(1, 'Armor Shred', 5, 'none', 1.00, 0.00, -0.10),
 (2, 'Precise Blow', 3, 'stun', 1.00, 0.00, 0.00),
 (3, 'Aggression', 6, 'passive', 1.00, 0.00, 0.00),
 (4, 'Resolute', 6, 'passive', 1.00, 0.00, 0.00),
 (5, 'On Guard', 5, 'none', 1.00, 0.00, 0.00),
-(6, 'Fortune', 10, 'none', 1.00, 0.00, 0.00);
+(6, 'Fortune', 10, 'none', 1.00, 0.00, 0.00),
+(7, 'Prepared Strike', 30, 'none', 1.00, 0.00, 0.00);
 
 -- --------------------------------------------------------
 
@@ -94,11 +95,12 @@ CREATE TABLE `auras_effects` (
 --
 
 INSERT INTO `auras_effects` (`id`, `AuraID`, `Stat`, `Value`, `Type`) VALUES
-(1, 1, 'cai', 15.00, '-'),
+(1, 1, 'cai', 10.00, '-'),
 (2, 3, 'thi', 10.00, '*'),
-(3, 4, 'cao', 10.00, '+'),
+(3, 4, 'cai', 10.00, '+'),
 (4, 5, 'cai', 50.00, '+'),
-(5, 6, 'thi', 30.00, '+');
+(5, 6, 'thi', 30.00, '+'),
+(6, 3, 'cao', 10.00, '+');
 
 -- --------------------------------------------------------
 
@@ -884,7 +886,7 @@ INSERT INTO `skills` (`id`, `Name`, `Animation`, `Description`, `Damage`, `Mana`
 (1, 'Attack', 'Attack1,Attack2', 'A basic attack, taught to all adventurers. Damage dealt is based on your weapon damage.', 0.50, 0, 'iwd1', 303, '', 'aa', 'h', 'm', 'p', '', 1500, 1),
 (2, 'Decisive Strike', 'Attack3', 'A powerful strike. Applies Armor Shred to your target, reducing their Damage Resistance by 10% for 5 seconds.', 0.87, 13, 'ims2,iwaxe', 808, '', 'a1', 'h', 'm', 'p', '', 2000, 1),
 (3, 'Imbalancing Strike', 'Thrash', 'A powerful and precise blow which stuns your target for 3 seconds.', 0.73, 15, 'iss1', 303, '', 'a2', 'h', 'm', 'p', '', 10000, 1),
-(4, 'Prepared Strike', 'Unsheath', 'Empower your weapon, causing your next two Auto Attacks to be unavoidable critical hits. If On Guard was active at the time of application, the Auto Attacks will deal double damage.', 0.00, 25, 'ims3,iwsword', 303, '', 'a3', 'f', 'e', 'm', '', 12000, 1),
+(4, 'Prepared Strike', 'Unsheath', 'Empower your weapon, causing your next two Auto Attacks to be unavoidable critical hits. If On Guard was active at the time of application, the Auto Attacks will deal double damage.', 0.00, 25, 'ims3,iwsword', 303, '', 'a3', 's', 'e', 'm', '', 12000, 1),
 (5, 'Aggression', '', 'Hit Chance and outgoing physical damage increased by 10%.', 0.00, 0, 'iwdagger,iwsword', 808, '', 'p1', 's', 'm', 'passive', '', 0, 1),
 (6, 'Resolute', '', 'Damage Resistance increased by 10%.', 0.00, 0, 'iwarmor', 808, '', 'p2', 's', 'm', 'passive', '', 0, 1),
 (7, 'On Guard', 'ShieldBlock', 'Take a defensive stance. Applies On Guard, increasing your Damage Resistance by 50% for 5 seconds.', 0.50, 30, 'iwshield', 303, '', 'a4', 'f', 'm', 'p', '', 10000, 1),
@@ -937,7 +939,8 @@ INSERT INTO `skills_auras` (`id`, `SkillID`, `AuraID`) VALUES
 (3, 5, 3),
 (4, 6, 4),
 (5, 7, 5),
-(6, 8, 6);
+(6, 8, 6),
+(7, 4, 7);
 
 -- --------------------------------------------------------
 

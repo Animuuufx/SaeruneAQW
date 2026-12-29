@@ -43,12 +43,7 @@ public class UserState extends State {
 
     @Override
     public RemoveAura applyAura(Aura aura) {
-        RemoveAura ra = new RemoveAura(this.world, aura, this.user);
-
-        ra.setRunning(this.world.scheduleTask(ra, aura.getDuration(), TimeUnit.SECONDS));
-        addAura(ra);
-
-        return ra;
+        return this.world.users.applyAura(this.user, aura);
     }
 
 }

@@ -124,6 +124,7 @@ public class Stats {
     public Map<String, Double> title = new LinkedHashMap<>(6);
 
 	public Set<AuraEffects> effects = new LinkedHashSet<>();
+    public Set<AuraEffects> passiveEffects = new LinkedHashSet<>();
 	
     private final User user;
     private final World world;
@@ -184,6 +185,9 @@ public class Stats {
                 case "cai":
                     sta.put("$cai", $cai);
                     break;
+                case "cao":
+                    sta.put("$cao", $cao);
+                    break;
                 case "tha":
                     sta.put("$tha", haste);
                     break;
@@ -220,65 +224,50 @@ public class Stats {
     }
 
     private void applyAuraEffects() {
-        for (AuraEffects ae : this.effects) {
+        Set<AuraEffects> activeEffects = new LinkedHashSet<>(this.passiveEffects);
+        activeEffects.addAll(this.effects);
+        for (AuraEffects ae : activeEffects) {
+            double value = ae.getValue() / 100.0D;
             switch (ae.getStat()) {
-                // CAI is the incoming-damage multiplier. A positive value
-                // increases resistance, so it lowers the damage multiplier.
                 case "cai":
-                    if (ae.getType().equals("+"))
-                        $cai -= (ae.getValue() / 100);
-                    else if (ae.getType().equals("-"))
-                        $cai += (ae.getValue() / 100);
-                    else
-                        $cai *= (ae.getValue() / 100);
+                    if (ae.getType().equals("+")) $cai = Math.max(0.0D, $cai - value);
+                    else if (ae.getType().equals("-")) $cai += value;
+                    else $cai *= Math.max(0.0D, 1.0D - value);
+                    break;
+                case "cao":
+                    if (ae.getType().equals("+")) $cao += value;
+                    else if (ae.getType().equals("-")) $cao = Math.max(0.0D, $cao - value);
+                    else $cao *= Math.max(0.0D, 1.0D + value);
                     break;
                 case "tha":
-                    if (ae.getType().equals("+"))
-                        haste += (ae.getValue() / 100);
-                    else if (ae.getType().equals("-"))
-                        haste -= (ae.getValue() / 100);
-                    else
-                        haste *= (ae.getValue() / 100);
+                    if (ae.getType().equals("+")) haste += value;
+                    else if (ae.getType().equals("-")) haste -= value;
+                    else haste *= (1.0D + value);
                     break;
                 case "tdo":
-                    if (ae.getType().equals("+"))
-                        evasion += (ae.getValue() / 100);
-                    else if (ae.getType().equals("-"))
-                        evasion -= (ae.getValue() / 100);
-                    else
-                        evasion *= (ae.getValue() / 100);
+                    if (ae.getType().equals("+")) evasion += value;
+                    else if (ae.getType().equals("-")) evasion -= value;
+                    else evasion *= (1.0D + value);
                     break;
                 case "thi":
-                    if (ae.getType().equals("+"))
-                        hit += (ae.getValue() / 100);
-                    else if (ae.getType().equals("-"))
-                        hit -= (ae.getValue() / 100);
-                    else
-                        hit *= (ae.getValue() / 100);
+                    if (ae.getType().equals("+")) hit += value;
+                    else if (ae.getType().equals("-")) hit -= value;
+                    else hit *= (1.0D + value);
                     break;
                 case "tcr":
-                    if (ae.getType().equals("+"))
-                        criticalHit += (ae.getValue() / 100);
-                    else if (ae.getType().equals("-"))
-                        criticalHit -= (ae.getValue() / 100);
-                    else
-                        criticalHit *= (ae.getValue() / 100);
+                    if (ae.getType().equals("+")) criticalHit += value;
+                    else if (ae.getType().equals("-")) criticalHit -= value;
+                    else criticalHit *= (1.0D + value);
                     break;
                 case "ap":
-                    if (ae.getType().equals("+"))
-                        attackPower += ae.getValue();
-                    else if (ae.getType().equals("-"))
-                        attackPower -= ae.getValue();
-                    else
-                        attackPower *= ae.getValue();
+                    if (ae.getType().equals("+")) attackPower += ae.getValue();
+                    else if (ae.getType().equals("-")) attackPower -= ae.getValue();
+                    else attackPower *= (1.0D + value);
                     break;
                 case "mp":
-                    if (ae.getType().equals("+"))
-                        magicPower += ae.getValue();
-                    else if (ae.getType().equals("-"))
-                        magicPower -= ae.getValue();
-                    else
-                        magicPower *= ae.getValue();
+                    if (ae.getType().equals("+")) magicPower += ae.getValue();
+                    else if (ae.getType().equals("-")) magicPower -= ae.getValue();
+                    else magicPower *= (1.0D + value);
                     break;
             }
         }

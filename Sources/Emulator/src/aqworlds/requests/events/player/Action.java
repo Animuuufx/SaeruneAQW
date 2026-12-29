@@ -117,6 +117,11 @@ public class Action implements IRequest {
             int damage = 0;
             double effectDamage = 0.0;
             boolean supportTarget = "f".equals(skill.getTarget()) || "s".equals(skill.getTarget());
+            boolean auraOnlySupport = supportTarget && world.skillsAura.containsKey(skill.getId());
+            RemoveAura preparedStrikeAura = "aa".equals(skill.getReference())
+                    ? findAura(this.userAuras, "Prepared Strike") : null;
+            boolean preparedStrike = preparedStrikeAura != null;
+            boolean targetResolved = false;
 
             String tgtType = target.split(":")[0];
             int tgtId = Integer.parseInt(target.split(":")[1]);
@@ -130,9 +135,12 @@ public class Action implements IRequest {
 
                 if (ai == null) continue;
 
-                type = Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), 0.2, stats.get$tcr());
+                targetResolved = true;
+                type = preparedStrike ? DamageType.CRITICAL
+                        : Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), 0.2, stats.get$tcr());
                 damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
                 damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, ai.getState().getAuras()), userAuras);
+                damage = Math.max(0, (int) Math.round(damage * Math.max(0.0D, stats.get$cao())));
 
                 for (Object o : ((JSONObject) user.properties.get(Users.EQUIPMENT)).values()) {
                     Item item = world.items.get(((JSONObject) o).getInt("ItemID"));
@@ -152,6 +160,9 @@ public class Action implements IRequest {
 
                 if (ai.getMonster().getDamageReduction() > 0)
                     damage = (int) ((double) damage * (1.0D - (ai.getMonster().getDamageReduction())));
+
+                if (preparedStrike && preparedStrikeAura.isDoubleDamage())
+                    damage = Math.max(0, damage * 2);
 
                 ai.getState().addTarget(user.getUserId());
                 ai.getState().decreaseHealth(damage);
@@ -189,10 +200,9 @@ public class Action implements IRequest {
                         for (Map.Entry<Object, Object> entry : world.skillsAura.entries()) {
                             int skillId = (Integer) entry.getKey();
                             int auraId = (Integer) entry.getValue();
-
-                            if (skill.getId() == skillId) {
+                            Aura aura = world.auras.get(auraId);
+                            if (skill.getId() == skillId && aura != null && rollAura(aura))
                                 auras.add(applyAura(world, ai, auraId, fromTarget, damage));
-                            }
                         }
                     }
                 }
@@ -222,12 +232,10 @@ public class Action implements IRequest {
                 UserState userState = (UserState) userTgt.properties.get(Users.USER_STATE);
 
                 if (supportTarget) {
-                    // Positive-damage f/s skills are buffs, not attacks.
-                    // Do not run damage against the caster or a friendly target.
-                    // Negative damage remains available for healing abilities.
+                    // Mapped support skills apply their aura only. Fortune's
+                    // negative Damage value is a legacy marker, not a heal.
                     type = DamageType.HIT;
-
-                    if (skill.getDamage() < 0) {
+                    if (!auraOnlySupport && skill.getDamage() < 0) {
                         damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
                         damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, userAuras), userTgtAuras);
 
@@ -238,10 +246,13 @@ public class Action implements IRequest {
                         processUser(userTgt, damage);
                     }
                 } else {
-                    type = skill.getDamage() > 0 ? Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), userStats.get$tdo(), stats.get$tcr()) : DamageType.HIT;
-
+                    type = skill.getDamage() > 0
+                            ? (preparedStrike ? DamageType.CRITICAL
+                                : Damage.evaluateDamageType((1 - world.coreValues.get("baseMiss")) + stats.get$thi(), userStats.get$tdo(), stats.get$tcr()))
+                            : DamageType.HIT;
                     damage = (int) (Damage.getRandomDamage(type, stats.getMaxDmg(), stats.getMinDmg(), weapon.getDPS()) * skill.getDamage());
                     damage = Damage.evaluateAuras(Damage.evaluateAuras(damage, userAuras), userTgtAuras);
+                    damage = Math.max(0, (int) Math.round(damage * Math.max(0.0D, stats.get$cao())));
 
                     if (world.users.itemEffect(user) > 0) {
                         damage *= (Double) world.users.itemEffect(user);
@@ -251,8 +262,11 @@ public class Action implements IRequest {
                         double incomingMultiplier = Math.max(0.0D, userStats.get$cai());
                         damage = Math.max(0, (int) Math.round(damage * incomingMultiplier));
                     }
+                    if (preparedStrike && preparedStrikeAura.isDoubleDamage())
+                        damage = Math.max(0, damage * 2);
 
                     processUser(userTgt, damage);
+                    targetResolved = true;
 
                     if (damage < 0) type = DamageType.HIT;
                     else if (damage == 0) type = DamageType.MISS;
@@ -271,18 +285,20 @@ public class Action implements IRequest {
                         int auraId = (Integer) entry.getValue();
 
                         Aura aura = world.auras.get(auraId);
-                        if (skill.getId() == skillId && aura != null && Math.random() <= aura.getChance()) {
+                        if (skill.getId() == skillId && aura != null && rollAura(aura))
                             auras.add(applyAura(world, userTgt, auraId, fromTarget, damage));
-                        }
                     }
                 }
 
                 p.put(userTgt.getName(), userState.getData());
             }
 
+            if (preparedStrikeAura != null && targetResolved)
+                consumePreparedStrike(preparedStrikeAura);
+
             // Buff-only f/s skills acknowledge the action through sarsa but
             // must not create a hit/damage result for their friendly target.
-            if (!supportTarget || skill.getDamage() < 0) {
+            if (!supportTarget || (!auraOnlySupport && skill.getDamage() < 0)) {
                 a.add(Damage.getDamageResult(fromTarget, target, damage, type));
             }
         }
@@ -326,6 +342,32 @@ public class Action implements IRequest {
 
         user.properties.put(skill.getReference(), System.currentTimeMillis());
         user.properties.put(Users.PERFECT_TIMINGS, System.currentTimeMillis());
+    }
+
+    private RemoveAura findAura(Set<RemoveAura> auras, String auraName) {
+        if (auras == null) return null;
+        for (RemoveAura removeAura : auras) {
+            Aura aura = removeAura.getAura();
+            if (aura != null && auraName.equalsIgnoreCase(aura.getName())) return removeAura;
+        }
+        return null;
+    }
+
+    private boolean hasAura(User target, String auraName) {
+        return findAura((Set<RemoveAura>) target.properties.get(Users.AURAS), auraName) != null;
+    }
+
+    private boolean rollAura(Aura aura) {
+        double chance = aura.getChance();
+        if (chance > 1.0D) chance /= 100.0D;
+        return World.RANDOM.nextDouble() < Math.max(0.0D, Math.min(1.0D, chance));
+    }
+
+    private void consumePreparedStrike(RemoveAura aura) {
+        if (aura.consumeCharge()) {
+            aura.run();
+            aura.cancel();
+        }
     }
 
     private Skill getSkill(String skillReference) {
@@ -407,7 +449,7 @@ public class Action implements IRequest {
         JSONObject aInfo = new JSONObject();
 
         Aura aura = world.auras.get(auraId);
-
+        if (aura == null) return aInfo;
         boolean auraExists = ai.getState().hasAura(aura.getId());
 
         aInfo.put("cInf", fromTarget);
@@ -475,6 +517,7 @@ public class Action implements IRequest {
     private JSONObject applyAura(World world, User userTgt, int auraId, String fromTarget, int damage) {
         JSONObject aInfo = new JSONObject();
         Aura aura = world.auras.get(auraId);
+        if (aura == null) return aInfo;
         boolean auraExists = world.users.hasAura(userTgt, aura.getId());
 
         aInfo.put("cInf", fromTarget);
@@ -490,25 +533,23 @@ public class Action implements IRequest {
                 return aInfo;
             }
 
-            if (aura.getCategory().equals("removedebuff"))
-                if (validateAura(targetAura, ra.getDot().getDamage()))
-                    world.users.removeAura(userTgt, ra);
-
-
-            if (aura.getCategory().equals("removebuff"))
-                if (!validateAura(targetAura, ra.getDot().getDamage()))
-                    world.users.removeAura(userTgt, ra);
+            int targetAuraDamage = ra.getDot() == null ? 0 : ra.getDot().getDamage();
+            if (aura.getCategory().equals("removedebuff") && validateAura(targetAura, targetAuraDamage))
+                world.users.removeAura(userTgt, ra);
+            if (aura.getCategory().equals("removebuff") && !validateAura(targetAura, targetAuraDamage))
+                world.users.removeAura(userTgt, ra);
 
         }
 
         if (auraExists)
         {
-            UserState userState = (UserState) userTgt.properties.get(Users.USER_STATE);
-            RemoveAura ra = userState.getAura(auraId);
-
+            RemoveAura ra = findAura(targetAuras, aura.getName());
             if (ra == null) return aInfo;
-
             long newDelay = ra.extendDelay();
+            if (aura.getName().equalsIgnoreCase("Prepared Strike")) {
+                ra.setCharges(2);
+                ra.setDoubleDamage(hasAura(userTgt, "On Guard"));
+            }
 
             JSONArray auras = aInfo.getJSONArray("auras");
 
@@ -526,7 +567,10 @@ public class Action implements IRequest {
         }
 
         RemoveAura ra = world.users.applyAura(userTgt, aura);
-
+        if (aura.getName().equalsIgnoreCase("Prepared Strike")) {
+            ra.setCharges(2);
+            ra.setDoubleDamage(hasAura(userTgt, "On Guard"));
+        }
         if (!aura.effects.isEmpty()) {
             Stats userStats = (Stats) userTgt.properties.get(Users.STATS);
             Set<AuraEffects> auraEffects = new HashSet<AuraEffects>();

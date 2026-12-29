@@ -12,6 +12,9 @@ import aqworlds.db.model.MapMonster;
 import aqworlds.db.model.Monster;
 import aqworlds.db.model.Skill;
 import aqworlds.tasks.RemoveAura;
+import aqworlds.tasks.DamageOverTime;
+import aqworlds.db.model.Aura;
+import aqworlds.db.model.AuraEffects;
 import aqworlds.world.users.Users;
 import aqworlds.world.World;
 import aqworlds.world.users.Stats;
@@ -194,15 +197,7 @@ public class MonsterAttack implements Runnable {
                 cancel();
             }
 
-            if (world.skillsAura.containsKey(skill.getId())) {
-                Iterator iterator = world.skillsAura.entries().iterator();
-                while (iterator.hasNext()) {
-                    Map.Entry entry = (Map.Entry) iterator.next();
-                    auras.add(userState.applyAura(world.auras.get(entry.getValue())));
-                }
-            }
-
-//            if (skill.hasAuraId()) auras.add(userState.applyAura(world.auras.get(skill.getAuraId())));
+            applySkillAuras(user, skill, damage, auras);
 
             a.add(Damage.getDamageResult("m:" + this.mapMonster.getMonMapId(), tgt, damage, type));
             p.put(user.getName(), userState.getData());
@@ -226,6 +221,67 @@ public class MonsterAttack implements Runnable {
         }
 
         this.state.decreaseMana(skill.getMana());
+    }
+
+    private void applySkillAuras(User target, Skill skill, int damage, JSONArray auraMessages) {
+        for (Map.Entry<Object, Object> entry : world.skillsAura.entries()) {
+            if ((Integer) entry.getKey() != skill.getId()) continue;
+            Aura aura = world.auras.get((Integer) entry.getValue());
+            if (aura == null || !rollAura(aura)) continue;
+            Set<RemoveAura> targetAuras = (Set<RemoveAura>) target.properties.get(Users.AURAS);
+            RemoveAura existing = null;
+            boolean immune = "i".equals(aura.getCategory());
+            for (RemoveAura active : targetAuras) {
+                Aura activeAura = active.getAura();
+                if (activeAura == null) continue;
+                if ("i".equals(activeAura.getCategory())) immune = true;
+                if (activeAura.getId() == aura.getId()) existing = active;
+            }
+            JSONObject auraInfo = new JSONObject();
+            auraInfo.put("cInf", "m:" + this.mapMonster.getMonMapId());
+            auraInfo.put("cmd", "aura+");
+            auraInfo.put("auras", aura.getAuraArray(existing == null));
+            auraInfo.put("tInf", "p:" + target.getUserId());
+            if (immune) {
+                auraInfo.put("cmd", "aura*");
+                auraMessages.add(auraInfo);
+                continue;
+            }
+            RemoveAura applied = existing;
+            if (applied != null) {
+                long newDelay = applied.extendDelay();
+                auraInfo.getJSONArray("auras").getJSONObject(0).put("dur", String.valueOf(newDelay));
+            } else {
+                applied = world.users.applyAura(target, aura);
+                if (aura.effects != null && !aura.effects.isEmpty()) {
+                    Stats targetStats = (Stats) target.properties.get(Users.STATS);
+                    Set<AuraEffects> changed = new java.util.HashSet<AuraEffects>();
+                    for (int effectId : aura.effects) {
+                        AuraEffects effect = world.effects.get(effectId);
+                        if (effect != null) {
+                            targetStats.effects.add(effect);
+                            changed.add(effect);
+                        }
+                    }
+                    targetStats.update();
+                    targetStats.sendStatChanges(targetStats, changed);
+                }
+                if ("d".equals(aura.getCategory())) {
+                    DamageOverTime dot = new DamageOverTime(world, target, damage, "m:" + this.mapMonster.getMonMapId());
+                    dot.setRunning(world.scheduleTask(dot, 2, TimeUnit.SECONDS, true));
+                    applied.setDot(dot);
+                }
+                if ("clean".equals(aura.getCategory()))
+                    world.users.clearAuras(target);
+            }
+            auraMessages.add(auraInfo);
+        }
+    }
+
+    private boolean rollAura(Aura aura) {
+        double chance = aura.getChance();
+        if (chance > 1.0D) chance /= 100.0D;
+        return World.RANDOM.nextDouble() < Math.max(0.0D, Math.min(1.0D, chance));
     }
 
     private JSONObject getAction(DamageType type, int damage, User user) {
