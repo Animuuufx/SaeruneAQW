@@ -1,5 +1,7 @@
 package
 {
+    import flash.display.DisplayObject;
+    import flash.display.DisplayObjectContainer;
     import flash.display.InteractiveObject;
     import flash.display.MovieClip;
     import flash.events.Event;
@@ -64,6 +66,38 @@ package
             removeEventListener(Event.REMOVED_FROM_STAGE, onRemovedFromStage);
         }
 
+        private function findControl(instanceName:String):DisplayObject
+        {
+            return findControlIn(this, instanceName);
+        }
+
+        private function findControlIn(container:DisplayObjectContainer, instanceName:String):DisplayObject
+        {
+            var i:int;
+            var child:DisplayObject;
+            var found:DisplayObject;
+
+            for (i = 0; i < container.numChildren; i++)
+            {
+                child = container.getChildAt(i);
+                if (child.name == instanceName)
+                {
+                    return child;
+                }
+
+                if (child is DisplayObjectContainer)
+                {
+                    found = findControlIn(DisplayObjectContainer(child), instanceName);
+                    if (found != null)
+                    {
+                        return found;
+                    }
+                }
+            }
+
+            return null;
+        }
+
         private function bindButtons():void
         {
             var i:int;
@@ -71,7 +105,7 @@ package
 
             for (i = 0; i < plusButtonNames.length; i++)
             {
-                target = getChildByName(String(plusButtonNames[i])) as InteractiveObject;
+                target = findControl(String(plusButtonNames[i])) as InteractiveObject;
                 if (target != null)
                 {
                     target.addEventListener(MouseEvent.CLICK, onPlusClick, false, 0, true);
@@ -80,20 +114,20 @@ package
 
             for (i = 0; i < minusButtonNames.length; i++)
             {
-                target = getChildByName(String(minusButtonNames[i])) as InteractiveObject;
+                target = findControl(String(minusButtonNames[i])) as InteractiveObject;
                 if (target != null)
                 {
                     target.addEventListener(MouseEvent.CLICK, onMinusClick, false, 0, true);
                 }
             }
 
-            target = getChildByName("mcSaveStats") as InteractiveObject;
+            target = findControl("mcSaveStats") as InteractiveObject;
             if (target != null)
             {
                 target.addEventListener(MouseEvent.CLICK, onSaveClick, false, 0, true);
             }
 
-            target = getChildByName("mcResetStats") as InteractiveObject;
+            target = findControl("mcResetStats") as InteractiveObject;
             if (target != null)
             {
                 target.addEventListener(MouseEvent.CLICK, onResetClick, false, 0, true);
@@ -107,7 +141,7 @@ package
 
             for (i = 0; i < plusButtonNames.length; i++)
             {
-                target = getChildByName(String(plusButtonNames[i])) as InteractiveObject;
+                target = findControl(String(plusButtonNames[i])) as InteractiveObject;
                 if (target != null)
                 {
                     target.removeEventListener(MouseEvent.CLICK, onPlusClick);
@@ -116,20 +150,20 @@ package
 
             for (i = 0; i < minusButtonNames.length; i++)
             {
-                target = getChildByName(String(minusButtonNames[i])) as InteractiveObject;
+                target = findControl(String(minusButtonNames[i])) as InteractiveObject;
                 if (target != null)
                 {
                     target.removeEventListener(MouseEvent.CLICK, onMinusClick);
                 }
             }
 
-            target = getChildByName("mcSaveStats") as InteractiveObject;
+            target = findControl("mcSaveStats") as InteractiveObject;
             if (target != null)
             {
                 target.removeEventListener(MouseEvent.CLICK, onSaveClick);
             }
 
-            target = getChildByName("mcResetStats") as InteractiveObject;
+            target = findControl("mcResetStats") as InteractiveObject;
             if (target != null)
             {
                 target.removeEventListener(MouseEvent.CLICK, onResetClick);
@@ -324,7 +358,7 @@ package
 
         private function setField(fieldName:String, value:String):void
         {
-            var field:TextField = getChildByName(fieldName) as TextField;
+            var field:TextField = findControl(fieldName) as TextField;
             if (field != null)
             {
                 field.text = value;
