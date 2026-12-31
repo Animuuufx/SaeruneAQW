@@ -49,6 +49,30 @@ package liteAssets.draw
         internal var tCombat2Vals:Array = ["$tcr", "$scm", "$tdo"];
         internal var boostsObj:Object = {};
 
+        // Custom stat point allocator embedded inside sprite 2092.
+        private var statPointPanel:MovieClip;
+        private var savedStatAllocation:Object = {};
+        private var pendingStatAllocation:Object = {};
+        private var availableStatPoints:int = 0;
+        private var hasStatPointData:Boolean = false;
+        private var statKeys:Array = ["STR", "INT", "DEX", "END", "WIS", "LCK"];
+        private var statPlusButtons:Array = [
+            "mcStrPlus", "mcIntPlus", "mcDexPlus",
+            "mcEndPlus", "mcWisPlus", "mcLuckPlus"
+        ];
+        private var statMinusButtons:Array = [
+            "mcStrMinus", "mcIntMinus", "mcDexMinus",
+            "mcEndMinus", "mcWisMinus", "mcLuckMinus"
+        ];
+        private var statTextFields:Object = {
+            "STR":"strStrength",
+            "INT":"strIntellect",
+            "DEX":"strDexterity",
+            "END":"strEndurance",
+            "WIS":"strWisdom",
+            "LCK":"strLuck"
+        };
+
         public function statsPanel(_arg_1:MovieClip)
         {
             this.r = _arg_1;
@@ -66,6 +90,11 @@ package liteAssets.draw
             this.btnExit.addEventListener(MouseEvent.CLICK, this.onExit, false, 0, true);
             this.tName.mouseEnabled = false;
             this.tCat.mouseEnabled = false;
+
+            this.statPointPanel = this.getChildByName("mcStatPanel") as MovieClip;
+            this.bindStatPointControls();
+            this.refreshStatPointPanel();
+
             this.updateBoosts();
         }
 
@@ -369,6 +398,331 @@ package liteAssets.draw
             this.tCombat1.height = (this.tCombat1.textHeight + 4);
             this.tCombat2.height = (this.tCombat2.textHeight + 4);
             this.tMod.height = (this.tMod.textHeight + 4);
+
+            // Refresh the allocator whenever the server sends updated character stats.
+            this.refreshStatPointPanel();
+        }
+
+        private function findStatControl(instanceName:String):DisplayObject
+        {
+            if (this.statPointPanel == null)
+            {
+                return null;
+            }
+
+            return this.findStatControlIn(this.statPointPanel, instanceName);
+        }
+
+        private function findStatControlIn(container:DisplayObjectContainer, instanceName:String):DisplayObject
+        {
+            var i:int;
+            var child:DisplayObject;
+            var found:DisplayObject;
+
+            for (i = 0; i < container.numChildren; i++)
+            {
+                child = container.getChildAt(i);
+                if (child.name == instanceName)
+                {
+                    return child;
+                }
+
+                if (child is DisplayObjectContainer)
+                {
+                    found = this.findStatControlIn(DisplayObjectContainer(child), instanceName);
+                    if (found != null)
+                    {
+                        return found;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private function bindStatPointControls():void
+        {
+            var i:int;
+            var target:InteractiveObject;
+
+            if (this.statPointPanel == null)
+            {
+                trace("[StatPoints] mcStatPanel was not found inside statsPanel (sprite 2092).");
+                return;
+            }
+
+            for (i = 0; i < this.statPlusButtons.length; i++)
+            {
+                target = this.findStatControl(String(this.statPlusButtons[i])) as InteractiveObject;
+                if (target != null)
+                {
+                    target.addEventListener(MouseEvent.CLICK, this.onStatPlusClick, false, 0, true);
+                }
+                else
+                {
+                    trace("[StatPoints] Missing plus button: " + this.statPlusButtons[i]);
+                }
+            }
+
+            for (i = 0; i < this.statMinusButtons.length; i++)
+            {
+                target = this.findStatControl(String(this.statMinusButtons[i])) as InteractiveObject;
+                if (target != null)
+                {
+                    target.addEventListener(MouseEvent.CLICK, this.onStatMinusClick, false, 0, true);
+                }
+                else
+                {
+                    trace("[StatPoints] Missing minus button: " + this.statMinusButtons[i]);
+                }
+            }
+
+            target = this.findStatControl("mcSaveStats") as InteractiveObject;
+            if (target != null)
+            {
+                target.addEventListener(MouseEvent.CLICK, this.onSaveStatPointsClick, false, 0, true);
+            }
+            else
+            {
+                trace("[StatPoints] Missing save button: mcSaveStats");
+            }
+
+            target = this.findStatControl("mcResetStats") as InteractiveObject;
+            if (target != null)
+            {
+                target.addEventListener(MouseEvent.CLICK, this.onResetStatPointsClick, false, 0, true);
+            }
+            else
+            {
+                trace("[StatPoints] Missing reset button: mcResetStats");
+            }
+        }
+
+        private function getStatKeyFromButton(buttonName:String):String
+        {
+            if (buttonName.indexOf("mcStr") == 0) return "STR";
+            if (buttonName.indexOf("mcInt") == 0) return "INT";
+            if (buttonName.indexOf("mcDex") == 0) return "DEX";
+            if (buttonName.indexOf("mcEnd") == 0) return "END";
+            if (buttonName.indexOf("mcWis") == 0) return "WIS";
+            if (buttonName.indexOf("mcLuck") == 0) return "LCK";
+            return "";
+        }
+
+        private function onStatPlusClick(event:MouseEvent):void
+        {
+            var target:DisplayObject = event.currentTarget as DisplayObject;
+            if (target != null)
+            {
+                this.adjustStatPoint(this.getStatKeyFromButton(target.name), 1);
+            }
+        }
+
+        private function onStatMinusClick(event:MouseEvent):void
+        {
+            var target:DisplayObject = event.currentTarget as DisplayObject;
+            if (target != null)
+            {
+                this.adjustStatPoint(this.getStatKeyFromButton(target.name), -1);
+            }
+        }
+
+        private function adjustStatPoint(key:String, amount:int):void
+        {
+            if (!this.hasStatPointData || key == "")
+            {
+                return;
+            }
+
+            var nextValue:int = int(this.pendingStatAllocation[key]) + amount;
+            if (nextValue < 0 || nextValue > 999)
+            {
+                return;
+            }
+
+            if (amount > 0 && this.getRemainingStatPoints() <= 0)
+            {
+                return;
+            }
+
+            this.pendingStatAllocation[key] = nextValue;
+            this.renderStatPointPanel();
+        }
+
+        private function onResetStatPointsClick(event:MouseEvent):void
+        {
+            if (!this.hasStatPointData)
+            {
+                return;
+            }
+
+            this.pendingStatAllocation = this.copyStatAllocation(this.savedStatAllocation);
+            this.renderStatPointPanel();
+        }
+
+        private function onSaveStatPointsClick(event:MouseEvent):void
+        {
+            if (!this.hasStatPointData || this.r == null || this.r.sfc == null || !this.r.sfc.isConnected)
+            {
+                return;
+            }
+
+            if (this.getRemainingStatPoints() < 0 || this.statAllocationsMatch(this.savedStatAllocation, this.pendingStatAllocation))
+            {
+                return;
+            }
+
+            // The emulator validates available points and the server-side stat caps.
+            this.r.sfc.sendXtMessage(
+                "zm",
+                "saveStatPoints",
+                [
+                    String(this.pendingStatAllocation["STR"]),
+                    String(this.pendingStatAllocation["INT"]),
+                    String(this.pendingStatAllocation["DEX"]),
+                    String(this.pendingStatAllocation["END"]),
+                    String(this.pendingStatAllocation["WIS"]),
+                    String(this.pendingStatAllocation["LCK"])
+                ],
+                "str",
+                1
+            );
+        }
+
+        private function normalizeStatAllocation(source:Object):Object
+        {
+            var result:Object = {};
+            var key:String;
+            var value:int;
+
+            for each (key in this.statKeys)
+            {
+                value = 0;
+                if (source != null && source.hasOwnProperty(key))
+                {
+                    value = int(source[key]);
+                }
+
+                if (value < 0) value = 0;
+                if (value > 999) value = 999;
+                result[key] = value;
+            }
+
+            return result;
+        }
+
+        private function copyStatAllocation(source:Object):Object
+        {
+            var result:Object = {};
+            var key:String;
+
+            for each (key in this.statKeys)
+            {
+                result[key] = int(source[key]);
+            }
+
+            return result;
+        }
+
+        private function getStatAllocationTotal(allocation:Object):int
+        {
+            var total:int = 0;
+            var key:String;
+
+            for each (key in this.statKeys)
+            {
+                total += int(allocation[key]);
+            }
+
+            return total;
+        }
+
+        private function getRemainingStatPoints():int
+        {
+            return this.availableStatPoints
+                + this.getStatAllocationTotal(this.savedStatAllocation)
+                - this.getStatAllocationTotal(this.pendingStatAllocation);
+        }
+
+        private function statAllocationsMatch(first:Object, second:Object):Boolean
+        {
+            var key:String;
+
+            for each (key in this.statKeys)
+            {
+                if (int(first[key]) != int(second[key]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private function refreshStatPointPanel():void
+        {
+            if (this.statPointPanel == null)
+            {
+                return;
+            }
+
+            var leaf:Object = this.world.uoTree[this.r.sfc.myUserName.toLowerCase()];
+            if (leaf != null && leaf.statPoints != null && leaf.statAllocation != null)
+            {
+                var incoming:Object = this.normalizeStatAllocation(leaf.statAllocation);
+                var hasPendingChanges:Boolean = this.hasStatPointData
+                    && !this.statAllocationsMatch(this.savedStatAllocation, this.pendingStatAllocation);
+                var confirmsPending:Boolean = hasPendingChanges
+                    && this.statAllocationsMatch(incoming, this.pendingStatAllocation);
+
+                this.availableStatPoints = Math.max(0, int(leaf.statPoints));
+                this.savedStatAllocation = incoming;
+
+                // Preserve unsubmitted clicks during gear/aura stat refreshes.
+                // A matching server allocation confirms a successful Save.
+                if (!hasPendingChanges || confirmsPending)
+                {
+                    this.pendingStatAllocation = this.copyStatAllocation(this.savedStatAllocation);
+                }
+
+                this.hasStatPointData = true;
+            }
+
+            this.renderStatPointPanel();
+        }
+
+        private function renderStatPointPanel():void
+        {
+            if (this.statPointPanel == null)
+            {
+                return;
+            }
+
+            var points:int = this.hasStatPointData ? this.getRemainingStatPoints() : 0;
+            var pointsField:TextField = this.findStatControl("strStatPoints") as TextField;
+            if (pointsField != null)
+            {
+                pointsField.text = String(points);
+            }
+            else
+            {
+                trace("[StatPoints] Missing text field: strStatPoints");
+            }
+
+            var key:String;
+            var field:TextField;
+            for each (key in this.statKeys)
+            {
+                field = this.findStatControl(String(this.statTextFields[key])) as TextField;
+                if (field != null)
+                {
+                    field.text = String(this.pendingStatAllocation[key] == null ? 0 : this.pendingStatAllocation[key]);
+                }
+                else
+                {
+                    trace("[StatPoints] Missing stat text field: " + this.statTextFields[key]);
+                }
+            }
         }
 
         private function getProc(_arg_1:Object):String
