@@ -53,8 +53,17 @@ class GameNewsApiTest extends TestCase
             ])
             ->assertJsonPath('News.0.label', 'Saerune Launch')
             ->assertJsonPath('News.0.img', 'news/saerune-launch.jpg')
-            ->assertJsonPath('News.0.button1.strAction', 'NavigateURL');
+            ->assertJsonPath('News.0.button1.strAction', 'NavigateURL')
+            ->assertJsonPath('Game Menu.0.text', 'Battleon')
+            ->assertJsonPath('Game Menu.0.strString', 'faroff')
+            ->assertJsonPath('Shops.0.intID', 1)
+            ->assertJsonPath('PvP.0.strString', 'deadlock')
+            ->assertJsonPath('Adventures.1.strString', 'newbie');
 
         $this->assertCount(1, $response->json('News'));
+        $this->assertCount(2, $response->json('Shops'));
+        $this->assertCount(1, $response->json('PvP'));
+        $this->assertCount(2, $response->json('Adventures'));
+        $this->assertSame([], $response->json('Enhancements'));
     }
 }
