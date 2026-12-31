@@ -11,8 +11,8 @@ class GameNewsController extends Controller
     /**
      * Return the game menu/news payload in the format expected by the Flash client.
      *
-     * The optional legacy "id" query parameter is intentionally ignored. AQW
-     * uses it as a client-side content/version value; it is not a post ID.
+     * The optional "id" query parameter is accepted for client compatibility.
+     * The endpoint returns the current published news and menu configuration.
      */
     public function __invoke(): JsonResponse
     {
