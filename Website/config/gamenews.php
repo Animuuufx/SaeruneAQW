@@ -45,12 +45,6 @@ return [
             'ico' => 'crossedswords',
         ],
         [
-            'text' => 'Enhancements',
-            'strAction' => 'GotoAndPlay',
-            'strFrame' => 'Enhancements',
-            'ico' => 'iidesign',
-        ],
-        [
             'text' => 'News',
             'strAction' => 'News',
             'ico' => 'arrowleft',
@@ -77,7 +71,7 @@ return [
 
     'pvp' => [
         [
-            'text' => 'Doom Arena',
+            'text' => '1v1 Duel',
             'ico' => 'crossedswords',
             'strAction' => '/Join',
             'strString' => 'deadlock',
