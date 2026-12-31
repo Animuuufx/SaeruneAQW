@@ -72,7 +72,7 @@ class NewsController extends Controller
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('news_posts', 'slug')->ignore($post?->id)],
             'excerpt' => ['nullable', 'string', 'max:60000'],
             'body' => ['required', 'string'],
-            'featured_image' => ['nullable', 'string', 'max:2048'],
+            'featured_image' => ['nullable', 'string', 'max:255'],
             'published_at' => ['nullable', 'date'],
         ]);
     }
