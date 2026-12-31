@@ -29,15 +29,15 @@ class GameNewsApiTest extends TestCase
 
         DB::table('shops')->insert([
             ['id' => 1, 'Name' => 'Wheel Shop', 'gameMenu' => 1],
-            ['id' => 2, 'Name' => 'Wheel Tickets'],
             ['id' => 3, 'Name' => 'Seasonal Shop', 'gameMenu' => 1],
         ]);
+        DB::table('shops')->insert(['id' => 2, 'Name' => 'Wheel Tickets']);
 
         DB::table('maps')->insert([
             ['id' => 1, 'Name' => 'faroff', 'gameMenu' => 1],
-            ['id' => 2, 'Name' => 'newbie'],
             ['id' => 3, 'Name' => 'deadlock', 'gameMenu' => 1],
         ]);
+        DB::table('maps')->insert(['id' => 2, 'Name' => 'newbie']);
 
         NewsPost::query()->create([
             'title' => 'Saerune Launch',
