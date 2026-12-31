@@ -561,7 +561,9 @@ package liteAssets.draw
                 return;
             }
 
-            this.pendingStatAllocation = this.copyStatAllocation(this.savedStatAllocation);
+            // Reset all six allocations to zero. The refunded points remain
+            // pending until the player presses Save.
+            this.pendingStatAllocation = this.normalizeStatAllocation(null);
             this.renderStatPointPanel();
         }
 
