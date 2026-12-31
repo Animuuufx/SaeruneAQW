@@ -9,6 +9,7 @@
         <label>Title<input name="title" value="{{ old('title', $post->title) }}" required maxlength="180"></label>
         <label>URL slug<input name="slug" value="{{ old('slug', $post->slug) }}" placeholder="Generated from title when blank"></label>
         <label>Short summary<input name="excerpt" value="{{ old('excerpt', $post->excerpt) }}" maxlength="320"></label>
+        <label>Game image filename or URL<input name="featured_image" value="{{ old('featured_image', $post->featured_image) }}" maxlength="2048" placeholder="e.g. news/launch.jpg"></label>
         <label>Article body<textarea name="body" rows="12" required>{{ old('body', $post->body) }}</textarea></label>
         <label>Publish date<input name="published_at" type="datetime-local" value="{{ old('published_at', $post->published_at?->format('Y-m-d\TH:i')) }}"></label>
         <label class="checkbox-label"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $post->is_published))> Publish this post</label>
