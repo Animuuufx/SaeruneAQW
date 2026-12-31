@@ -91,7 +91,7 @@ package liteAssets.draw
             this.tName.mouseEnabled = false;
             this.tCat.mouseEnabled = false;
 
-            this.statPointPanel = this.getChildByName("mcStatPanel") as MovieClip;
+            this.statPointPanel = this.getChildByName("mcStatzPanel") as MovieClip;
             this.bindStatPointControls();
             this.refreshStatPointPanel();
 
@@ -447,7 +447,7 @@ package liteAssets.draw
 
             if (this.statPointPanel == null)
             {
-                trace("[StatPoints] mcStatPanel was not found inside statsPanel (sprite 2092).");
+                trace("[StatPoints] mcStatzPanel was not found inside statsPanel (sprite 2092).");
                 return;
             }
 
