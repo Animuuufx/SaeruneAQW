@@ -307,6 +307,9 @@ package liteAssets.draw
             var _local_14:*;
             var _local_15:*;
             var _local_16:TextFormat;
+            var _local_17:int;
+            // Pull the latest saved allocation before building the Core Stats display.
+            this.refreshStatPointPanel();
             this.buildStu();
             var _local_1:* = this.world.uoTree[this.r.sfc.myUserName.toLowerCase()].sta;
             var _local_2:int = Math.floor((100 - this.world.myAvatar.getEquippedItemBySlot("Weapon").iRng));
@@ -317,7 +320,10 @@ package liteAssets.draw
             this.tStats.text = "";
             for each (_local_8 in this.tStatVals)
             {
-                this.tStats.appendText(((((this.stp[("_" + _local_8)] + this.stg[("^" + _local_8)]) + " (") + ((_local_1[("$" + _local_8)]) ? _local_1[("$" + _local_8)] : 0)) + ")\n"));
+                _local_17 = (this.savedStatAllocation[_local_8] != null)
+                    ? int(this.savedStatAllocation[_local_8])
+                    : 0;
+                this.tStats.appendText(((((this.stp[("_" + _local_8)] + this.stg[("^" + _local_8)] + _local_17) + " (") + ((_local_1[("$" + _local_8)]) ? _local_1[("$" + _local_8)] : 0)) + ")\n"));
                 this.tStatFormats[_local_7] = [(this.tStats.text.lastIndexOf("(") + 1), this.tStats.text.lastIndexOf(")"), this.determineStatColor(_local_8, _local_1[("$" + _local_8)])];
                 _local_7++;
             };
@@ -400,8 +406,6 @@ package liteAssets.draw
             this.tCombat2.height = (this.tCombat2.textHeight + 4);
             this.tMod.height = (this.tMod.textHeight + 4);
 
-            // Refresh the allocator whenever the server sends updated character stats.
-            this.refreshStatPointPanel();
         }
 
         private function findStatControl(instanceName:String):DisplayObject
