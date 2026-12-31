@@ -17,7 +17,7 @@ class GameNewsApiTest extends TestCase
             'slug' => 'saerune-launch',
             'excerpt' => 'Welcome to Saerune.',
             'content' => 'The world is open.',
-            'featured_image' => 'news/saerune-launch.jpg',
+            'featured_image' => 'gameMenu/images/saerune-launch.jpg',
             'is_published' => true,
             'published_at' => now()->subMinute(),
         ]);
@@ -52,7 +52,7 @@ class GameNewsApiTest extends TestCase
                 'Adventures',
             ])
             ->assertJsonPath('News.0.label', 'Saerune Launch')
-            ->assertJsonPath('News.0.img', 'news/saerune-launch.jpg')
+            ->assertJsonPath('News.0.img', 'saerune-launch.jpg')
             ->assertJsonPath('News.0.button1.strAction', 'NavigateURL')
             ->assertJsonPath('Game Menu.0.text', 'Battleon')
             ->assertJsonPath('Game Menu.0.strString', 'faroff')
