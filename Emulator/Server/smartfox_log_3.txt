@@ -1,26 +1,153 @@
-2026/12/28 16:51:35.830 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
-2026/12/28 16:51:36.375 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
-2026/12/28 16:51:36.700 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
-2026/12/28 16:51:36.965 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
-2026/12/28 16:51:37.379 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
-2026/12/28 16:51:37.530 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
-2026/12/28 16:51:37.575 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
-2026/12/28 16:51:37.686 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
-2026/12/28 16:51:37.687 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
-2026/12/28 16:51:37.692 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
-2026/12/28 16:51:37.707 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
-2026/12/28 16:51:37.735 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
-2026/12/28 16:51:37.735 - [ INFO ] [id: 21] (World.<init>): World initialized.
-2026/12/28 16:51:37.735 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
-2026/12/28 16:51:37.901 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
-2026/12/28 16:51:37.902 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
-2026/12/28 16:51:37.902 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
-2026/12/28 16:51:37.902 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
-2026/12/28 16:51:37.903 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
-2026/12/28 16:51:37.904 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
-2026/12/28 16:51:37.904 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
-2026/12/28 16:57:11.395 - [ INFO ] [id: 43] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
-2026/12/28 17:12:07.920 - [ INFO ] [id: 53] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
-2026/12/28 17:12:07.924 - [ INFO ] [id: 53] (KickUser.run): User [ animu ] has been kicked.
-2026/12/28 17:12:40.773 - [ INFO ] [id: 43] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
-2026/12/28 17:14:22.398 - [ INFO ] [id: 43] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/29 16:00:58.993 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
+2026/12/29 16:01:00.214 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2026/12/29 16:01:00.621 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
+2026/12/29 16:01:00.683 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
+2026/12/29 16:01:00.690 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
+2026/12/29 16:01:00.795 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
+2026/12/29 16:01:00.822 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
+2026/12/29 16:01:00.835 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
+2026/12/29 16:01:00.851 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
+2026/12/29 16:01:00.853 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
+2026/12/29 16:01:00.859 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
+2026/12/29 16:01:00.862 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
+2026/12/29 16:01:00.863 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Staff rank and permission data refreshed.
+2026/12/29 16:01:00.865 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
+2026/12/29 16:01:00.866 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
+2026/12/29 16:01:00.867 - [ INFO ] [id: 21] (World.<init>): World initialized.
+2026/12/29 16:01:00.872 - [ INFO ] [id: 21] (AdminControlServer.start): Saerune local admin control listening on 127.0.0.1:5593
+2026/12/29 16:01:00.873 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
+2026/12/29 16:01:01.232 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
+2026/12/29 16:01:01.233 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
+2026/12/29 16:01:01.234 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
+2026/12/29 16:01:01.234 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
+2026/12/29 16:01:01.235 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
+2026/12/29 16:01:01.237 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
+2026/12/29 16:01:01.238 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
+2026/12/29 16:01:08.466 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/29 16:01:08.513 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=2, staff=true).
+2026/12/29 16:01:08.529 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/29 16:01:08.531 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/29 16:01:08.612 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/29 16:01:08.795 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [0]
+2026/12/29 16:01:08.818 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [0]
+2026/12/29 16:01:08.916 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/29 16:01:08.922 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/29 16:01:09.744 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [242, 392, 10]
+2026/12/29 16:01:10.280 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [265, 441, 10]
+2026/12/29 16:01:10.506 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [265, 360, 10]
+2026/12/29 16:01:11.028 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [235, 360, 10]
+2026/12/29 16:01:14.721 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [0, a4>p:0, wvz]
+2026/12/29 16:01:16.556 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [103, 360, 10]
+2026/12/29 16:01:17.072 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [26, 360, 10]
+2026/12/29 16:01:17.321 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [9, 360, 10]
+2026/12/29 16:01:17.863 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [189, 360, 10]
+2026/12/29 16:01:18.112 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [265, 360, 10]
+2026/12/29 16:01:18.610 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [10, 360, 10]
+2026/12/29 16:01:18.727 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [112, 360, 10]
+2026/12/29 16:01:19.158 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [1, a3>p:0, wvz]
+2026/12/29 16:01:23.920 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [tfer, animu, newbie]
+2026/12/29 16:01:23.924 - [ INFO ] [id: 37] (Suck_MElator.handleInternalEvent): [animu] Called event: userExit
+2026/12/29 16:01:24.005 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/29 16:01:24.659 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [401, 405, 9]
+2026/12/29 16:01:25.195 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [466, 405, 9]
+2026/12/29 16:01:25.403 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [488, 280, 9]
+2026/12/29 16:01:25.949 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [541, 226, 9]
+2026/12/29 16:01:26.113 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [r2, Left]
+2026/12/29 16:01:26.250 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [310, 327, 9]
+2026/12/29 16:01:26.779 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [271, 365, 9]
+2026/12/29 16:01:31.139 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [271, 247, 9]
+2026/12/29 16:01:31.657 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [257, 313, 9]
+2026/12/29 16:01:32.664 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [2, aa>m:8, wvz]
+2026/12/29 16:01:34.156 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [3, aa>m:8, wvz]
+2026/12/29 16:01:35.658 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [4, aa>m:8, wvz]
+2026/12/29 16:01:36.270 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [5, a3>p:0, wvz]
+2026/12/29 16:01:37.157 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [6, aa>m:8, wvz]
+2026/12/29 16:01:38.657 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [7, aa>m:8, wvz]
+2026/12/29 16:01:40.155 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [8, aa>m:8, wvz]
+2026/12/29 16:01:41.045 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [9, a4>p:0, wvz]
+2026/12/29 16:01:41.658 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [10, aa>m:8, wvz]
+2026/12/29 16:01:43.156 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [11, aa>m:8, wvz]
+2026/12/29 16:01:44.658 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [12, aa>m:8, wvz]
+2026/12/29 16:01:46.156 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [13, aa>m:8, wvz]
+2026/12/29 16:01:47.656 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [14, aa>m:8, wvz]
+2026/12/29 16:01:49.156 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [15, aa>m:8, wvz]
+2026/12/29 16:01:49.253 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [16, a3>p:0, wvz]
+2026/12/29 16:01:50.684 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [17, aa>m:8, wvz]
+2026/12/29 16:01:52.194 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [18, aa>m:8, wvz]
+2026/12/29 16:01:53.695 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [19, aa>m:8, wvz]
+2026/12/29 16:01:55.196 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [20, aa>m:8, wvz]
+2026/12/29 16:01:56.217 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [21, a4>p:0, wvz]
+2026/12/29 16:01:56.697 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [22, aa>m:8, wvz]
+2026/12/29 16:01:58.198 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [23, aa>m:8, wvz]
+2026/12/29 16:01:59.697 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [24, aa>m:8, wvz]
+2026/12/29 16:02:01.195 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [25, aa>m:8, wvz]
+2026/12/29 16:02:02.695 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [26, aa>m:8, wvz]
+2026/12/29 16:02:04.197 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [27, aa>m:8, wvz]
+2026/12/29 16:02:05.694 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [28, aa>m:8, wvz]
+2026/12/29 16:02:07.520 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [257, 432, 9]
+2026/12/29 16:02:08.030 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [257, 348, 9]
+2026/12/29 16:02:08.099 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - restRequest []
+2026/12/29 16:02:08.099 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - emotea [rest]
+2026/12/29 16:02:51.415 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [29, a3>p:0, wvz]
+2026/12/29 16:02:53.040 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [305, 341, 9]
+2026/12/29 16:02:53.242 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [30, aa>m:1, wvz]
+2026/12/29 16:02:54.738 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [31, aa>m:1, wvz]
+2026/12/29 16:02:56.240 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [32, aa>m:1, wvz]
+2026/12/29 16:02:57.739 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [33, aa>m:1, wvz]
+2026/12/29 16:02:59.239 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [34, aa>m:1, wvz]
+2026/12/29 16:03:00.342 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [35, a4>p:0, wvz]
+2026/12/29 16:03:00.744 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [36, aa>m:1, wvz]
+2026/12/29 16:03:02.241 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [37, aa>m:1, wvz]
+2026/12/29 16:03:03.187 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [38, a2>m:1, wvz]
+2026/12/29 16:03:03.739 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [39, aa>m:1, wvz]
+2026/12/29 16:03:05.238 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [40, aa>m:1, wvz]
+2026/12/29 16:03:05.944 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [41, a3>p:0, wvz]
+2026/12/29 16:03:06.750 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [42, aa>m:1, wvz]
+2026/12/29 16:03:08.245 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [43, aa>m:1, wvz]
+2026/12/29 16:03:09.739 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [44, aa>m:1, wvz]
+2026/12/29 16:03:15.019 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - restRequest []
+2026/12/29 16:03:15.021 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - emotea [rest]
+2026/12/29 16:03:18.659 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [45, a3>p:0, wvz]
+2026/12/29 16:03:20.980 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [46, aa>m:8, wvz]
+2026/12/29 16:03:22.200 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [47, a4>p:0, wvz]
+2026/12/29 16:03:22.488 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [48, aa>m:8, wvz]
+2026/12/29 16:03:23.734 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [49, a2>m:8, wvz]
+2026/12/29 16:03:23.989 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [50, aa>m:8, wvz]
+2026/12/29 16:03:25.488 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [51, aa>m:8, wvz]
+2026/12/29 16:03:25.763 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [52, a1>m:8, wvz]
+2026/12/29 16:03:26.992 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [53, aa>m:8, wvz]
+2026/12/29 16:03:28.489 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [54, aa>m:8, wvz]
+2026/12/29 16:03:29.989 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [55, aa>m:8, wvz]
+2026/12/29 16:03:31.460 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [56, a3>p:0, wvz]
+2026/12/29 16:03:31.488 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [57, aa>m:8, wvz]
+2026/12/29 16:03:32.988 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [58, aa>m:8, wvz]
+2026/12/29 16:03:34.486 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [59, aa>m:8, wvz]
+2026/12/29 16:03:35.987 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [60, aa>m:8, wvz]
+2026/12/29 16:03:37.486 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [61, aa>m:8, wvz]
+2026/12/29 16:03:38.990 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [62, aa>m:8, wvz]
+2026/12/29 16:03:40.487 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [63, aa>m:8, wvz]
+2026/12/29 16:03:40.585 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [64, a2>m:8, wvz]
+2026/12/29 16:03:41.987 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [65, aa>m:8, wvz]
+2026/12/29 16:03:43.489 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [66, aa>m:8, wvz]
+2026/12/29 16:03:44.375 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [67, a3>p:0, wvz]
+2026/12/29 16:03:44.988 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [68, aa>m:8, wvz]
+2026/12/29 16:03:47.348 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [69, a4>p:0, wvz]
+2026/12/29 16:03:49.246 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [70, a1>m:1, wvz]
+2026/12/29 16:03:49.250 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [71, aa>m:1, wvz]
+2026/12/29 16:03:50.739 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [72, aa>m:1, wvz]
+2026/12/29 16:03:51.397 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [73, a2>m:1, wvz]
+2026/12/29 16:03:52.240 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [74, aa>m:1, wvz]
+2026/12/29 16:03:53.510 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [75, a1>m:1, wvz]
+2026/12/29 16:03:53.741 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [76, aa>m:1, wvz]
+2026/12/29 16:03:55.239 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [77, aa>m:1, wvz]
+2026/12/29 16:03:56.740 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [78, aa>m:1, wvz]
+2026/12/29 16:03:56.797 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [79, a3>p:0, wvz]
+2026/12/29 16:03:58.241 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [80, aa>m:1, wvz]
+2026/12/29 16:03:59.740 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [81, aa>m:1, wvz]
+2026/12/29 16:04:01.242 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [82, aa>m:1, wvz]
+2026/12/29 16:04:01.665 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [83, a4>p:0, wvz]
+2026/12/29 16:04:02.742 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [84, aa>m:1, wvz]
+2026/12/29 16:04:03.749 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [85, a2>m:1, wvz]
+2026/12/29 16:04:04.242 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [86, aa>m:1, wvz]
+2026/12/29 16:04:05.741 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [87, aa>m:1, wvz]
+2026/12/29 16:08:28.351 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost

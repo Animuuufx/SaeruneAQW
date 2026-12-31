@@ -8,8 +8,8 @@
 </section>
 
 @php
-    $loaderFile = public_path('gamefiles/Loader4.swf');
-    $loaderUrl = asset('gamefiles/Loader4.swf').'?v='.(is_file($loaderFile) ? filemtime($loaderFile) : '1');
+    $loaderFile = public_path('gamefiles/loader_v0.0.12_1798253181.swf');
+    $loaderUrl = asset('gamefiles/loader_v0.0.12_1798253181.swf').'?v='.(is_file($loaderFile) ? filemtime($loaderFile) : '1');
 @endphp
 
 <section class="play-launch">
@@ -26,8 +26,8 @@
             class="saerune-flash"
             type="application/x-shockwave-flash"
             data="{{ $loaderUrl }}"
-            width="960"
-            height="550"
+            width="9600"
+            height="5500"
             aria-label="Saerune game loader"
         >
             <param name="movie" value="{{ $loaderUrl }}">
@@ -40,8 +40,8 @@
             <embed
                 src="{{ $loaderUrl }}"
                 type="application/x-shockwave-flash"
-                width="960"
-                height="550"
+                width="9600"
+                height="5500"
                 quality="high"
                 bgcolor="#000000"
                 allowscriptaccess="sameDomain"

@@ -1,0 +1,211 @@
+﻿// Decompiled by AS3 Sorcerer 6.78
+// www.buraks.com/as3sorcerer
+
+//PetMC
+
+package 
+{
+    import flash.display.MovieClip;
+    import flash.geom.ColorTransform;
+    import flash.utils.Timer;
+    import flash.events.Event;
+
+    public class PetMC extends MovieClip 
+    {
+
+        public var defaultmc:MovieClip;
+        public var pname:MovieClip;
+        public var shadow:MovieClip;
+        internal var WORLD:MovieClip;
+        internal var xDep:*;
+        internal var yDep:*;
+        internal var xTar:*;
+        internal var yTar:Number;
+        internal var ox:*;
+        internal var oy:*;
+        internal var px:*;
+        internal var py:*;
+        internal var tx:*;
+        internal var ty:Number;
+        internal var nDuration:*;
+        internal var nXStep:*;
+        internal var nYStep:Number;
+        internal var cbx:*;
+        internal var cby:Number;
+        internal var defaultCT:ColorTransform;
+        internal var iniTimer:Timer;
+        public var spFX:Object;
+        public var pAV:Avatar;
+        public var mcChar:MovieClip;
+        private var hidePausedFrame:int = 0;
+
+        public function PetMC()
+        {
+            this.defaultCT = MovieClip(this).transform.colorTransform;
+            this.spFX = {};
+            super();
+            this.pname.visible = false;
+            this.pname.ti.text = "";
+            this.shadow.visible = false;
+        }
+
+        public function init():*
+        {
+        }
+
+        private function linearTween(_arg_1:*, _arg_2:*, _arg_3:*, _arg_4:*):Number
+        {
+            return (((_arg_3 * _arg_1) / _arg_4) + _arg_2);
+        }
+
+        public function walkTo(_arg_1:*, _arg_2:*, _arg_3:*):void
+        {
+            if (((isNaN(_arg_1)) || (isNaN(_arg_2))))
+            {
+                return;
+            };
+            if (!(_arg_3 >= 1))
+            {
+                _arg_3 = 1;
+            };
+            this.xDep = this.x;
+            this.yDep = this.y;
+            this.xTar = _arg_1;
+            this.yTar = _arg_2;
+            this.nDuration = Math.round((Math.sqrt((Math.pow((this.xTar - this.x), 2) + Math.pow((this.yTar - this.y), 2))) / _arg_3));
+            this.nXStep = 0;
+            this.nYStep = 0;
+            if (!(this.nDuration > 0))
+            {
+                this.x = _arg_1;
+                this.y = _arg_2;
+                this.stopWalking();
+                return;
+            };
+            if (this.nDuration)
+            {
+                if (!this.mcChar.onMove)
+                {
+                    this.mcChar.onMove = true;
+                    this.mcChar.gotoAndPlay("Walk");
+                };
+                this.addEventListener(Event.ENTER_FRAME, this.onEnterFrameWalk, false, 0, true);
+            };
+        }
+
+        private function onEnterFrameWalk(_arg_1:Event):void
+        {
+            var _local_2:*;
+            var _local_3:*;
+            if (((!(this.nDuration > 0)) || (this.mcChar == null)))
+            {
+                this.stopWalking();
+                return;
+            };
+            if (((this.nXStep <= this.nDuration) || ((this.nYStep <= this.nDuration) && (this.mcChar.onMove))))
+            {
+                _local_2 = this.x;
+                _local_3 = this.y;
+                this.x = this.linearTween(this.nXStep, this.xDep, (this.xTar - this.xDep), this.nDuration);
+                this.y = this.linearTween(this.nYStep, this.yDep, (this.yTar - this.yDep), this.nDuration);
+                if (this.nXStep <= this.nDuration)
+                {
+                    this.nXStep++;
+                };
+                if (this.nYStep <= this.nDuration)
+                {
+                    this.nYStep++;
+                };
+                if ((((Math.round(_local_2) == Math.round(this.x)) && (Math.round(_local_3) == Math.round(this.y))) && ((this.nXStep > 1) || (this.nYStep > 1))))
+                {
+                    this.stopWalking();
+                };
+            }
+            else
+            {
+                this.stopWalking();
+            };
+        }
+
+        public function stopWalking():void
+        {
+            this.removeEventListener(Event.ENTER_FRAME, this.onEnterFrameWalk);
+            if (((!(this.mcChar == null)) && (this.mcChar.onMove)))
+            {
+                this.mcChar.onMove = false;
+                this.mcChar.gotoAndPlay("Idle");
+            };
+        }
+
+        public function turn(_arg_1:String):void
+        {
+            if ((((_arg_1 == "right") && (this.mcChar.scaleX < 0)) || ((_arg_1 == "left") && (this.mcChar.scaleX > 0))))
+            {
+                this.mcChar.scaleX = (this.mcChar.scaleX * -1);
+                this.mcChar.x = (this.mcChar.x * -1);
+            };
+        }
+
+        public function scale(_arg_1:Number):void
+        {
+            if (this.mcChar != null)
+            {
+                if ((this.mcChar.scaleX >= 0))
+                {
+                    this.mcChar.scaleX = _arg_1;
+                }
+                else
+                {
+                    this.mcChar.scaleX = -(_arg_1);
+                };
+                this.mcChar.scaleY = _arg_1;
+                this.shadow.scaleX = (this.shadow.scaleY = _arg_1);
+                this.pname.y = (-(this.mcChar.height) - 10);
+            };
+        }
+
+        public function pauseHidden():void
+        {
+            if (((!(this.mcChar == null)) && (this.mcChar.isPlaying)))
+            {
+                this.mcChar.stop();
+                this.hidePausedFrame = this.mcChar.currentFrame;
+            };
+        }
+
+        public function resumeHidden():void
+        {
+            if (this.hidePausedFrame > 0)
+            {
+                if ((((!(this.mcChar == null)) && (!(this.mcChar.isPlaying))) && (this.mcChar.currentFrame == this.hidePausedFrame)))
+                {
+                    this.mcChar.play();
+                };
+                this.hidePausedFrame = 0;
+            };
+        }
+
+        public function fClose():void
+        {
+            this.removeEventListener(Event.ENTER_FRAME, this.onEnterFrameWalk);
+            if (this.iniTimer != null)
+            {
+                this.iniTimer.stop();
+                this.iniTimer = null;
+            };
+            if (this.mcChar != null)
+            {
+                this.mcChar.onMove = false;
+                this.mcChar.stop();
+            };
+            this.spFX = null;
+            this.pAV = null;
+            this.mcChar = null;
+            this.WORLD = null;
+            this.defaultCT = null;
+        }
+
+
+    }
+}//package 
+
