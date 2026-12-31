@@ -5,9 +5,9 @@
 | In-game news and menu configuration
 |--------------------------------------------------------------------------
 |
-| News cards are loaded from the website's news_posts table. Menu destinations
-| below deliberately use only map and shop IDs present in the current seed
-| database. Add entries here as new maps and shops are created.
+| News cards are loaded from the website's news_posts table.
+| The GameMenu main categories and non-database destinations are configured
+| here. Shops and Adventures are loaded dynamically from their database flags.
 |
 */
 
@@ -51,8 +51,7 @@ return [
         ],
     ],
 
-    // Shops and Adventures are selected dynamically using shops.gameMenu and maps.gameMenu.
-    // No enhancement vendor shops are configured in the current game database.
+    // Shops and Adventures are selected using shops.gameMenu and maps.gameMenu.
     'enhancements' => [],
 
     'pvp' => [
@@ -69,16 +68,6 @@ return [
                 'text' => '1v1',
                 'color' => 'white',
             ],
-        ],
-    ],
-
-        [
-            'text' => 'Newbie Village',
-            'ico' => 'crossedswords',
-            'strAction' => '/Join',
-            'strString' => 'newbie',
-            'strFrame' => 'Enter',
-            'strPad' => 'Spawn',
         ],
     ],
 ];
