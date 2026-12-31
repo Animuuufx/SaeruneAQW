@@ -282,12 +282,20 @@ package
 
         private function onPlusClick(event:MouseEvent):void
         {
-            adjustStat(getStatKey(String(event.currentTarget.name)), 1);
+            var target:DisplayObject = event.currentTarget as DisplayObject;
+            if (target != null)
+            {
+                adjustStat(getStatKey(target.name), 1);
+            }
         }
 
         private function onMinusClick(event:MouseEvent):void
         {
-            adjustStat(getStatKey(String(event.currentTarget.name)), -1);
+            var target:DisplayObject = event.currentTarget as DisplayObject;
+            if (target != null)
+            {
+                adjustStat(getStatKey(target.name), -1);
+            }
         }
 
         private function adjustStat(key:String, amount:int):void
