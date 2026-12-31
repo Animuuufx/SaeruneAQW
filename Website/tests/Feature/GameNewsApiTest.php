@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\NewsPost;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class GameNewsApiTest extends TestCase
@@ -12,6 +15,30 @@ class GameNewsApiTest extends TestCase
 
     public function test_game_news_endpoint_returns_the_expected_payload_and_published_posts(): void
     {
+        Schema::create('shops', function (Blueprint $table): void {
+            $table->increments('id');
+            $table->string('Name', 32);
+            $table->boolean('gameMenu')->default(0);
+        });
+
+        Schema::create('maps', function (Blueprint $table): void {
+            $table->increments('id');
+            $table->string('Name', 32);
+            $table->boolean('gameMenu')->default(0);
+        });
+
+        DB::table('shops')->insert([
+            ['id' => 1, 'Name' => 'Wheel Shop', 'gameMenu' => 1],
+            ['id' => 2, 'Name' => 'Wheel Tickets', 'gameMenu' => 0],
+            ['id' => 3, 'Name' => 'Seasonal Shop', 'gameMenu' => 1],
+        ]);
+
+        DB::table('maps')->insert([
+            ['id' => 1, 'Name' => 'faroff', 'gameMenu' => 1],
+            ['id' => 2, 'Name' => 'newbie', 'gameMenu' => 0],
+            ['id' => 3, 'Name' => 'deadlock', 'gameMenu' => 1],
+        ]);
+
         NewsPost::query()->create([
             'title' => 'Saerune Launch',
             'slug' => 'saerune-launch',
@@ -56,9 +83,15 @@ class GameNewsApiTest extends TestCase
             ->assertJsonPath('News.0.button1.strAction', 'NavigateURL')
             ->assertJsonPath('Game Menu.0.text', 'Battleon')
             ->assertJsonPath('Game Menu.0.strString', 'faroff')
+            ->assertJsonPath('Shops.0.text', 'Wheel Shop')
             ->assertJsonPath('Shops.0.intID', 1)
+            ->assertJsonPath('Shops.1.text', 'Seasonal Shop')
+            ->assertJsonPath('Shops.1.intID', 3)
             ->assertJsonPath('PvP.0.strString', 'deadlock')
-            ->assertJsonPath('Adventures.1.strString', 'newbie');
+            ->assertJsonPath('Adventures.0.text', 'Faroff')
+            ->assertJsonPath('Adventures.0.strString', 'faroff')
+            ->assertJsonPath('Adventures.1.text', 'Deadlock')
+            ->assertJsonPath('Adventures.1.strString', 'deadlock');
 
         $this->assertCount(1, $response->json('News'));
         $this->assertCount(2, $response->json('Shops'));

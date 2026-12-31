@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\NewsPost;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class GameNewsController extends Controller
 {
@@ -16,6 +17,35 @@ class GameNewsController extends Controller
      */
     public function __invoke(): JsonResponse
     {
+        // Database flags control which shops and maps appear in the GameMenu.
+        $shops = DB::table('shops')
+            ->where('gameMenu', 1)
+            ->orderBy('id')
+            ->get()
+            ->map(static fn ($shop): array => [
+                'text' => (string) $shop->Name,
+                'ico' => 'bag',
+                'strAction' => 'Item Shop',
+                'intID' => (int) $shop->id,
+            ])
+            ->values()
+            ->all();
+
+        $adventures = DB::table('maps')
+            ->where('gameMenu', 1)
+            ->orderBy('id')
+            ->get()
+            ->map(static fn ($map): array => [
+                'text' => ucfirst((string) $map->Name),
+                'ico' => 'crossedswords',
+                'strAction' => '/Join',
+                'strString' => strtolower((string) $map->Name),
+                'strFrame' => 'Enter',
+                'strPad' => 'Spawn',
+            ])
+            ->values()
+            ->all();
+
         $news = NewsPost::query()
             ->where('is_published', true)
             ->where(function ($query): void {
@@ -47,10 +77,10 @@ class GameNewsController extends Controller
                 'img' => (string) config('gamenews.upholder.img', ''),
             ],
             'Game Menu' => config('gamenews.game_menu', []),
-            'Shops' => config('gamenews.shops', []),
+            'Shops' => $shops,
             'Enhancements' => config('gamenews.enhancements', []),
             'PvP' => config('gamenews.pvp', []),
-            'Adventures' => config('gamenews.adventures', []),
+            'Adventures' => $adventures,
         ]);
     }
 

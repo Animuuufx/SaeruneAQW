@@ -51,21 +51,7 @@ return [
         ],
     ],
 
-    'shops' => [
-        [
-            'text' => 'Wheel Shop',
-            'ico' => 'bag',
-            'strAction' => 'Item Shop',
-            'intID' => 1,
-        ],
-        [
-            'text' => 'Wheel Tickets',
-            'ico' => 'bag',
-            'strAction' => 'Item Shop',
-            'intID' => 2,
-        ],
-    ],
-
+    // Shops and Adventures are selected dynamically using shops.gameMenu and maps.gameMenu.
     // No enhancement vendor shops are configured in the current game database.
     'enhancements' => [],
 
@@ -86,15 +72,6 @@ return [
         ],
     ],
 
-    'adventures' => [
-        [
-            'text' => 'Battleon',
-            'ico' => 'crossedswords',
-            'strAction' => '/Join',
-            'strString' => 'faroff',
-            'strFrame' => 'Enter',
-            'strPad' => 'Spawn',
-        ],
         [
             'text' => 'Newbie Village',
             'ico' => 'crossedswords',
