@@ -117,6 +117,7 @@ public class Stats {
 	public int mDPS = 0;
 	
     public Map<String, Double> innate = new LinkedHashMap<>(6);
+    private final Map<String, Double> baseInnate = new LinkedHashMap<>(6);
     public Map<String, Double> weapon = new LinkedHashMap<>(6);
     public Map<String, Double> helm = new LinkedHashMap<>(6);
     public Map<String, Double> armor = new LinkedHashMap<>(6);
@@ -136,6 +137,13 @@ public class Stats {
         innate.put("INT", 0.0);
         innate.put("WIS", 0.0);
         innate.put("LCK", 0.0);
+
+        baseInnate.put("STR", 0.0);
+        baseInnate.put("END", 0.0);
+        baseInnate.put("DEX", 0.0);
+        baseInnate.put("INT", 0.0);
+        baseInnate.put("WIS", 0.0);
+        baseInnate.put("LCK", 0.0);
 		
         weapon.put("STR", 0.0);
         weapon.put("END", 0.0);
@@ -285,9 +293,34 @@ public class Stats {
         int i = 0;
         for (String key : keyEntry) {
             double stat = Math.round((ratios.get(i) * innateStat));
-            innate.put(key, stat);
+            baseInnate.put(key, stat);
+            innate.put(key, stat + getAllocatedStat(key));
             i++;
         }
+    }
+
+    private int getAllocatedStat(String key) {
+        switch (key) {
+            case "STR":
+                return (Integer) user.properties.get(Users.STAT_STRENGTH);
+            case "INT":
+                return (Integer) user.properties.get(Users.STAT_INTELLECT);
+            case "DEX":
+                return (Integer) user.properties.get(Users.STAT_DEXTERITY);
+            case "END":
+                return (Integer) user.properties.get(Users.STAT_ENDURANCE);
+            case "WIS":
+                return (Integer) user.properties.get(Users.STAT_WISDOM);
+            case "LCK":
+                return (Integer) user.properties.get(Users.STAT_LUCK);
+            default:
+                return 0;
+        }
+    }
+
+    public int getBaseInnate(String key) {
+        Double value = baseInnate.get(key);
+        return value == null ? 0 : value.intValue();
     }
 
     private void resetValues() {

@@ -119,6 +119,7 @@ public class RequestManage {
         Requests.put("firstJoin", new FirstJoin());
         Requests.put("genderSwapa", new GenderSwap());
         Requests.put("hi", new Hi());
+        Requests.put("saveStatPoints", new SaveStatPoints());
         Requests.put("ia", new Interaction());
         Requests.put("isModerator", new IsModerator());
         Requests.put("mv", new Move());

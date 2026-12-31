@@ -47,6 +47,13 @@ public class Users {
             properties.put(Users.DATABASE_ID, rs.getInt("id"));
             properties.put(Users.USERNAME, rs.getString("Name"));
             properties.put(Users.LEVEL, rs.getInt("Level"));
+            properties.put(Users.STAT_POINTS, rs.getInt("StatPoints"));
+            properties.put(Users.STAT_STRENGTH, rs.getInt("StatStrength"));
+            properties.put(Users.STAT_INTELLECT, rs.getInt("StatIntellect"));
+            properties.put(Users.STAT_DEXTERITY, rs.getInt("StatDexterity"));
+            properties.put(Users.STAT_ENDURANCE, rs.getInt("StatEndurance"));
+            properties.put(Users.STAT_WISDOM, rs.getInt("StatWisdom"));
+            properties.put(Users.STAT_LUCK, rs.getInt("StatLuck"));
             properties.put(Users.ACCESS, rs.getInt("Access"));
             properties.put(Users.STAFF_RANK_ID, rs.getInt("StaffRankID"));
             properties.put(Users.PERMAMUTE_FLAG, rs.getInt("PermamuteFlag"));
@@ -83,6 +90,13 @@ public class Users {
     };
 
     public static final String TITLE_ID = "titleid";
+    public static final String STAT_POINTS = "statPoints";
+    public static final String STAT_STRENGTH = "statStrength";
+    public static final String STAT_INTELLECT = "statIntellect";
+    public static final String STAT_DEXTERITY = "statDexterity";
+    public static final String STAT_ENDURANCE = "statEndurance";
+    public static final String STAT_WISDOM = "statWisdom";
+    public static final String STAT_LUCK = "statLuck";
     public static final String TRADE_TARGET = "tradetgt";
     public static final String TRADE_OFFERS = "offer";
     public static final String TRADE_OFFERS_ENHID = "offerenh";
@@ -369,8 +383,20 @@ public class Users {
     }
 
     public void levelUp(User user, int level) {
+        int oldLevel = (Integer) user.properties.get(Users.LEVEL);
         int newLevel = Math.min(level, this.world.coreValues.get("intLevelMax").intValue());
+        int levelsGained = Math.max(0, newLevel - oldLevel);
+        int currentStatPoints = (Integer) user.properties.get(Users.STAT_POINTS);
+        int newStatPoints = currentStatPoints + (levelsGained * 3);
+
+        // Persist the level and its stat-point reward together to prevent duplicate awards.
+        this.world.db.getJdbc().run(
+                "UPDATE users SET Level = ?, Exp = 0, StatPoints = ? WHERE id = ?",
+                newLevel, newStatPoints, user.properties.get(Users.DATABASE_ID)
+        );
+
         user.properties.put(Users.LEVEL, newLevel);
+        user.properties.put(Users.STAT_POINTS, newStatPoints);
 
         sendStats(user, true);
 
@@ -378,9 +404,8 @@ public class Users {
         levelUp.put("cmd", "levelUp");
         levelUp.put("intLevel", newLevel);
         levelUp.put("intExpToLevel", this.world.getExpToLevel(newLevel));
+        levelUp.put("intStatPoints", newStatPoints);
         this.world.send(levelUp, user);
-
-        this.world.db.getJdbc().run("UPDATE users SET Level = ?, Exp = 0 WHERE id = ?", newLevel, user.properties.get(Users.DATABASE_ID));
     }
 
     public void giveRewards(User user, int exp, int gold, int coins, int cp, int rep, int factionId, int fromId, String npcType) {
@@ -1267,10 +1292,20 @@ public class Users {
 
         tempStat.put("innate", innate);
 
+        JSONObject statAllocation = new JSONObject();
+        statAllocation.put("STR", user.properties.get(Users.STAT_STRENGTH));
+        statAllocation.put("INT", user.properties.get(Users.STAT_INTELLECT));
+        statAllocation.put("DEX", user.properties.get(Users.STAT_DEXTERITY));
+        statAllocation.put("END", user.properties.get(Users.STAT_ENDURANCE));
+        statAllocation.put("WIS", user.properties.get(Users.STAT_WISDOM));
+        statAllocation.put("LCK", user.properties.get(Users.STAT_LUCK));
+
         stu.put("tempSta", tempStat);
         stu.put("cmd", "stu");
         stu.put("sta", stat);
         stu.put("wDPS", stats.wDPS);
+        stu.put("statPoints", user.properties.get(Users.STAT_POINTS));
+        stu.put("statAllocation", statAllocation);
 
         this.world.send(stu, user);
     }
