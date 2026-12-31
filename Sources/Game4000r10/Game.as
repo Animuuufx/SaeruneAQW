@@ -4372,6 +4372,18 @@ package
                                     world.map.updatePStats();
                                 };
                             };
+                            if (resObj.statPoints != null)
+                            {
+                                uoLeaf.statPoints = int(resObj.statPoints);
+                            };
+                            if (resObj.statAllocation != null)
+                            {
+                                uoLeaf.statAllocation = resObj.statAllocation;
+                            };
+                            if (((resObj.statPoints != null) && (resObj.statAllocation != null)) && (StatPointPanel.current != null))
+                            {
+                                StatPointPanel.current.receiveServerStats(int(resObj.statPoints), resObj.statAllocation);
+                            };
                             if (avt != null)
                             {
                                 world.updatePortrait(avt);
