@@ -18,6 +18,7 @@ package liteAssets.draw
     {
 
         public var bContainer:MovieClip;
+        public var mcStatzPanel:MovieClip;
         public var bg:MovieClip;
         public var btnExit:MovieClip;
         public var btnHelp:MovieClip;
@@ -91,7 +92,7 @@ package liteAssets.draw
             this.tName.mouseEnabled = false;
             this.tCat.mouseEnabled = false;
 
-            this.statPointPanel = this.getChildByName("mcStatzPanel") as MovieClip;
+            this.statPointPanel = this.mcStatzPanel;
             this.bindStatPointControls();
             this.refreshStatPointPanel();
 
