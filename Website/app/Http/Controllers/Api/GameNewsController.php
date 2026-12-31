@@ -11,8 +11,8 @@ class GameNewsController extends Controller
     /**
      * Return the game menu/news payload in the format expected by the Flash client.
      *
-     * The optional "id" query parameter is accepted for client compatibility.
-     * The endpoint returns the current published news and menu configuration.
+     * The GameMenu SWF appends "gameMenu/images/" to each News.img value.
+     * Therefore, this API must return the image filename only.
      */
     public function __invoke(): JsonResponse
     {
@@ -29,7 +29,7 @@ class GameNewsController extends Controller
             ->map(function (NewsPost $post): array {
                 return [
                     'label' => $post->title,
-                    'img' => (string) ($post->featured_image ?? ''),
+                    'img' => $this->gameImageFilename($post->featured_image),
                     'button1' => [
                         'label' => 'More Details',
                         'strAction' => 'NavigateURL',
@@ -52,5 +52,25 @@ class GameNewsController extends Controller
             'PvP' => config('gamenews.pvp', []),
             'Adventures' => config('gamenews.adventures', []),
         ]);
+    }
+
+    /**
+     * The GameMenu SWF prepends gamefiles/gameMenu/images/ itself.
+     * Accept a filename, a relative path, or an existing full URL, but return
+     * only the final filename so paths are never duplicated in Flash.
+     */
+    private function gameImageFilename(?string $image): string
+    {
+        $image = trim((string) $image);
+
+        if ($image === '') {
+            return '';
+        }
+
+        $path = parse_url($image, PHP_URL_PATH);
+        $path = is_string($path) && $path !== '' ? $path : $image;
+        $filename = basename(str_replace('\\', '/', $path));
+
+        return in_array($filename, ['', '.', '..'], true) ? '' : $filename;
     }
 }
