@@ -64,6 +64,7 @@ package
 
             rootClass = null;
             removeEventListener(Event.REMOVED_FROM_STAGE, onRemovedFromStage);
+            addEventListener(Event.ADDED_TO_STAGE, onAddedToStage, false, 0, true);
         }
 
         private function findControl(instanceName:String):DisplayObject
@@ -189,9 +190,20 @@ package
          */
         public function receiveServerStats(points:int, allocation:Object):void
         {
+            var incoming:Object = normalizeAllocation(allocation);
+            var hasPendingChanges:Boolean = hasServerData && !allocationsMatch(savedAllocation, pendingAllocation);
+            var confirmsPending:Boolean = hasPendingChanges && allocationsMatch(incoming, pendingAllocation);
+
             serverPoints = Math.max(0, points);
-            savedAllocation = normalizeAllocation(allocation);
-            pendingAllocation = copyAllocation(savedAllocation);
+            savedAllocation = incoming;
+
+            // Gear, aura, and other stat refreshes must not erase unsaved button selections.
+            // A response matching the pending allocation confirms that Save succeeded.
+            if (!hasPendingChanges || confirmsPending)
+            {
+                pendingAllocation = copyAllocation(savedAllocation);
+            }
+
             hasServerData = true;
             refreshDisplay();
         }
