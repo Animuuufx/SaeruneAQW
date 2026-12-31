@@ -33,6 +33,9 @@
         <div class="news-grid">
             @foreach ($news as $post)
                 <a class="news-card" href="{{ route('news.show', $post) }}">
+                    @if ($post->featured_image_url)
+                        <div class="news-card-image"><img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" width="545" height="307" loading="lazy"></div>
+                    @endif
                     <div class="news-meta">{{ $post->published_at?->format('M d, Y') ?? $post->created_at->format('M d, Y') }}</div>
                     <h3>{{ $post->title }}</h3>
                     <p>{{ $post->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($post->body), 135) }}</p>

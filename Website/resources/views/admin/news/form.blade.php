@@ -9,8 +9,8 @@
         <label>Title<input name="title" value="{{ old('title', $post->title) }}" required maxlength="180"></label>
         <label>URL slug<input name="slug" value="{{ old('slug', $post->slug) }}" placeholder="Generated from title when blank"></label>
         <label>Short summary<input name="excerpt" value="{{ old('excerpt', $post->excerpt) }}" maxlength="320"></label>
-        <label>GameMenu image filename<input name="featured_image" value="{{ old('featured_image', $post->featured_image) }}" maxlength="255" placeholder="e.g. saerune-welcome.jpg"></label>
-        <p class="form-hint">Place the image file in public/gamefiles/gameMenu/images/. Enter only its filename, not the folder path.</p>
+        <label>Featured image filename<input name="featured_image" value="{{ old('featured_image', $post->featured_image) }}" maxlength="255" placeholder="e.g. saerune-welcome.jpg"></label>
+        <p class="form-hint">Place the image in public/gamefiles/gameMenu/images/ and enter only its filename. It will appear on the website news post and in the GameMenu news feed.</p>
         <label>Article body<textarea name="body" rows="12" required>{{ old('body', $post->body) }}</textarea></label>
         <label>Publish date<input name="published_at" type="datetime-local" value="{{ old('published_at', $post->published_at?->format('Y-m-d\TH:i')) }}"></label>
         <label class="checkbox-label"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $post->is_published))> Publish this post</label>

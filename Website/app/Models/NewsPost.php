@@ -29,6 +29,32 @@ class NewsPost extends Model
         $this->attributes['content'] = $value;
     }
 
+    /**
+     * Resolve a featured image filename from the shared GameMenu image directory.
+     * Full HTTP(S) URLs remain supported for website-only hosted images.
+     */
+    public function getFeaturedImageUrlAttribute(): ?string
+    {
+        $image = trim((string) ($this->attributes['featured_image'] ?? ''));
+
+        if ($image === '') {
+            return null;
+        }
+
+        if (preg_match('~^https?://~i', $image) === 1) {
+            return $image;
+        }
+
+        $path = parse_url($image, PHP_URL_PATH);
+        $filename = basename(str_replace('\\', '/', is_string($path) && $path !== '' ? $path : $image));
+
+        if (in_array($filename, ['', '.', '..'], true)) {
+            return null;
+        }
+
+        return asset('gamefiles/gameMenu/images/'.$filename);
+    }
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
