@@ -68,7 +68,7 @@ package spider_fla
 
         public function mcPopup_355()
         {
-            addFrameScript(1, this.frame2, 2, this.frame3, 6, this.frame7, 15, this.frame16, 23, this.frame24, 29, this.frame30, 39, this.frame40, 48, this.frame49, 58, this.frame59, 65, this.frame66, 72, this.frame73, 78, this.frame79, 87, this.frame88, 95, this.frame96, 103, this.frame104, 112, this.frame113, 121, this.frame122, 129, this.frame130, 139, this.frame140, 149, this.frame150, 160, this.frame161, 168, this.frame169, 175, this.frame176, 182, this.frame183, 189, this.frame190);
+            addFrameScript(1, this.frame2, 2, this.frame3, 6, this.frame7, 15, this.frame16, 23, this.frame24, 29, this.frame30, 39, this.frame40, 48, this.frame49, 58, this.frame59, 65, this.frame66, 72, this.frame73, 78, this.frame79, 87, this.frame88, 95, this.frame96, 103, this.frame104, 112, this.frame113, 121, this.frame122, 129, this.frame130, 139, this.frame140, 149, this.frame150, 160, this.frame161, 168, this.frame169, 175, this.frame176, 182, this.frame183, 189, this.frame190, 205, this.frame206);
         }
 
         public function initRefs():void
@@ -673,6 +673,12 @@ package spider_fla
             this.rootClass = ((stage) ? (stage.getChildAt(0) as MovieClip) : null);
             this.world = ((this.rootClass) ? (this.rootClass.world as MovieClip) : null);
             this.rootClass.requestInterface("guild/guildpanel.swf", "guildPanel");
+            stop();
+        }
+
+        // Hold the Titles popup frame; otherwise the timeline runs into Init.
+        internal function frame206():*
+        {
             stop();
         }
 
