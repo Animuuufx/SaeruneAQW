@@ -312,6 +312,26 @@ package
             };
         }
 
+
+        /**
+         * Remove every child from a MovieClip.
+         * Kept compatible with the Aera client API used by mcTitles.
+         */
+        public function onRemoveChildrens(param1:MovieClip):void
+        {
+            if (param1 == null)
+            {
+                return;
+            }
+
+            var _loc2_:int = param1.numChildren - 1;
+            while (_loc2_ >= 0)
+            {
+                param1.removeChildAt(_loc2_);
+                _loc2_--;
+            }
+        }
+
         public function Game()
         {
             var gameSelf:Game;
