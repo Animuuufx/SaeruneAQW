@@ -35,6 +35,7 @@ on:
       - 'Sources/Emulator/src/aqworlds/world/users/UserState.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/FirstJoin.java'
       - 'Sources/Emulator/src/aqworlds/requests/events/player/SaveStatPoints.java'
+      - 'Sources/Emulator/src/aqworlds/requests/events/titles/LoadTitles.java'
       - 'Sources/Emulator/src/aqworlds/tasks/ServerMessages.java'
       - 'Sources/Emulator/src/aqworlds/utils/Settings.java'
       - 'Sources/Emulator/src/aqworlds/world/rooms/Rooms.java'
@@ -111,6 +112,13 @@ jobs:
             Sources/Emulator/src/aqworlds/utils/Settings.java \
             Sources/Emulator/src/aqworlds/world/rooms/Rooms.java
 
+      - name: Compile title list request
+        run: |
+          javac -encoding UTF-8 -source 1.8 -target 1.8 \\
+            -cp 'Emulator/Server/javaExtensions:Emulator/Server/lib/*:Sources/Emulator/lib/*' \\
+            -d Emulator/Server/javaExtensions \\
+            Sources/Emulator/src/aqworlds/requests/events/titles/LoadTitles.java
+
       - name: Upload compiled classes
         uses: actions/upload-artifact@v6
         with:
@@ -121,6 +129,7 @@ jobs:
             Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class
             Emulator/Server/javaExtensions/aqworlds/requests/RequestManage.class
+            Emulator/Server/javaExtensions/aqworlds/requests/events/titles/LoadTitles.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/mail/**
             Emulator/Server/javaExtensions/aqworlds/requests/events/war/LoadWarVars.class
             Emulator/Server/javaExtensions/aqworlds/requests/events/player/RetrieveUserData.class
@@ -159,6 +168,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add Emulator/Server/javaExtensions/aqworlds/Suck_MElator.class Emulator/Server/javaExtensions/aqworlds/admin/ Emulator/Server/javaExtensions/aqworlds/requests/events/chat/Message.class Emulator/Server/javaExtensions/aqworlds/requests/events/player/UserCommand.class Emulator/Server/javaExtensions/aqworlds/requests/RequestManage.class Emulator/Server/javaExtensions/aqworlds/requests/events/mail/
           git add Emulator/Server/javaExtensions/aqworlds/requests/events/war/LoadWarVars.class
+          git add Emulator/Server/javaExtensions/aqworlds/requests/events/titles/LoadTitles.class
           git add Emulator/Server/javaExtensions/aqworlds/requests/events/player/RetrieveUserData.class
           git add Emulator/Server/javaExtensions/aqworlds/world/StaffManager*.class Emulator/Server/javaExtensions/aqworlds/world/World*.class Emulator/Server/javaExtensions/aqworlds/world/users/Users*.class
           git add Emulator/Server/javaExtensions/aqworlds/db/model/Item*.class Emulator/Server/javaExtensions/aqworlds/db/model/Shop*.class
