@@ -13837,21 +13837,18 @@ package
         public function toggleTitles():void
         {
             var _local_2:MovieClip;
-            _local_2 = ui.mcPopup;
-            if (!isGreedyModalInStack())
+            _local_2 = this.ui.mcPopup;
+            if (!this.isGreedyModalInStack())
             {
-                // "Titles" is the scene name in mcPopup, not a frame label.
-                // Navigate to the first frame of that scene explicitly.
-                if (_local_2.currentScene == null || _local_2.currentScene.name != "Titles")
+                if (_local_2.currentLabel == "Titles")
                 {
-                    clearPopups();
-                    clearPopupsQ();
-                    _local_2.visible = true;
-                    _local_2.gotoAndPlay(1, "Titles");
+                    _local_2.onClose();
                 }
                 else
                 {
-                    _local_2.onClose();
+                    this.clearPopups();
+                    this.clearPopupsQ();
+                    _local_2.fOpen("Titles");
                 }
             }
         }
