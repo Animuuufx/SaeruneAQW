@@ -5048,22 +5048,41 @@ package
 
                             avt = world.getAvatarByUserID(int(resObj.uid));
 
-                            if (avt != null) {
-                                switch (resObj.type) {
+                            if (avt != null)
+                            {
+                                switch (resObj.type)
+                                {
                                     case "equip":
-                                        avt.pMC.pname.tt.text = resObj.title.Name;
-                                        avt.pMC.pname.tt.textColor = resObj.title.Color;
                                         avt.objData.title = resObj.title;
-                                        MsgBox.notify("Your title has been successfully changed.");
+                                        if (avt.pMC != null)
+                                        {
+                                            avt.pMC.updateTitleLabel(resObj.title);
+                                        }
+                                        if (avt == world.myAvatar)
+                                        {
+                                            MsgBox.notify("Your title has been successfully changed.");
+                                        }
                                         break;
+
                                     case "unequip":
-                                        avt.pMC.pname.tt.text = "";
                                         avt.objData.title = null;
-                                        MsgBox.notify("Successfully unequipped the title.");
+                                        if (avt.pMC != null)
+                                        {
+                                            avt.pMC.updateTitleLabel(null);
+                                        }
+                                        if (avt == world.myAvatar)
+                                        {
+                                            MsgBox.notify("Successfully unequipped the title.");
+                                        }
                                         break;
                                 }
 
-                                ui.mcPopup.mcTitles.updateActionText();
+                                // The server broadcasts title changes to the room. Only the
+                                // local client with the Titles popup open needs its action text refreshed.
+                                if (((ui != null) && (ui.mcPopup != null) && (ui.mcPopup.currentLabel == "Titles") && (ui.mcPopup.mcTitles != null)))
+                                {
+                                    ui.mcPopup.mcTitles.updateActionText();
+                                }
                             }
                             break;
                         case "mailList":
