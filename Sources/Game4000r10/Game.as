@@ -13834,18 +13834,20 @@ package
             (this.mcStatsPanel.y = 240);
         }
 	
-		public function toggleTitles():void
+        public function toggleTitles():void
         {
             var _local_2:MovieClip;
             _local_2 = ui.mcPopup;
             if (!isGreedyModalInStack())
             {
-                if (_local_2.currentLabel != "Titles")
+                // "Titles" is the scene name in mcPopup, not a frame label.
+                // Navigate to the first frame of that scene explicitly.
+                if (_local_2.currentScene == null || _local_2.currentScene.name != "Titles")
                 {
                     clearPopups();
                     clearPopupsQ();
                     _local_2.visible = true;
-                    _local_2.gotoAndPlay("Titles");
+                    _local_2.gotoAndPlay(1, "Titles");
                 }
                 else
                 {
