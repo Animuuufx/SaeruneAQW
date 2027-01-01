@@ -5016,6 +5016,36 @@ package
                                 };
                             };
                             break;
+						 case "loadTitles":
+                            if (resObj.success)
+                            {
+                                ui.mcPopup.mcTitles.data = resObj.lists;
+                                ui.mcPopup.mcTitles.initLists();
+                            }
+                            break;
+                         case "updateTitle":
+                            if (!resObj.success) return;
+
+                            avt = world.getAvatarByUserID(int(resObj.uid));
+
+                            if (avt != null) {
+                                switch (resObj.type) {
+                                    case "equip":
+                                        avt.pMC.pname.tt.text = resObj.title.Name;
+                                        avt.pMC.pname.tt.textColor = resObj.title.Color;
+                                        avt.objData.title = resObj.title;
+                                        MsgBox.notify("Your title has been successfully changed.");
+                                        break;
+                                    case "unequip":
+                                        avt.pMC.pname.tt.text = "";
+                                        avt.objData.title = null;
+                                        MsgBox.notify("Successfully unequipped the title.");
+                                        break;
+                                }
+
+                                ui.mcPopup.mcTitles.updateActionText();
+                            }
+                            break;
                         case "mailList":
                         case "mailNew":
                         case "mailClaim":
@@ -13802,6 +13832,26 @@ package
             (this.mcStatsPanel.name = "mcStatsPanel");
             (this.mcStatsPanel.x = 474);
             (this.mcStatsPanel.y = 240);
+        }
+	
+		public function toggleTitles():void
+        {
+            var _local_2:MovieClip;
+            _local_2 = ui.mcPopup;
+            if (!isGreedyModalInStack())
+            {
+                if (_local_2.currentLabel != "Titles")
+                {
+                    clearPopups();
+                    clearPopupsQ();
+                    _local_2.visible = true;
+                    _local_2.gotoAndPlay("Titles");
+                }
+                else
+                {
+                    _local_2.onClose();
+                }
+            }
         }
 
         public function toggleOutfits(_arg_1:String=""):void

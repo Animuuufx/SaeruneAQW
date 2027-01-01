@@ -1,53 +1,214 @@
-2026/12/30 18:21:10.339 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
-2026/12/30 18:21:11.645 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
-2026/12/30 18:21:13.436 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
-2026/12/30 18:21:13.620 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
-2026/12/30 18:21:13.661 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
-2026/12/30 18:21:13.982 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
-2026/12/30 18:21:14.089 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
-2026/12/30 18:21:14.179 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
-2026/12/30 18:21:14.302 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
-2026/12/30 18:21:14.305 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
-2026/12/30 18:21:14.313 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
-2026/12/30 18:21:14.318 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
-2026/12/30 18:21:14.318 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Staff rank and permission data refreshed.
-2026/12/30 18:21:14.331 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
-2026/12/30 18:21:14.342 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
-2026/12/30 18:21:14.343 - [ INFO ] [id: 21] (World.<init>): World initialized.
-2026/12/30 18:21:14.403 - [ INFO ] [id: 21] (AdminControlServer.start): Saerune local admin control listening on 127.0.0.1:5593
-2026/12/30 18:21:14.403 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
-2026/12/30 18:21:14.737 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
-2026/12/30 18:21:14.737 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
-2026/12/30 18:21:14.738 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
-2026/12/30 18:21:14.738 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
-2026/12/30 18:21:14.738 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
-2026/12/30 18:21:14.740 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
-2026/12/30 18:21:14.740 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
-2026/12/30 18:21:21.494 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
-2026/12/30 18:21:21.557 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=3, staff=true).
-2026/12/30 18:21:21.585 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
-2026/12/30 18:21:21.586 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
-2026/12/30 18:21:21.649 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
-2026/12/30 18:21:21.823 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [0]
-2026/12/30 18:21:21.840 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [0]
-2026/12/30 18:21:22.109 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
-2026/12/30 18:21:22.122 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
-2026/12/30 18:21:22.855 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [246, 393, 10]
-2026/12/30 18:21:23.396 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [397, 326, 10]
-2026/12/30 18:21:23.603 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [479, 326, 10]
-2026/12/30 18:21:24.107 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [311, 217, 10]
-2026/12/30 18:21:24.357 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [239, 391, 10]
-2026/12/30 18:21:24.896 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [432, 357, 10]
-2026/12/30 18:21:25.228 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [135, 314, 10]
-2026/12/30 18:21:25.730 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [258, 314, 10]
-2026/12/30 18:22:32.932 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - hi []
-2026/12/30 18:22:33.411 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [logout]
-2026/12/30 18:22:39.746 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
-2026/12/30 18:22:39.747 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=3, staff=true).
-2026/12/30 18:22:39.753 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
-2026/12/30 18:22:39.755 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
-2026/12/30 18:22:39.785 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
-2026/12/30 18:22:39.956 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [1]
-2026/12/30 18:22:39.968 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [1]
-2026/12/30 18:22:39.997 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
-2026/12/30 18:22:40.044 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 19:56:21.036 - [ INFO ] [id: 21] (SmartFoxServer.bootH2Engine): Starting h2 engine...
+2026/12/30 19:56:21.973 - [ INFO ] [id: 21] (ExtensionHandler.createExtension): Zone Extension [ zm ] created, for zone:zone_master
+2026/12/30 19:56:22.377 - [ INFO ] [id: 21] (Database.<init>): Database connections initialized.
+2026/12/30 19:56:22.434 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
+2026/12/30 19:56:22.441 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Achievement objects retrieved.
+2026/12/30 19:56:22.520 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Item objects retrieved.
+2026/12/30 19:56:22.545 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Map objects retrieved.
+2026/12/30 19:56:22.556 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Quest objects retrieved.
+2026/12/30 19:56:22.573 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Shop objects retrieved.
+2026/12/30 19:56:22.575 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Enhancements objects retrieved.
+2026/12/30 19:56:22.582 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Server settings retrieved.
+2026/12/30 19:56:22.586 - [ INFO ] [id: 21] (StaffManager.reload): Staff ranks loaded: 5, default rank: Player
+2026/12/30 19:56:22.587 - [ INFO ] [id: 21] (World.retrieveDatabaseObject): Staff rank and permission data refreshed.
+2026/12/30 19:56:22.589 - [ INFO ] [id: 21] (WarzoneQueue.<init>): WarzoneQueue intialized.
+2026/12/30 19:56:22.590 - [ INFO ] [id: 21] (ServerMessages.<init>): Server messages event initialized.
+2026/12/30 19:56:22.591 - [ INFO ] [id: 21] (World.<init>): World initialized.
+2026/12/30 19:56:22.596 - [ INFO ] [id: 21] (AdminControlServer.start): Saerune local admin control listening on 127.0.0.1:5593
+2026/12/30 19:56:22.597 - [ INFO ] [id: 21] (Suck_MElator.init): Emulator initialized.
+2026/12/30 19:56:22.899 - [ INFO ] [id: 21] (SmartFoxServer.setupTaskScheduler): [TaskScheduler] ... started ::
+2026/12/30 19:56:22.901 - [ INFO ] [id: 21] (SmartFoxServer.run): [BlueBoxHandler]... started :: 
+2026/12/30 19:56:22.902 - [ INFO ] [id: 21] (SmartFoxServer.run): [EventWriter] ..... started :: 1 thread(s)
+2026/12/30 19:56:22.903 - [ INFO ] [id: 21] (SmartFoxServer.run): [SystemHandler] ... started :: 1 thread(s)
+2026/12/30 19:56:22.905 - [ INFO ] [id: 21] (SmartFoxServer.run): [ExtensionHandler]. started :: 1 thread(s)
+2026/12/30 19:56:22.905 - [ INFO ] [id: 21] (SmartFoxServer.run): [DeadChannelsPolicy: strict]
+2026/12/30 19:56:22.908 - [ INFO ] [id: 21] (SmartFoxServer.run): Server is up and running!
+2026/12/30 19:56:26.777 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/30 19:56:26.820 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=1, staff=true).
+2026/12/30 19:56:26.839 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/30 19:56:26.842 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/30 19:56:26.905 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 19:56:27.082 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [0]
+2026/12/30 19:56:27.097 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [0]
+2026/12/30 19:56:27.219 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 19:56:27.249 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 19:56:27.661 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [243, 394, 10]
+2026/12/30 19:56:28.194 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [302, 292, 10]
+2026/12/30 19:56:29.313 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - message [ew, zone]
+2026/12/30 19:56:29.316 - [ INFO ] [id: 37] (Message.process): [CHAT] Delivered room message to 1 player(s) in room limbo-1 (2).
+2026/12/30 19:56:47.081 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [level, 2]
+2026/12/30 19:57:02.974 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/30 20:04:42.915 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/30 20:04:42.918 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=2, staff=true).
+2026/12/30 20:04:42.924 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/30 20:04:42.928 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/30 20:04:42.990 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:04:43.168 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [1]
+2026/12/30 20:04:43.180 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [1]
+2026/12/30 20:04:43.215 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:04:43.264 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:05:40.296 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/30 20:07:44.759 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/30 20:07:44.761 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=2, staff=true).
+2026/12/30 20:07:44.764 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/30 20:07:44.766 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/30 20:07:44.794 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:07:44.938 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [2]
+2026/12/30 20:07:44.951 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [2]
+2026/12/30 20:07:44.988 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:07:45.036 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:07:57.834 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [3, 0, 0, 0, 0, 0]
+2026/12/30 20:08:04.539 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [109, 253, 10]
+2026/12/30 20:08:05.050 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [33, 253, 10]
+2026/12/30 20:08:05.119 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [120, 253, 10]
+2026/12/30 20:08:05.633 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [120, 385, 10]
+2026/12/30 20:08:05.841 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [279, 293, 10]
+2026/12/30 20:08:06.381 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [43, 293, 10]
+2026/12/30 20:08:06.560 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [121, 264, 10]
+2026/12/30 20:08:09.578 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [tfer, animu, newbie]
+2026/12/30 20:08:09.582 - [ INFO ] [id: 37] (Suck_MElator.handleInternalEvent): [animu] Called event: userExit
+2026/12/30 20:08:09.724 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:08:10.457 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [404, 398, 9]
+2026/12/30 20:08:10.965 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [462, 375, 9]
+2026/12/30 20:08:11.086 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [393, 375, 9]
+2026/12/30 20:08:11.590 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [393, 494, 9]
+2026/12/30 20:08:11.627 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [427, 483, 9]
+2026/12/30 20:08:12.132 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [413, 462, 9]
+2026/12/30 20:09:36.174 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [532, 462, 9]
+2026/12/30 20:09:36.723 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [599, 228, 9]
+2026/12/30 20:09:36.731 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [544, 325, 9]
+2026/12/30 20:09:37.549 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [r2, Left]
+2026/12/30 20:09:38.372 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [313, 380, 9]
+2026/12/30 20:09:38.677 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [0, aa>m:1, wvz]
+2026/12/30 20:09:39.308 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [1, a1>m:1, wvz]
+2026/12/30 20:09:40.174 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [2, aa>m:1, wvz]
+2026/12/30 20:09:41.597 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [3, a1>m:1, wvz]
+2026/12/30 20:09:41.676 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [4, aa>m:1, wvz]
+2026/12/30 20:09:43.173 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [5, aa>m:1, wvz]
+2026/12/30 20:09:43.669 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [6, a3>p:2, wvz]
+2026/12/30 20:09:44.673 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [7, aa>m:1, wvz]
+2026/12/30 20:09:46.172 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [8, aa>m:1, wvz]
+2026/12/30 20:09:47.419 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [9, a4>p:2, wvz]
+2026/12/30 20:09:47.673 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [10, aa>m:1, wvz]
+2026/12/30 20:09:49.174 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [11, aa>m:1, wvz]
+2026/12/30 20:09:50.416 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [12, a1>m:1, wvz]
+2026/12/30 20:09:50.676 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [13, aa>m:1, wvz]
+2026/12/30 20:09:52.174 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [14, aa>m:1, wvz]
+2026/12/30 20:09:53.033 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [15, a1>m:1, wvz]
+2026/12/30 20:09:53.828 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [313, 499, 9]
+2026/12/30 20:09:54.340 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [301, 400, 9]
+2026/12/30 20:09:56.232 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [level, 1000]
+2026/12/30 20:10:04.971 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [39, 0, 0, 0, 0, 0]
+2026/12/30 20:10:05.957 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [419, 400, 9]
+2026/12/30 20:10:06.467 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [319, 400, 9]
+2026/12/30 20:10:06.539 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [16, a1>m:1, wvz]
+2026/12/30 20:10:06.546 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [17, aa>m:1, wvz]
+2026/12/30 20:10:07.967 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [18, aa>m:1, wvz]
+2026/12/30 20:10:09.381 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [19, aa>m:1, wvz]
+2026/12/30 20:10:10.559 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [20, a1>m:1, wvz]
+2026/12/30 20:10:12.055 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [319, 459, 9]
+2026/12/30 20:10:12.590 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [311, 428, 9]
+2026/12/30 20:10:15.616 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [level, 1]
+2026/12/30 20:10:28.879 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [0, 0, 0, 0, 0, 0]
+2026/12/30 20:10:31.342 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [3, 0, 0, 0, 0, 0]
+2026/12/30 20:10:37.775 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [9, 0, 0, 0, 0, 0]
+2026/12/30 20:10:41.066 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [21, aa>m:1, wvz]
+2026/12/30 20:10:41.649 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [22, a1>m:1, wvz]
+2026/12/30 20:10:42.550 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [23, aa>m:1, wvz]
+2026/12/30 20:10:43.686 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [24, a3>p:2, wvz]
+2026/12/30 20:10:44.051 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [25, aa>m:1, wvz]
+2026/12/30 20:10:45.550 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [26, aa>m:1, wvz]
+2026/12/30 20:10:45.731 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [27, a4>p:2, wvz]
+2026/12/30 20:10:47.049 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [28, aa>m:1, wvz]
+2026/12/30 20:10:47.830 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [29, a1>m:1, wvz]
+2026/12/30 20:10:48.550 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [30, aa>m:1, wvz]
+2026/12/30 20:10:49.981 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [31, a1>m:1, wvz]
+2026/12/30 20:10:50.052 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [32, aa>m:1, wvz]
+2026/12/30 20:10:51.550 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [33, aa>m:1, wvz]
+2026/12/30 20:11:10.486 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [9, 0, 0, 0, 0, 107]
+2026/12/30 20:11:20.839 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [103, 0, 0, 0, 0, 107]
+2026/12/30 20:11:24.532 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [192, 428, 9]
+2026/12/30 20:11:25.052 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [291, 428, 9]
+2026/12/30 20:11:25.067 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [324, 413, 9]
+2026/12/30 20:11:25.216 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [34, aa>m:1, wvz]
+2026/12/30 20:11:26.590 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [35, aa>m:1, wvz]
+2026/12/30 20:11:27.964 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [36, aa>m:1, wvz]
+2026/12/30 20:11:29.342 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [37, aa>m:1, wvz]
+2026/12/30 20:11:29.733 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [38, a3>p:2, wvz]
+2026/12/30 20:11:30.717 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [39, aa>m:1, wvz]
+2026/12/30 20:11:32.091 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [40, aa>m:1, wvz]
+2026/12/30 20:11:45.420 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [103, 0, 63, 0, 0, 107]
+2026/12/30 20:11:47.904 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [41, aa>m:1, wvz]
+2026/12/30 20:11:49.089 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [42, aa>m:1, wvz]
+2026/12/30 20:11:49.548 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [43, a3>p:2, wvz]
+2026/12/30 20:11:50.297 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [44, aa>m:1, wvz]
+2026/12/30 20:11:51.510 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [45, aa>m:1, wvz]
+2026/12/30 20:11:52.719 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [46, aa>m:1, wvz]
+2026/12/30 20:11:53.826 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - hi []
+2026/12/30 20:11:54.933 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [logout]
+2026/12/30 20:12:59.034 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/30 20:12:59.035 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=1, staff=true).
+2026/12/30 20:12:59.042 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/30 20:12:59.043 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/30 20:12:59.076 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:12:59.207 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [3]
+2026/12/30 20:12:59.219 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [3]
+2026/12/30 20:12:59.241 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:12:59.308 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:13:02.626 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [112, 261, 10]
+2026/12/30 20:13:03.157 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [209, 261, 10]
+2026/12/30 20:13:43.944 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [100, 0, 71, 0, 0, 107]
+2026/12/30 20:13:51.850 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [100, 19, 71, 0, 0, 107]
+2026/12/30 20:13:56.695 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [level, 10000]
+2026/12/30 20:14:11.873 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [100, 100, 100, 0, 0, 107]
+2026/12/30 20:14:18.752 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [100, 100, 100, 0, 20, 107]
+2026/12/30 20:14:41.371 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [100, 100, 100, 87, 100, 107]
+2026/12/30 20:14:46.846 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [341, 261, 10]
+2026/12/30 20:14:47.366 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [232, 294, 10]
+2026/12/30 20:14:48.795 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [tfer, animu, newbie]
+2026/12/30 20:14:48.796 - [ INFO ] [id: 37] (Suck_MElator.handleInternalEvent): [animu] Called event: userExit
+2026/12/30 20:14:48.942 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:14:57.214 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [609, 231, 9]
+2026/12/30 20:14:57.873 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [589, 222, 9]
+2026/12/30 20:14:58.618 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [r2, Left]
+2026/12/30 20:14:59.498 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [315, 386, 9]
+2026/12/30 20:14:59.785 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [0, aa>m:1, wvz]
+2026/12/30 20:15:00.347 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [1, a1>m:1, wvz]
+2026/12/30 20:15:01.116 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [2, aa>m:1, wvz]
+2026/12/30 20:15:02.256 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [3, a2>m:1, wvz]
+2026/12/30 20:15:04.489 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [4, a3>p:3, wvz]
+2026/12/30 20:15:04.772 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [5, aa>m:8, wvz]
+2026/12/30 20:15:06.117 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [6, aa>m:8, wvz]
+2026/12/30 20:15:07.447 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [7, aa>m:8, wvz]
+2026/12/30 20:15:08.133 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - gar [8, a1>m:8, wvz]
+2026/12/30 20:15:09.181 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [434, 386, 9]
+2026/12/30 20:15:09.696 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [341, 411, 9]
+2026/12/30 20:15:10.353 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - restRequest []
+2026/12/30 20:15:10.356 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - emotea [rest]
+2026/12/30 20:15:31.185 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/30 20:16:18.188 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/30 20:16:18.189 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=100, staff=true).
+2026/12/30 20:16:18.190 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/30 20:16:18.195 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/30 20:16:18.229 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/30 20:16:18.372 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [4]
+2026/12/30 20:16:18.384 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [4]
+2026/12/30 20:16:18.415 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:16:18.470 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/30 20:16:28.960 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [0, 0, 0, 0, 0, 0]
+2026/12/30 20:16:35.367 - [ INFO ] [id: 44] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/31 05:27:43.665 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - firstJoin []
+2026/12/31 05:27:43.670 - [ INFO ] [id: 37] (FirstJoin.process): [FirstJoin] animu selecting initial map 'limbo' (level=100, staff=true).
+2026/12/31 05:27:43.675 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - cmd [ignoreList, $clearAll]
+2026/12/31 05:27:43.678 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - loadWarVars []
+2026/12/31 05:27:43.735 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - moveToCell [Enter, Spawn]
+2026/12/31 05:27:43.910 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveUserData [5]
+2026/12/31 05:27:43.928 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - retrieveInventory [5]
+2026/12/31 05:27:43.969 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/31 05:27:44.046 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mailList [0]
+2026/12/31 05:27:44.640 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - mv [358, 326, 10]
+2026/12/31 05:27:50.728 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [9, 0, 0, 0, 0, 0]
+2026/12/31 05:27:54.817 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [8, 0, 0, 0, 0, 0]
+2026/12/31 05:28:00.063 - [ INFO ] [id: 37] (Suck_MElator.handleRequest): Processing request from: Animu - saveStatPoints [0, 0, 0, 0, 0, 0]
+2026/12/31 05:28:23.195 - [ INFO ] [id: 51] (Suck_MElator.handleInternalEvent): [animu] Called event: userLost
+2026/12/31 05:28:23.195 - [ INFO ] [id: 51] (KickUser.run): User [ animu ] has been kicked.

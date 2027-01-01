@@ -44,14 +44,14 @@ package spider_fla
                 "txt":"Reputations",
                 "fct":"rootClass.showFactionInterface"
             }, {
-                "txt":"Friendships",
-                "fct":"rootClass.showFriendshipUI"
-            }, {
                 "txt":"Friends",
                 "fct":"rootClass.world.showFriendsList"
             }, {
                 "txt":"Guild",
                 "fct":"rootClass.world.showGuildList"
+            }, {
+                "txt":"Titles",
+                "fct":"rootClass.toggleTitles"
             }, {
                 "txt":"Outfits",
                 "fct":"rootClass.toggleOutfits"
