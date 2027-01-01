@@ -305,6 +305,10 @@ package
                 "cd":3000,
                 "ts":0
             },
+            "updateTitle":{
+                "cd":1000,
+                "ts":0
+            },
             "dungeonQueue":{
                 "cd":5000,
                 "ts":0
