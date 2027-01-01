@@ -24,7 +24,7 @@ public class LoadTitles implements IRequest {
                     .accumulate("id", titles.getInt("id"))
                     .accumulate("Name", titles.getString("Name"))
                     .accumulate("Description", titles.getString("Description"))
-                    .accumulate("Color", titles.getInt("Color"))
+                    .accumulate("Color", titles.getString("Color"))
                     .accumulate("Strength", titles.getInt("Strength"))
                     .accumulate("Intellect", titles.getInt("Intellect"))
                     .accumulate("Endurance", titles.getInt("Endurance"))
