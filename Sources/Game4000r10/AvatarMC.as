@@ -139,7 +139,9 @@ package
         public var attackFrames:Array = [];
         private var _spFXQueue:Array = [];
 
-        public function AvatarMC():void
+        // Outfit Sets passes its interface instance when creating the preview avatar.
+        // Keep the argument optional so normal timeline instances still construct with no arguments.
+        public function AvatarMC(_interfaceContext:*=null):void
         {
             addFrameScript(0, this.frame1, 4, this.frame5, 7, this.frame8, 9, this.frame10, 11, this.frame12, 12, this.frame13, 13, this.frame14, 17, this.frame18, 19, this.frame20, 22, this.frame23);
             this.Sounds.visible = false;
