@@ -114,9 +114,9 @@ jobs:
 
       - name: Compile title list request
         run: |
-          javac -encoding UTF-8 -source 1.8 -target 1.8 \\
-            -cp 'Emulator/Server/javaExtensions:Emulator/Server/lib/*:Sources/Emulator/lib/*' \\
-            -d Emulator/Server/javaExtensions \\
+          javac -encoding UTF-8 -source 1.8 -target 1.8 \
+            -cp 'Emulator/Server/javaExtensions:Emulator/Server/lib/*:Sources/Emulator/lib/*' \
+            -d Emulator/Server/javaExtensions \
             Sources/Emulator/src/aqworlds/requests/events/titles/LoadTitles.java
 
       - name: Upload compiled classes
