@@ -22,6 +22,9 @@ package
     import flash.utils.getTimer;
     import flash.display.Graphics;
     import flash.display.Bitmap;
+    import flash.text.TextField;
+    import flash.text.TextFieldAutoSize;
+    import flash.text.TextFormat;
     import __AS3__.vec.*;
 
     public class AvatarMC extends MovieClip 
@@ -578,6 +581,81 @@ package
             };
         }
 
+        /**
+         * Update the title displayed above this avatar's name.
+         * Saerune's current pname symbol has ti (name) and tg (guild),
+         * but does not contain the legacy tt title field.
+         */
+        public function updateTitleLabel(title:Object):void
+        {
+            var nameField:TextField;
+            var titleField:TextField;
+            var titleFormat:TextFormat;
+            var colorText:String;
+            var colorValue:Number;
+
+            if (this.pname == null)
+            {
+                return;
+            }
+
+            nameField = this.pname.getChildByName("ti") as TextField;
+            if (nameField == null)
+            {
+                return;
+            }
+
+            titleField = this.pname.getChildByName("saeruneTitleLabel") as TextField;
+
+            if (title == null || title.Name == null || String(title.Name).length == 0)
+            {
+                if (titleField != null && titleField.parent != null)
+                {
+                    titleField.parent.removeChild(titleField);
+                }
+                return;
+            }
+
+            if (titleField == null)
+            {
+                titleField = new TextField();
+                titleField.name = "saeruneTitleLabel";
+                titleField.selectable = false;
+                titleField.mouseEnabled = false;
+                titleField.multiline = false;
+                titleField.wordWrap = false;
+                titleField.autoSize = TextFieldAutoSize.LEFT;
+                titleField.filters = nameField.filters;
+                this.pname.addChild(titleField);
+            }
+
+            titleField.defaultTextFormat = nameField.getTextFormat();
+            titleField.text = String(title.Name);
+            titleFormat = nameField.getTextFormat();
+
+            colorText = (title.Color == null) ? "" : String(title.Color);
+            if (colorText.charAt(0) == "#")
+            {
+                colorText = "0x" + colorText.substr(1);
+            }
+            colorValue = Number(colorText);
+            if (isNaN(colorValue) && colorText.length > 0 && colorText.substr(0, 2).toLowerCase() != "0x")
+            {
+                colorValue = Number("0x" + colorText);
+            }
+            if (isNaN(colorValue))
+            {
+                colorValue = 0xFFFFFF;
+            }
+
+            titleFormat.color = uint(colorValue);
+            titleField.setTextFormat(titleFormat);
+            titleField.textColor = uint(colorValue);
+            titleField.autoSize = TextFieldAutoSize.LEFT;
+            titleField.x = nameField.x + ((nameField.width - titleField.width) / 2);
+            titleField.y = nameField.y - titleField.height - 1;
+        }
+
         public function updateName():void
         {
             var _csRoot:* = undefined;
@@ -607,6 +685,7 @@ package
                 };
                 _csRoot.fixInputHeight(this.pname.ti);
                 _csRoot.fixInputHeight(this.pname.tg);
+                this.updateTitleLabel(this.pAV.objData.title);
             }
             catch(e:Error)
             {
