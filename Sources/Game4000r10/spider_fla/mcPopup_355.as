@@ -62,6 +62,9 @@ package spider_fla
         public var mhY:int;
         public var mbD:int;
         public var mDown:Boolean;
+		public var mcTitles:MovieClip;
+		public var mcRedeem:MovieClip;
+
 
         public function mcPopup_355()
         {

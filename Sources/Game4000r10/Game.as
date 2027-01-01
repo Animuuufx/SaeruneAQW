@@ -5016,14 +5016,14 @@ package
                                 };
                             };
                             break;
-						 case "loadTitles":
+						case "loadTitles":
                             if (resObj.success)
                             {
                                 ui.mcPopup.mcTitles.data = resObj.lists;
                                 ui.mcPopup.mcTitles.initLists();
                             }
                             break;
-                         case "updateTitle":
+                        case "updateTitle":
                             if (!resObj.success) return;
 
                             avt = world.getAvatarByUserID(int(resObj.uid));
@@ -13834,21 +13834,22 @@ package
             (this.mcStatsPanel.y = 240);
         }
 	
-        public function toggleTitles():void
+		public function toggleTitles():void
         {
             var _local_2:MovieClip;
-            _local_2 = this.ui.mcPopup;
-            if (!this.isGreedyModalInStack())
+            _local_2 = ui.mcPopup;
+            if (!isGreedyModalInStack())
             {
-                if (_local_2.currentLabel == "Titles")
+                if (_local_2.currentLabel != "Titles")
                 {
-                    _local_2.onClose();
+                    clearPopups();
+                    clearPopupsQ();
+                    _local_2.visible = true;
+                    _local_2.gotoAndPlay("Titles");
                 }
                 else
                 {
-                    this.clearPopups();
-                    this.clearPopupsQ();
-                    _local_2.fOpen("Titles");
+                    _local_2.onClose();
                 }
             }
         }
